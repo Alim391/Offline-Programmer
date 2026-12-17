@@ -26,7 +26,7 @@ async function runPython(code, input) {
   py.setStdout({ batched: (s) => { out += s + "\n"; } });
   py.setStderr({ batched: (s) => { out += s + "\n"; } });
   py.setStdin({ stdin: () => (pos < lines.length ? lines[pos++] : null) });
-  try { await py.loadPackagesFromImports(code); } catch (_) { /* package not bundled: import will fail below */ }
+  try { await py.loadPackagesFromImports(code, { messageCallback: () => {}, errorCallback: () => {} }); } catch (_) { /* package not bundled: import will fail below */ }
   const ns = py.globals.get("dict")();
   ns.set("__name__", "__main__");
   // input(prompt) must not print the prompt, otherwise it would break the expected output.

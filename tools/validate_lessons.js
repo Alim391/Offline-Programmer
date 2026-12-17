@@ -35,7 +35,8 @@ function runPython(code, input) {
   return { out: r.stdout + (r.status !== 0 ? r.stderr : ""), ok: r.status === 0, err: r.stderr || (r.error && String(r.error)) };
 }
 function runSQL(code, setup) {
-  const py = "import sqlite3,sys,json\nd=json.load(sys.stdin)\nc=sqlite3.connect(':memory:')\nif d['s']: c.executescript(d['s'])\nrows=None\nfor stmt in [x for x in d['q'].split(';') if x.strip()]:\n    cur=c.execute(stmt)\n    if cur.description: rows=cur.fetchall()\nif rows is not None:\n    print('\\n'.join('|'.join('NULL' if v is None else str(v) for v in r) for r in rows))\n";
+  // Split into complete statements the way SQLite does (handles ";" inside triggers and strings).
+  const py = "import sqlite3,sys,json\nd=json.load(sys.stdin)\nc=sqlite3.connect(':memory:')\nif d['s']: c.executescript(d['s'])\nrows=None\nbuf=''\nfor ch in d['q']:\n    buf+=ch\n    if ch==';' and sqlite3.complete_statement(buf):\n        cur=c.execute(buf); buf=''\n        if cur.description:\n            r=cur.fetchall()\n            if r: rows=r\nif buf.strip():\n    cur=c.execute(buf)\n    if cur.description:\n        r=cur.fetchall()\n        if r: rows=r\nif rows is not None:\n    print('\\n'.join('|'.join('NULL' if v is None else str(v) for v in r) for r in rows))\n";
   const r = spawnSync("python3", ["-I", "-c", py], { input: JSON.stringify({ s: setup || "", q: code }), encoding: "utf8", timeout: 10000 });
   return { out: r.stdout, ok: r.status === 0, err: r.stderr };
 }
