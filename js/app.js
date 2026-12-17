@@ -12,15 +12,15 @@
   // ---------- helpers ----------
   const course = (id) => window.COURSES.find((c) => c.id === id);
   const isPassed = (lessonId) => !!(progress[lessonId] && progress[lessonId].passed);
-  function isUnlocked(c, idx) { return idx === 0 || isPassed(c.lessons[idx - 1].id); }
+  function isUnlocked(c, idx) { return idx === 0 || isPassed(c.plan[idx - 1].id); }
   function coursePct(c) {
     // Progress is measured against the full course plan, so unpublished topics count as "remaining".
-    const total = Math.max(c.roadmap.length, c.lessons.length);
+    const total = c.plan.length;
     if (!total) return 0;
-    return Math.round((c.lessons.filter((l) => isPassed(l.id)).length / total) * 100);
+    return Math.round((c.plan.filter((p) => isPassed(p.id)).length / total) * 100);
   }
   // A certificate requires every topic of the course plan to exist and be passed.
-  const courseDone = (c) => c.lessons.length > 0 && c.lessons.length >= c.roadmap.length && c.lessons.every((l) => isPassed(l.id));
+  const courseDone = (c) => c.plan.length > 0 && c.lessons.every((l) => l && isPassed(l.id));
   function fmtDate(ts) {
     try { return new Date(ts).toLocaleDateString(I18N.lang, { year: "numeric", month: "long", day: "numeric" }); }
     catch (_) { return new Date(ts).toLocaleDateString(); }
@@ -32,7 +32,10 @@
 
   async function loadProgress() {
     progress = {};
-    (await DB.allProgress()).forEach((r) => { progress[r.lessonId] = r; });
+    (await DB.allProgress()).forEach((r) => {
+      if (r.passed && r.quizPassed === undefined) r.quizPassed = true; // records from v0.1
+      progress[r.lessonId] = r;
+    });
   }
   async function saveRec(rec) { progress[rec.lessonId] = rec; await DB.saveProgress(rec); }
   function getRec(c, l) {
@@ -104,7 +107,7 @@
       </form></div></div>`;
     I18N.apply(app);
     FX.typewriter($("#typed"), ['print("Hello, World!")', "console.log('Привет');", "SELECT * FROM knowledge;", "docker run future", "<h1>Салом!</h1>"]);
-    $("#ui-lang").addEventListener("change", async (e) => { I18N.set(e.target.value); await DB.setSetting("lang", e.target.value); });
+    $("#ui-lang").addEventListener("change", async (e) => { I18N.set(e.target.value); await DB.setSetting("lang", e.target.value); await window.loadTranslations(e.target.value); window.buildCourses(); });
     $("#name").focus();
     $("#reg").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -122,7 +125,66 @@
   }
 
   // ---------- Home: courses ----------
-  function viewHome() {
+  const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+  async function todayStats() {
+    const start = new Date(); start.setHours(0, 0, 0, 0);
+    const acts = (await DB.activity()).filter((a) => a.ts >= start.getTime());
+    return {
+      opened: acts.filter((a) => a.type === "start").length,
+      passed: acts.filter((a) => a.type === "pass").length,
+      solved: acts.filter((a) => a.type === "check" && a.data.ok).length,
+      quizzes: acts.filter((a) => a.type === "quiz" || a.type === "fail").length,
+      minutes: Math.round((await DB.getSetting("time:" + dayKey(), 0)) / 60)
+    };
+  }
+  const statsHtml = (s) => `<div class="stats stagger">
+      <div class="card stat"><div class="v" data-count="${s.minutes}">0</div><div class="k" data-i18n="minutesToday"></div></div>
+      <div class="card stat"><div class="v" data-count="${s.opened}">0</div><div class="k" data-i18n="act_start"></div></div>
+      <div class="card stat"><div class="v" data-count="${s.solved}">0</div><div class="k" data-i18n="tasksSolved"></div></div>
+      <div class="card stat"><div class="v" data-count="${s.quizzes}">0</div><div class="k" data-i18n="quizzesPassed"></div></div>
+      <div class="card stat"><div class="v" data-count="${s.passed}">0</div><div class="k" data-i18n="lessonsDone"></div></div>
+    </div>`;
+
+  // "Finish for today": everything is already saved; show the day's summary and a goodbye screen.
+  async function endDay() {
+    const s = await todayStats();
+    const ok = await modal({ icon: "🌙", title: t("endDayTitle"), text: t("endDayText"), ok: t("endDay") });
+    if (!ok) return;
+    await DB.setSetting("dayClosed:" + dayKey(), Date.now());
+    await DB.log("endday", {});
+    $("#topbar").classList.add("hidden");
+    app.innerHTML = `<div class="welcome page"><div style="width:100%;max-width:980px">
+      <div class="card" style="text-align:center;margin-bottom:22px;max-width:none">
+        <div style="font-size:3.4rem;animation:float 4s ease-in-out infinite">🌙</div>
+        <h1 class="grad">${esc(t("goodbye", { name: profile.name }))}</h1>
+        <p class="muted">${esc(t("endDaySaved"))}</p>
+      </div>
+      <h3 data-i18n="todayStats"></h3>${statsHtml(s)}
+      <div class="actions"><button class="btn btn-lg" id="resume">☀️ <span data-i18n="continueLearning"></span></button></div>
+    </div></div>`;
+    I18N.apply(app); FX.countUp(app);
+    $("#resume").addEventListener("click", () => { $("#topbar").classList.remove("hidden"); location.hash = "#/"; route(); });
+  }
+
+  async function continueCard() {
+    const last = await DB.getSetting("lastLesson", null);
+    if (!last) return "";
+    const c = course(last.course);
+    if (!c) return "";
+    // Continue with the first not-passed written lesson of that course.
+    let k = c.plan.findIndex((p) => !isPassed(p.id));
+    if (k < 0 || !c.lessons[k]) k = c.lessons.findIndex((l) => l && l.id === last.lesson);
+    if (k < 0) return "";
+    const p = c.plan[k];
+    return `<a class="card continue-card" href="#/lesson/${c.id}/${p.id}" style="--c:${c.color}">
+      <div class="course-icon">${esc(c.icon)}</div>
+      <div style="flex:1"><small class="muted" data-i18n="continueLearning"></small><b>${esc(c.title)} · ${k + 1}. ${esc(p.title)}</b></div>
+      <span class="btn btn-sm">→</span></a>`;
+  }
+
+  async function viewHome() {
+    const cont = await continueCard();
     const cards = window.COURSES.map((c) => {
       const pct = coursePct(c);
       return `<a class="card course-card" href="#/course/${c.id}" style="--c:${c.color}">
@@ -136,6 +198,7 @@
     render(`
       <h1 class="page-title"><span data-i18n="welcomeTitle"></span> <span class="grad">${esc(profile.name)}</span></h1>
       <p class="sub" data-i18n="coursesSub"></p>
+      ${cont}
       <h2 data-i18n="chooseCourse" style="margin-bottom:18px"></h2>
       <div class="grid stagger">${cards}</div>`, "home");
   }
@@ -148,7 +211,8 @@
     const rows = c.roadmap.map((title, idx) => {
       const l = c.lessons[idx];
       if (!l) {
-        return `<div class="lesson-row soon"><div class="num">${idx + 1}</div><div class="t"><b>${esc(title)}</b></div><span class="badge" data-i18n="comingSoon"></span></div>`;
+        const topics = c.plan[idx].topics || [];
+        return `<div class="lesson-row soon"><div class="num">${idx + 1}</div><div class="t"><b>${esc(title)}</b>${topics.length ? `<small>${esc(topics.join(" · "))}</small>` : ""}</div><span class="badge" data-i18n="comingSoon"></span></div>`;
       }
       const done = isPassed(l.id), open = isUnlocked(c, idx);
       const cls = done ? "done" : open ? "current" : "locked";
@@ -175,78 +239,155 @@
       </div>`, "home");
     app.querySelectorAll(".lesson-row[data-lesson]").forEach((row) => row.addEventListener("click", () => {
       if (row.dataset.open === "1") location.hash = `#/lesson/${c.id}/${row.dataset.lesson}`;
-      else { row.style.animation = "shake .4s"; setTimeout(() => (row.style.animation = ""), 450); toast("🔒 " + t("lockedHint")); }
+      else { row.style.animation = "shake .4s"; setTimeout(() => (row.style.animation = ""), 450); lockedHint(c, c.plan.findIndex((p) => p.id === row.dataset.lesson)); }
     }));
     $("#get-cert").addEventListener("click", () => { if (done) location.hash = `#/cert/${c.id}`; });
   }
 
   // ---------- Lesson ----------
+  // A lesson is passed when the quiz is passed (PASS of 10) AND every auto-checked task is solved.
+  const autoTasks = (l) => (l.tasks || []).map((tk, i) => ({ tk, i })).filter(({ tk }) => tk.check !== false && Runner.supported(tk.lang) && Array.isArray(tk.tests) && tk.tests.length);
+  function missingFor(l, rec) {
+    rec = rec || {};
+    const solved = rec.solved || [];
+    return {
+      quiz: !rec.quizPassed,
+      tasks: autoTasks(l).filter(({ i }) => !solved.includes(i)).map(({ i }) => i + 1)
+    };
+  }
+  async function updatePassed(c, l, rec) {
+    const m = missingFor(l, rec);
+    if (!rec.passed && !m.quiz && !m.tasks.length) {
+      rec.passed = true; rec.passedAt = Date.now();
+      await saveRec(rec);
+      await DB.log("pass", { course: c.id, lesson: l.id, score: rec.bestScore });
+      return true;
+    }
+    await saveRec(rec);
+    return false;
+  }
+  function lockedHint(c, idx) {
+    // Find the first lesson before idx that is not passed.
+    let k = 0;
+    while (k < idx && isPassed(c.plan[k].id)) k++;
+    const p = c.plan[k], written = !!c.lessons[k];
+    const text = written
+      ? t("lockedNeed", { n: k + 1, title: p.title })
+      : t("lockedSoon", { n: k + 1, title: p.title });
+    modal({ icon: "🔒", title: t("locked"), text, ok: written ? t("goToLesson") : "OK", cancel: t("cancel") })
+      .then((ok) => { if (ok && written) location.hash = `#/lesson/${c.id}/${p.id}`; });
+  }
+
   async function viewLesson(cid, lid, tab) {
     const c = course(cid);
-    const idx = c ? c.lessons.findIndex((l) => l.id === lid) : -1;
+    const idx = c ? c.lessons.findIndex((l) => l && l.id === lid) : -1;
     if (idx < 0) return (location.hash = "#/");
-    if (!isUnlocked(c, idx)) { toast("🔒 " + t("lockedHint")); return (location.hash = `#/course/${cid}`); }
+    if (!isUnlocked(c, idx)) { location.hash = `#/course/${cid}`; setTimeout(() => lockedHint(c, idx), 300); return; }
     const l = c.lessons[idx];
     let rec = getRec(c, l);
+    rec.solved = rec.solved || []; rec.code = rec.code || {};
     if (!progress[l.id]) { await saveRec(rec); await DB.log("start", { course: c.id, lesson: l.id }); }
+    await DB.setSetting("lastLesson", { course: c.id, lesson: l.id, ts: Date.now() });
     tab = tab || "theory";
+    const translated = I18N.lang === "ru" || (l.body && typeof l.body === "object" && l.body[I18N.lang]);
 
     const tasks = l.tasks.map((tk, i) => {
       const shown = rec.solutions.includes(i);
-      return `<div class="card task"><h4>🧩 <span data-i18n="task"></span> ${i + 1}</h4>
-        <p class="q">${esc(tk.q)}</p>
-        <button class="btn btn-ghost btn-sm show-sol ${shown ? "hidden" : ""}" data-i="${i}">👁 <span data-i18n="showSolution"></span></button>
+      const lang = tk.lang || langOf(c.id);
+      const auto = tk.check !== false && Runner.supported(lang) && Array.isArray(tk.tests) && tk.tests.length;
+      const solved = rec.solved.includes(i);
+      return `<div class="card task ${solved ? "solved" : ""}" data-task="${i}">
+        <h4>🧩 <span data-i18n="task"></span> ${i + 1} ${auto ? (solved ? `<span class="badge ok">✓ <span data-i18n="solved"></span></span>` : `<span class="badge" data-i18n="autoCheck"></span>`) : ""}</h4>
+        <p class="q">${esc(L(tk.q)).replace(/\n/g, "<br>")}</p>
+        ${auto && lang !== "html" ? `<div class="examples">${tk.tests.map((x, k) => `<div class="ex"><b>${esc(t("example", { n: k + 1 }))}</b>${lang === "sql" ? "" : `<div><small data-i18n="inputLbl"></small><pre>${esc(x.input || "—")}</pre></div>`}<div><small data-i18n="expectedLbl"></small><pre>${esc(x.expected)}</pre></div></div>`).join("")}</div>` : ""}
+        <div class="row task-actions">
+          ${auto ? `<button class="btn btn-sm solve-btn" data-i="${i}">✍️ <span data-i18n="solve"></span></button>` : ""}
+          <button class="btn btn-ghost btn-sm show-sol ${shown ? "hidden" : ""}" data-i="${i}">👁 <span data-i18n="showSolution"></span></button>
+        </div>
+        ${auto ? `<div class="editor-box hidden" id="ed-${i}">
+          <div class="editor-host"></div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn btn-sm run-btn" data-i="${i}">▶ <span data-i18n="checkSolution"></span></button>
+            <button class="btn btn-ghost btn-sm reset-btn" data-i="${i}" data-i18n="resetCode"></button>
+            <span class="muted run-status"></span>
+          </div>
+          <div class="test-results"></div>
+        </div>` : ""}
         <div class="solution ${shown ? "open" : ""}" id="sol-${i}"><div>
           <h4 style="margin-top:6px">✅ <span data-i18n="solution"></span></h4>
-          ${renderMd("```" + langOf(c.id) + "\n" + tk.solution + "\n```")}
-          <div class="method"><b data-i18n="method"></b><br>${esc(tk.method)}</div>
+          ${renderMd("```" + lang + "\n" + L(tk.solution) + "\n```")}
+          <div class="method"><b data-i18n="method"></b><br>${esc(L(tk.method)).replace(/\n/g, "<br>")}</div>
         </div></div></div>`;
     }).join("");
 
     const quiz = l.quiz.map((q, qi) => `<div class="card quiz-q" data-q="${qi}">
-        <div class="qt"><span class="n">${String(qi + 1).padStart(2, "0")}</span><span>${esc(q.q)}</span></div>
-        <div class="opts">${q.o.map((o, oi) => `<button class="opt" data-o="${oi}" type="button"><span class="mark">${"ABCD"[oi]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+        <div class="qt"><span class="n">${String(qi + 1).padStart(2, "0")}</span><span>${esc(L(q.q))}</span></div>
+        <div class="opts">${L(q.o).map((o, oi) => `<button class="opt" data-o="${oi}" type="button"><span class="mark">${"ABCD"[oi]}</span><span>${esc(o)}</span></button>`).join("")}</div>
+        <div class="feedback hidden"></div>
       </div>`).join("");
 
     const next = c.lessons[idx + 1];
+    const m0 = missingFor(l, rec);
     render(`
       <div class="crumbs"><a href="#/" data-i18n="courses"></a> › <a href="#/course/${c.id}">${esc(c.title)}</a> › <span>${idx + 1}</span></div>
       <h1 class="page-title">${esc(l.title)}</h1>
       <span class="badge" data-i18n="level_${l.level}"></span> ${rec.passed ? `<span class="badge ok">✓ <span data-i18n="completed"></span> · ${rec.bestScore}/10</span>` : ""}
+      ${translated ? "" : `<div class="tip">🌐 <span data-i18n="translationMissing"></span></div>`}
       <div class="tabs" role="tablist">
         <button data-tab="theory">📖 <span data-i18n="theory"></span></button>
-        <button data-tab="practice">🧩 <span data-i18n="practice"></span></button>
-        <button data-tab="quiz">🎯 <span data-i18n="quiz"></span>${rec.passed ? "" : '<span class="dot"></span>'}</button>
+        <button data-tab="practice">🧩 <span data-i18n="practice"></span>${m0.tasks.length ? '<span class="dot"></span>' : ""}</button>
+        <button data-tab="quiz">🎯 <span data-i18n="quiz"></span>${rec.quizPassed ? "" : '<span class="dot"></span>'}</button>
       </div>
-      <section data-pane="theory" class="card lesson-body">${renderMd(l.body)}
+      <section data-pane="theory" class="card lesson-body">${l.topics && l.topics.length ? `<div class="topics">${l.topics.map((x) => `<span>${esc(x.replace(/`/g, ""))}</span>`).join("")}</div>` : ""}${renderMd(L(l.body))}
         <div class="actions"><button class="btn" data-goto="practice">🧩 <span data-i18n="practice"></span> →</button></div></section>
-      <section data-pane="practice" class="stagger">${tasks}
+      <section data-pane="practice">
+        <p class="sub" data-i18n="passReq"></p>
+        <div class="stagger">${tasks}</div>
         <div class="actions"><button class="btn" data-goto="quiz">🎯 <span data-i18n="quiz"></span> →</button></div></section>
       <section data-pane="quiz">
         <p class="sub">${esc(t("quizIntro", { n: PASS() }))}</p>
         <div id="quiz" class="stagger">${quiz}</div>
         <div id="quiz-result"></div>
-        <div class="actions" id="quiz-actions"><button class="btn btn-lg" id="check" data-i18n="checkAnswers"></button></div>
-      </section>`, "home");
+        <div class="actions" id="quiz-actions"></div>
+      </section>
+      <div id="lesson-status"></div>`, "home");
 
     const showTab = (name) => {
       app.querySelectorAll("[data-pane]").forEach((p) => p.classList.toggle("hidden", p.dataset.pane !== name));
       app.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
       const pane = app.querySelector(`[data-pane="${name}"]`);
       pane.style.animation = "none"; void pane.offsetWidth; pane.style.animation = "pageIn .45s var(--ease) both";
+      app.querySelectorAll(".CodeMirror").forEach((cm) => cm.CodeMirror && cm.CodeMirror.refresh());
     };
     showTab(tab);
     app.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => showTab(b.dataset.tab)));
     app.querySelectorAll("[data-goto]").forEach((b) => b.addEventListener("click", () => { showTab(b.dataset.goto); window.scrollTo({ top: 0, behavior: "smooth" }); }));
 
-    // Solutions: 1st click -> confirmation, 2nd click (confirm) -> reveal.
+    // Status banner: what is still needed to pass the lesson.
+    function renderStatus(justPassed) {
+      const box = $("#lesson-status");
+      const m = missingFor(l, rec);
+      if (rec.passed) {
+        box.innerHTML = `<div class="card quiz-result ok" style="margin-top:24px"><div class="big">✓</div><h2>${esc(t("passed"))}</h2>
+          <div class="actions">${next ? `<a class="btn" href="#/lesson/${c.id}/${next.id}">${esc(t("nextLesson"))} →</a>` : `<a class="btn" href="#/course/${c.id}">${esc(t("backToCourse"))}</a>`}
+          ${courseDone(c) ? `<a class="btn" href="#/cert/${c.id}">🏆 ${esc(t("getCertificate"))}</a>` : ""}</div></div>`;
+        if (justPassed) { FX.confetti(200); box.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      } else {
+        const parts = [];
+        if (m.quiz) parts.push(t("needQuiz", { n: PASS() }));
+        if (m.tasks.length) parts.push(t("needTasks", { list: m.tasks.join(", ") }));
+        box.innerHTML = `<div class="tip" style="margin-top:24px">🎯 ${esc(parts.join(" · "))}</div>`;
+      }
+    }
+    renderStatus(false);
+
+    // Solutions: 1st click -> confirmation, confirm -> reveal.
     app.querySelectorAll(".show-sol").forEach((b) => b.addEventListener("click", async () => {
       const i = +b.dataset.i;
       const ok = await modal({ icon: "🤔", title: t("confirmTitle"), text: t("confirmText"), ok: t("yesShow") });
       if (!ok) return;
       b.classList.add("hidden");
       $("#sol-" + i).classList.add("open");
-      rec = getRec(c, l);
       if (!rec.solutions.includes(i)) {
         rec.solutions = [...rec.solutions, i];
         await saveRec(rec);
@@ -254,63 +395,106 @@
       }
     }));
 
-    // Quiz
+    // Code editor + auto-check.
+    const editors = {};
+    app.querySelectorAll(".solve-btn").forEach((b) => b.addEventListener("click", () => {
+      const i = +b.dataset.i, tk = l.tasks[i], lang = tk.lang || langOf(c.id);
+      const box = $("#ed-" + i);
+      box.classList.toggle("hidden");
+      if (!editors[i]) {
+        editors[i] = Editor.create(box.querySelector(".editor-host"), lang, rec.code[i] ?? L(tk.starter) ?? "");
+        let saveT;
+        editors[i].on("change", () => { clearTimeout(saveT); saveT = setTimeout(() => { rec.code[i] = editors[i].getValue(); saveRec(rec); }, 600); });
+        if (lang === "python") {
+          const st = box.querySelector(".run-status"); st.textContent = t("loadingPython");
+          Runner.warmup().then(() => { if (st.textContent === t("loadingPython")) st.textContent = ""; });
+        }
+      }
+      if (!box.classList.contains("hidden")) setTimeout(() => { editors[i].refresh(); editors[i].focus(); }, 50);
+    }));
+    app.querySelectorAll(".reset-btn").forEach((b) => b.addEventListener("click", () => {
+      const i = +b.dataset.i; editors[i].setValue(L(l.tasks[i].starter) || ""); editors[i].focus();
+    }));
+    app.querySelectorAll(".run-btn").forEach((b) => b.addEventListener("click", async () => {
+      const i = +b.dataset.i, tk = l.tasks[i], lang = tk.lang || langOf(c.id);
+      const box = $("#ed-" + i), st = box.querySelector(".run-status"), out = box.querySelector(".test-results");
+      const code = editors[i].getValue();
+      rec.code[i] = code;
+      b.disabled = true; st.textContent = lang === "python" ? t("loadingPython") : t("checking");
+      if (lang === "python") { await Runner.warmup(); st.textContent = t("checking"); }
+      const res = await Runner.check(tk, lang, code);
+      b.disabled = false;
+      const okCount = res.filter((r) => r.pass).length;
+      const all = okCount === tk.tests.length;
+      st.innerHTML = all ? `<b class="ok-text">✓ ${esc(t("allTestsPassed"))}</b>` : `<b class="bad-text">${esc(t("testsFailed", { a: okCount, b: tk.tests.length }))}</b>`;
+      out.innerHTML = res.map((r, k) => lang === "html"
+        ? `<div class="test ${r.pass ? "pass" : "fail"}"><b>${r.pass ? "✓" : "✗"} ${esc(t("example", { n: k + 1 }))}:</b> ${esc(r.label)}${r.error ? `<pre>${esc(r.error)}</pre>` : ""}</div>`
+        : `<div class="test ${r.pass ? "pass" : "fail"}"><b>${r.pass ? "✓" : "✗"} ${esc(t("example", { n: k + 1 }))}</b>
+            <div class="tgrid">${lang === "sql" ? "" : `<div><small data-i18n="inputLbl"></small><pre>${esc(r.input || "—")}</pre></div>`}
+            <div><small data-i18n="expectedLbl"></small><pre>${esc(r.expected)}</pre></div>
+            <div><small data-i18n="actualLbl"></small><pre>${esc(r.actual || "")}</pre></div></div>
+            ${r.error ? `<pre class="err">${esc(r.error)}</pre>` : ""}</div>`).join("");
+      I18N.apply(out);
+      await DB.log("check", { course: c.id, lesson: l.id, task: i + 1, ok: all });
+      if (all && !rec.solved.includes(i)) {
+        rec.solved = [...rec.solved, i];
+        const card = app.querySelector(`.task[data-task="${i}"]`);
+        card.classList.add("solved");
+        const badge = card.querySelector("h4 .badge"); if (badge) { badge.className = "badge ok"; badge.innerHTML = "✓ " + esc(t("solved")); }
+        FX.confetti(60);
+        const justPassed = await updatePassed(c, l, rec);
+        renderStatus(justPassed);
+      } else await saveRec(rec);
+    }));
+
+    // Quiz: every answer is checked immediately; the result appears after the last answer.
     const answers = new Array(l.quiz.length).fill(null);
     app.querySelectorAll(".quiz-q").forEach((qEl) => {
-      const qi = +qEl.dataset.q;
-      qEl.querySelectorAll(".opt").forEach((o) => o.addEventListener("click", () => {
-        qEl.querySelectorAll(".opt").forEach((x) => x.classList.remove("sel"));
-        o.classList.add("sel"); answers[qi] = +o.dataset.o;
+      const qi = +qEl.dataset.q, q = l.quiz[qi];
+      qEl.querySelectorAll(".opt").forEach((o) => o.addEventListener("click", async () => {
+        if (answers[qi] !== null) return;
+        answers[qi] = +o.dataset.o;
+        const right = answers[qi] === q.a;
+        qEl.querySelector(".opts").classList.add("locked");
+        o.classList.add("sel");
+        qEl.querySelectorAll(".opt").forEach((x) => {
+          if (+x.dataset.o === q.a) x.classList.add("right");
+          else if (x === o) x.classList.add("wrong");
+        });
+        const fb = qEl.querySelector(".feedback");
+        fb.className = "feedback " + (right ? "ok" : "bad");
+        fb.innerHTML = `<b>${esc(right ? t("correct") : t("incorrect"))}</b>${q.e ? " " + esc(L(q.e)) : ""}`;
+        if (answers.every((a) => a !== null)) await finishQuiz();
+        else {
+          const nextQ = app.querySelector(`.quiz-q[data-q="${answers.findIndex((a) => a === null)}"]`);
+          if (nextQ && qi < l.quiz.length - 1) setTimeout(() => nextQ.scrollIntoView({ behavior: "smooth", block: "center" }), 700);
+        }
       }));
     });
-    $("#check").addEventListener("click", async () => {
-      const firstEmpty = answers.findIndex((a) => a === null);
-      if (firstEmpty >= 0) {
-        toast("⚠️ " + t("answerAll"));
-        const el = app.querySelector(`.quiz-q[data-q="${firstEmpty}"]`);
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
-        el.style.animation = "shake .4s"; setTimeout(() => (el.style.animation = ""), 450);
-        return;
-      }
-      let score = 0;
-      app.querySelectorAll(".quiz-q").forEach((qEl) => {
-        const qi = +qEl.dataset.q, right = l.quiz[qi].a;
-        qEl.querySelector(".opts").classList.add("locked");
-        qEl.querySelectorAll(".opt").forEach((o) => {
-          const oi = +o.dataset.o;
-          if (oi === right) o.classList.add("right");
-          else if (oi === answers[qi]) o.classList.add("wrong");
-        });
-        if (answers[qi] === right) score++;
-      });
-      const passed = score >= PASS();
-      rec = getRec(c, l);
-      const firstPass = passed && !rec.passed;
+    async function finishQuiz() {
+      const score = answers.filter((a, i) => a === l.quiz[i].a).length;
+      const ok = score >= PASS();
       rec.attempts = (rec.attempts || 0) + 1;
       rec.bestScore = Math.max(rec.bestScore || 0, score);
       rec.scores = [...(rec.scores || []), score];
-      if (passed) { rec.passed = true; rec.passedAt = rec.passedAt || Date.now(); }
-      await saveRec(rec);
-      await DB.log(passed ? "pass" : "fail", { course: c.id, lesson: l.id, score });
-
+      if (ok) rec.quizPassed = true;
+      await DB.log(ok ? "quiz" : "fail", { course: c.id, lesson: l.id, score });
       const res = $("#quiz-result");
-      res.innerHTML = `<div class="card quiz-result ${passed ? "ok" : "bad"}">
+      res.innerHTML = `<div class="card quiz-result ${ok ? "ok" : "bad"}">
         <div class="big">${score}/10</div>
-        <h2>${esc(passed ? t("passed") : t("failed", { n: PASS() }))}</h2>
+        <h2>${esc(ok ? t("quizDone") : t("failed", { n: PASS() }))}</h2>
         <p class="muted">${esc(t("score", { a: score, b: 10 }))}</p></div>`;
-      $("#quiz-actions").innerHTML = `
-        <button class="btn btn-ghost" id="retry">↻ ${esc(t("retry"))}</button>
-        ${passed && next ? `<a class="btn" href="#/lesson/${c.id}/${next.id}">${esc(t("nextLesson"))} →</a>` : ""}
-        ${passed && !next ? `<a class="btn" href="#/course/${c.id}">${esc(t("backToCourse"))}</a>` : ""}
-        ${passed && courseDone(c) ? `<a class="btn" href="#/cert/${c.id}">🏆 ${esc(t("getCertificate"))}</a>` : ""}`;
+      $("#quiz-actions").innerHTML = `<button class="btn btn-ghost" id="retry">↻ ${esc(t("retry"))}</button>`;
       $("#retry").addEventListener("click", () => viewLesson(cid, lid, "quiz"));
       res.scrollIntoView({ behavior: "smooth", block: "center" });
-      if (passed) FX.confetti(firstPass ? 200 : 90);
-    });
+      const justPassed = await updatePassed(c, l, rec);
+      renderStatus(justPassed);
+      if (ok && !justPassed) FX.confetti(90);
+    }
   }
 
   function langOf(cid) {
-    return { python: "python", html: "html", javascript: "javascript", fastapi: "python", docker: "bash", mysql: "sql", postgresql: "sql" }[cid] || "";
+    return { html: "html", javascript: "javascript", databases: "sql", mysql: "sql", postgresql: "sql", git: "bash", devops: "bash", docker: "bash" }[cid] || "python";
   }
 
   // ---------- Certificate ----------
@@ -369,7 +553,7 @@
     x.fillStyle = "#cfeedd"; x.font = `400 34px ${F}`; x.fillText(t("certCompleted"), W / 2, 620);
     x.fillStyle = c.color; x.font = `800 80px ${F}`; x.fillText(c.title, W / 2, 725);
     x.fillStyle = "#8fbfa6"; x.font = `400 28px ${F}`;
-    x.fillText(`${t("lessons")}: ${c.lessons.length} · 100%`, W / 2, 785);
+    x.fillText(`${t("lessons")}: ${c.plan.length} · 100%`, W / 2, 785);
     // footer
     x.font = `400 26px ${F}`; x.fillStyle = "#8fbfa6";
     x.textAlign = "left"; x.fillText(t("certDate"), 160, 930);
@@ -409,12 +593,12 @@
       const n = counts[today.getTime() - i * DAY] || 0;
       heat += `<span data-l="${n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 10 ? 3 : 4}" title="${fmtDate(today.getTime() - i * DAY)}: ${n}"></span>`;
     }
-    const icons = { start: "📖", pass: "✅", fail: "🎯", solution: "👁", cert: "🏆", join: "🌱" };
+    const icons = { start: "📖", pass: "✅", fail: "🎯", quiz: "🎯", check: "🧪", solution: "👁", cert: "🏆", join: "🌱", endday: "🌙" };
     const actList = acts.slice(0, 30).map((a) => {
       const c = a.data.course && course(a.data.course);
-      const l = c && c.lessons.find((x) => x.id === a.data.lesson);
+      const l = c && c.plan.find((x) => x.id === a.data.lesson);
       const what = [c && c.title, l && l.title].filter(Boolean).join(" · ");
-      const extra = a.data.score !== undefined ? ` — ${a.data.score}/10` : a.data.task ? ` — #${a.data.task}` : "";
+      const extra = a.data.score !== undefined ? ` — ${a.data.score}/10` : a.data.task ? ` — #${a.data.task}${a.type === "check" ? (a.data.ok ? " ✓" : " ✗") : ""}` : "";
       return `<li><div class="ai">${icons[a.type] || "•"}</div><div><b>${esc(t("act_" + a.type))}</b>${extra}<small>${esc(what)}</small><small>${fmtDateTime(a.ts)}</small></div></li>`;
     }).join("");
     const cp = window.COURSES.map((c) => { const p = coursePct(c); return `<div class="cp-row" style="--c:${c.color}"><span>${esc(c.title)}</span><div class="bar"><span data-w="${p}"></span></div><b>${p}%</b></div>`; }).join("");
@@ -430,6 +614,7 @@
         <div class="card stat"><div class="v" data-count="${passedCount}">0</div><div class="k" data-i18n="lessonsDone"></div></div>
         <div class="card stat"><div class="v" data-count="${attempts}">0</div><div class="k" data-i18n="quizzesPassed"></div></div>
         <div class="card stat"><div class="v" data-count="${avg}" data-suffix="%">0</div><div class="k" data-i18n="avgScore"></div></div>
+        <div class="card stat"><div class="v" data-count="${recs.reduce((s, r) => s + (r.solved ? r.solved.length : 0), 0)}">0</div><div class="k" data-i18n="tasksSolved"></div></div>
         <div class="card stat"><div class="v" data-count="${sols}">0</div><div class="k" data-i18n="solutionsViewed"></div></div>
         <div class="card stat"><div class="v" data-count="${certs.length}">0</div><div class="k" data-i18n="certificates"></div></div>
       </div>
@@ -471,7 +656,8 @@
       profile.name = v; await DB.saveProfile(profile); toast("✓ " + t("saved"));
     });
     app.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", async () => {
-      I18N.set(b.dataset.lang); await DB.setSetting("lang", b.dataset.lang); viewSettings();
+      I18N.set(b.dataset.lang); await DB.setSetting("lang", b.dataset.lang);
+      await window.loadTranslations(b.dataset.lang); window.buildCourses(); viewSettings();
     }));
     app.querySelectorAll('input[name="upd"]').forEach((r) => r.addEventListener("change", async () => {
       await DB.setSetting("updateMode", r.value);
@@ -521,12 +707,21 @@
   }
 
   async function init() {
+    window.buildCourses();
     FX.initBackground(); FX.initGlow(); FX.initRipple();
     await DB.open();
     I18N.set(await DB.getSetting("lang", I18N.detect()));
+    await window.loadTranslations(I18N.lang); window.buildCourses();
     profile = await DB.getProfile();
     await loadProgress();
     addEventListener("hashchange", route);
+    $("#end-day").addEventListener("click", endDay);
+    // Study time: count active (visible) time per day.
+    setInterval(async () => {
+      if (document.visibilityState !== "visible" || !profile) return;
+      const k = "time:" + dayKey();
+      await DB.setSetting(k, (await DB.getSetting(k, 0)) + 30);
+    }, 30000);
     addEventListener("online", netStatus); addEventListener("offline", netStatus); netStatus();
     addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; const card = $("#install-card"); card && card.classList.remove("hidden"); });
     await route();

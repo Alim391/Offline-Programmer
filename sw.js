@@ -1,6 +1,6 @@
 // Service worker: keeps the whole app in a local cache so it works fully offline.
 // Bump CACHE_VERSION together with APP_VERSION (js/config.js) and version.json on every release.
-const CACHE_VERSION = "0.1.0";
+const CACHE_VERSION = "0.2.0";
 const CACHE = "op-cache-" + CACHE_VERSION;
 const ASSETS = [
   "./",
@@ -13,14 +13,39 @@ const ASSETS = [
   "js/effects.js",
   "js/updater.js",
   "js/app.js",
+  "js/i18n-extra.js",
+  "js/editor.js",
+  "js/runner.js",
+  "js/runner-worker.js",
   "content/registry.js",
-  "content/python.js",
-  "content/html.js",
-  "content/javascript.js",
-  "content/fastapi.js",
-  "content/docker.js",
-  "content/mysql.js",
-  "content/postgresql.js",
+  // content:start
+  "content/catalog.js",
+  "content/i18n-index.js",
+  "content/lessons/docker.js",
+  "content/lessons/fastapi.js",
+  "content/lessons/mysql.js",
+  "content/lessons/postgresql.js",
+  "vendor/codemirror/closebrackets.js",
+  "vendor/codemirror/codemirror.css",
+  "vendor/codemirror/codemirror.js",
+  "vendor/codemirror/comment.js",
+  "vendor/codemirror/matchbrackets.js",
+  "vendor/codemirror/mode/css.js",
+  "vendor/codemirror/mode/htmlmixed.js",
+  "vendor/codemirror/mode/javascript.js",
+  "vendor/codemirror/mode/python.js",
+  "vendor/codemirror/mode/shell.js",
+  "vendor/codemirror/mode/sql.js",
+  "vendor/codemirror/mode/xml.js",
+  "vendor/pyodide/package.json",
+  "vendor/pyodide/pyodide-lock.json",
+  "vendor/pyodide/pyodide.asm.js",
+  "vendor/pyodide/pyodide.asm.wasm",
+  "vendor/pyodide/pyodide.js",
+  "vendor/pyodide/python_stdlib.zip",
+  "vendor/sqljs/sql-wasm.js",
+  "vendor/sqljs/sql-wasm.wasm",
+  // content:end
   "icons/icon.svg",
   "icons/icon-192.png",
   "icons/icon-512.png"

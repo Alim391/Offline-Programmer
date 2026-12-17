@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+// Validates lesson files and runs every auto-check task's reference solution against its tests.
+// Usage: node tools/validate_lessons.js [content/lessons/file.js ...]   (no args = all files)
+// Needs python3 on PATH for Python and SQL checks.
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const { spawnSync } = require("child_process");
+
+const ROOT = path.resolve(__dirname, "..");
+const ctx = { window: {}, console };
+ctx.window.I18N = { lang: "ru" };
+vm.createContext(ctx);
+const load = (f) => vm.runInContext(fs.readFileSync(f, "utf8"), ctx, { filename: f });
+load(path.join(ROOT, "content/registry.js"));
+ctx.addLessons = ctx.window.addLessons;
+ctx.registerCourse = ctx.window.registerCourse;
+load(path.join(ROOT, "content/catalog.js"));
+
+let files = process.argv.slice(2);
+if (!files.length) files = fs.readdirSync(path.join(ROOT, "content/lessons")).filter((f) => f.endsWith(".js")).map((f) => path.join("content/lessons", f));
+for (const f of files) load(path.resolve(ROOT, f));
+
+const plan = {};
+for (const c of ctx.window.CATALOG) c.plan.forEach((p, i) => { plan[p.id] = { course: c.id, idx: i, title: p.title }; });
+
+const norm = (s) => String(s ?? "").replace(/\r/g, "").split("\n").map((l) => l.replace(/\s+$/, "")).join("\n").replace(/\n+$/, "");
+const PY_PRELUDE = "import builtins, sys\ndef _i(p=''):\n    l = sys.stdin.readline()\n    if l == '':\n        raise EOFError('EOF')\n    return l.rstrip('\\n')\nbuiltins.input = _i\n";
+
+function runPython(code, input) {
+  const file = path.join(require("os").tmpdir(), `_op_code_${process.pid}.py`);
+  fs.writeFileSync(file, code);
+  const r = spawnSync("python3", ["-I", "-c", PY_PRELUDE + "exec(compile(open(sys.argv[1], encoding='utf-8').read(), '<exec>', 'exec'), {'__name__': '__main__'})", file],
+    { input: input || "", encoding: "utf8", timeout: 10000, env: { ...process.env, PYTHONIOENCODING: "utf-8" } });
+  return { out: r.stdout + (r.status !== 0 ? r.stderr : ""), ok: r.status === 0, err: r.stderr || (r.error && String(r.error)) };
+}
+function runSQL(code, setup) {
+  const py = "import sqlite3,sys,json\nd=json.load(sys.stdin)\nc=sqlite3.connect(':memory:')\nif d['s']: c.executescript(d['s'])\nrows=None\nfor stmt in [x for x in d['q'].split(';') if x.strip()]:\n    cur=c.execute(stmt)\n    if cur.description: rows=cur.fetchall()\nif rows is not None:\n    print('\\n'.join('|'.join('NULL' if v is None else str(v) for v in r) for r in rows))\n";
+  const r = spawnSync("python3", ["-I", "-c", py], { input: JSON.stringify({ s: setup || "", q: code }), encoding: "utf8", timeout: 10000 });
+  return { out: r.stdout, ok: r.status === 0, err: r.stderr };
+}
+function runJS(code, input) {
+  let out = "";
+  const lines = (input || "").split("\n"); let pos = 0;
+  const fmt = (v) => (typeof v === "string" ? v : JSON.stringify(v));
+  const con = { log: (...a) => { out += a.map(fmt).join(" ") + "\n"; } };
+  con.info = con.warn = con.error = con.log;
+  try {
+    vm.runInNewContext(`(function(console, prompt, input){\n${code}\n})(con, pr, inp)`, { con, pr: () => (pos < lines.length ? lines[pos++] : null), inp: input || "" }, { timeout: 5000 });
+    return { out, ok: true };
+  } catch (e) { return { out, ok: false, err: String(e) }; }
+}
+
+let errors = 0, checked = 0, lessons = 0;
+const err = (id, msg) => { errors++; console.log(`✗ ${id}: ${msg}`); };
+const isText = (v) => typeof v === "string" || (v && typeof v === "object" && typeof v.ru === "string");
+
+for (const [id, l] of Object.entries(ctx.window.LESSONS)) {
+  lessons++;
+  if (!plan[id]) { err(id, "id is not in content/catalog.js"); continue; }
+  if (!isText(l.body) || String(l.body.ru || l.body).length < 6000) err(id, `body too short (${String(l.body && (l.body.ru || l.body)).length} chars, need >= 6000)`);
+  if (!Array.isArray(l.tasks) || l.tasks.length !== 10) err(id, `need exactly 10 tasks, got ${l.tasks && l.tasks.length}`);
+  if (!Array.isArray(l.quiz) || l.quiz.length !== 10) err(id, `need exactly 10 quiz questions, got ${l.quiz && l.quiz.length}`);
+  (l.quiz || []).forEach((q, i) => {
+    if (!isText(q.q) || !Array.isArray(q.o) || q.o.length !== 4 || !(q.a >= 0 && q.a <= 3)) err(id, `quiz ${i + 1}: needs q, 4 options o, a in 0..3`);
+    if (!isText(q.e)) err(id, `quiz ${i + 1}: missing explanation e`);
+  });
+  (l.tasks || []).forEach((t, i) => {
+    const tag = `${id} task ${i + 1}`;
+    if (!isText(t.q) || !isText(t.solution) || !isText(t.method)) return err(tag, "needs q, solution, method");
+    if (t.check === false) return;
+    const lang = t.lang;
+    if (!["python", "javascript", "sql", "html"].includes(lang)) return err(tag, `auto-check task needs lang python|javascript|sql|html (or check:false), got ${lang}`);
+    if (!Array.isArray(t.tests) || t.tests.length !== 3) return err(tag, "needs exactly 3 tests");
+    if (lang === "html") { t.tests.forEach((x, k) => { if (typeof x.check !== "string") err(tag, `test ${k + 1}: html test needs check`); }); return; }
+    t.tests.forEach((x, k) => {
+      checked++;
+      if (typeof x.expected !== "string") return err(tag, `test ${k + 1}: expected must be a string`);
+      const r = lang === "python" ? runPython(t.solution, x.input) : lang === "sql" ? runSQL(t.solution, x.setup) : runJS(t.solution, x.input);
+      if (!r.ok) return err(tag, `test ${k + 1}: solution crashed: ${(r.err || "").trim().split("\n").pop()}`);
+      if (norm(r.out) !== norm(x.expected)) err(tag, `test ${k + 1}: expected ${JSON.stringify(norm(x.expected))}, solution printed ${JSON.stringify(norm(r.out))}`);
+    });
+  });
+}
+console.log(`\n${lessons} lessons, ${checked} tests run, ${errors} problems`);
+process.exit(errors ? 1 : 0);
