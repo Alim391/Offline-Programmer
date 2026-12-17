@@ -1,6 +1,6 @@
 // Service worker: keeps the whole app in a local cache so it works fully offline.
 // Bump CACHE_VERSION together with APP_VERSION (js/config.js) and version.json on every release.
-const CACHE_VERSION = "0.2.0";
+const CACHE_VERSION = "0.3.0";
 const CACHE = "op-cache-" + CACHE_VERSION;
 const ASSETS = [
   "./",
@@ -24,22 +24,32 @@ const ASSETS = [
   "content/lessons/basics.js",
   "content/lessons/databases-01.js",
   "content/lessons/databases-02.js",
+  "content/lessons/databases-03.js",
   "content/lessons/docker.js",
   "content/lessons/fastapi.js",
   "content/lessons/git-01.js",
   "content/lessons/html-01.js",
   "content/lessons/html-02.js",
+  "content/lessons/html-03.js",
   "content/lessons/javascript-01.js",
   "content/lessons/javascript-02.js",
+  "content/lessons/javascript-03.js",
+  "content/lessons/javascript-04.js",
   "content/lessons/mysql-01.js",
   "content/lessons/oop-01.js",
-  "content/lessons/postgresql.js",
+  "content/lessons/oop-02.js",
+  "content/lessons/oop-03.js",
+  "content/lessons/postgresql-01.js",
+  "content/lessons/postgresql-02.js",
   "content/lessons/python-01.js",
   "content/lessons/python-02.js",
   "content/lessons/python-03.js",
   "content/lessons/python-04.js",
   "content/lessons/python-05.js",
   "content/lessons/python-06.js",
+  "content/lessons/python-07.js",
+  "content/lessons/python-08.js",
+  "content/lessons/python-09.js",
   "vendor/codemirror/closebrackets.js",
   "vendor/codemirror/codemirror.css",
   "vendor/codemirror/codemirror.js",
