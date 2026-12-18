@@ -9,8 +9,14 @@ addLessons("python", [ { id: "python-7.1-1", body: `...`, tasks: [...], quiz: [.
 - `id` must be an id from `content/catalog.js` (the plan). Title, level and topic list come from the catalog —
   do NOT repeat them in the lesson. The lesson must cover **every topic listed for that id in the catalog**.
 - All learner-facing text is in **Russian** (translations are added later in separate files).
-- Lessons inside a course go from easy to hard; only use concepts taught in earlier lessons of the course
-  (or explain them briefly when you have to use them).
+- Lessons inside a course go from easy to hard. **Strict rule (the user insists on it): theory examples, tasks,
+  starter code, reference solutions and quiz questions may only use what was taught in EARLIER lessons of the
+  course plan (content/catalog.js order) or in THIS lesson's theory.** The learner starts from absolute zero.
+  Example: f-strings must not appear before the lesson that teaches them; `split()` must not appear in a task
+  before string methods are taught. If something new is unavoidable, the theory of this lesson must teach it
+  first in its own short section (what it is, an example, what it prints).
+- Python course: the first lessons (py-0-1 print, py-0-2 input/int/float, py-0-3 output with sep/end and basic
+  f-strings) teach the tools every later task relies on.
 
 ## body — theory (markdown-lite, string)
 Rendered by `renderMd` in `content/registry.js`. Supported: `## Heading`, `### Sub`, paragraphs, `- list`,
@@ -27,7 +33,7 @@ Requirements:
 ## tasks — exactly 10 practice tasks, from easy to hard
 ```js
 {
-  q: "Условие задачи. Чётко опишите формат ввода и вывода.",
+  q: "Напишите программу, которая ...\n\nВходные данные:\nВ первой строке — целое число n (от 1 до 100).\n\nВыходные данные:\nВыведите одно число — n, умноженное на 2.",
   lang: "python",                 // python | javascript | sql | html   (auto-checked)
   starter: "# необязательный стартовый код\n",
   solution: "n = int(input())\nprint(n * 2)",
@@ -39,6 +45,20 @@ Requirements:
   ]
 }
 ```
+### Task statement standard (mandatory for every task)
+The learner must understand the task without guessing. Every `q` has three parts, as plain text:
+1. **What to do** — 1–3 plain sentences in simple words; no vague phrases like «обработайте данные».
+2. `Входные данные:` — exactly what arrives, line by line: how many lines, what each line contains,
+   its type (целое число / дробное число / строка / слова через пробел) and range or limits.
+   If the program gets no input, write «Входных данных нет.»
+3. `Выходные данные:` — exactly what to print: how many lines, in what order, the exact format
+   (separators, spaces, words, rounding, «Да»/«Нет» spelling).
+The UI shows the 3 tests below the statement as «Пример 1–3» (input + expected output), so don't repeat examples
+in `q` unless a short one helps understanding. For SQL use `Таблицы:` (columns and their meaning) instead of
+`Входные данные:`, and `Выходные данные:` for the columns and ORDER BY the result must have. For HTML use
+`Что должно быть на странице:` with a list of requirements that the checks test. For `check: false` tasks
+write `Что сделать:` and `Результат:` (what the learner should see or get).
+
 How checking works (offline, in the browser):
 - **python** (Pyodide, Python 3.12, standard library only): the program reads stdin with `input()` (prompt text is
   ignored, so `input("Число: ")` is fine) and prints with `print()`. `input` = lines joined with `\n`.

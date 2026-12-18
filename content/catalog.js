@@ -116,8 +116,26 @@ window.CATALOG = [
   "title": "Python",
   "icon": "Py",
   "color": "#3fd68a",
-  "description": "Язык Python от установки до модулей: синтаксис, типы данных, коллекции, функции, файлы и инструменты.",
+  "description": "Язык Python с полного нуля: print и input, типы данных, условия, циклы, коллекции, функции, исключения и файлы.",
   "plan": [
+   {
+    "id": "py-0-1",
+    "title": "Что такое Python. Первая программа: print()",
+    "level": "beginner",
+    "topics": []
+   },
+   {
+    "id": "py-0-2",
+    "title": "Ввод данных: input(), int() и float()",
+    "level": "beginner",
+    "topics": []
+   },
+   {
+    "id": "py-0-3",
+    "title": "Красивый вывод: sep, end и f-строки",
+    "level": "beginner",
+    "topics": []
+   },
    {
     "id": "python-2-1",
     "title": "Основы Python — часть 1",
@@ -211,23 +229,6 @@ window.CATALOG = [
      "Сильная типизация",
      "Имена переменных",
      "Область видимости переменных"
-    ]
-   },
-   {
-    "id": "python-4-2",
-    "title": "Переменные — часть 2",
-    "section": "4",
-    "level": "beginner",
-    "topics": [
-     "Локальные переменные",
-     "Глобальные переменные",
-     "Nonlocal",
-     "Global",
-     "Константы",
-     "Удаление переменных",
-     "Объекты и ссылки",
-     "Идентификаторы объектов",
-     "Изменяемость объектов"
     ]
    },
    {
@@ -964,6 +965,23 @@ window.CATALOG = [
     ]
    },
    {
+    "id": "python-4-2",
+    "title": "Переменные — часть 2",
+    "section": "4",
+    "level": "beginner",
+    "topics": [
+     "Локальные переменные",
+     "Глобальные переменные",
+     "Nonlocal",
+     "Global",
+     "Константы",
+     "Удаление переменных",
+     "Объекты и ссылки",
+     "Идентификаторы объектов",
+     "Изменяемость объектов"
+    ]
+   },
+   {
     "id": "python-34",
     "title": "Анонимные функции",
     "section": "34",
@@ -1220,111 +1238,6 @@ window.CATALOG = [
     ]
    },
    {
-    "id": "python-47-1",
-    "title": "Модуль pathlib — часть 1",
-    "section": "47",
-    "level": "intermediate",
-    "topics": [
-     "`Path`",
-     "`PurePath`",
-     "`PurePosixPath`",
-     "`PureWindowsPath`",
-     "`exists()`",
-     "`is_file()`",
-     "`is_dir()`",
-     "`mkdir()`",
-     "`rmdir()`",
-     "`unlink()`",
-     "`rename()`",
-     "`replace()`",
-     "`glob()`",
-     "`rglob()`"
-    ]
-   },
-   {
-    "id": "python-47-2",
-    "title": "Модуль pathlib — часть 2",
-    "section": "47",
-    "level": "intermediate",
-    "topics": [
-     "`iterdir()`",
-     "`resolve()`",
-     "`absolute()`",
-     "`suffix`",
-     "`suffixes`",
-     "`stem`",
-     "`name`",
-     "`parent`",
-     "`parents`",
-     "`read_text()`",
-     "`write_text()`",
-     "`read_bytes()`",
-     "`write_bytes()`"
-    ]
-   },
-   {
-    "id": "python-48-1",
-    "title": "Модуль os — часть 1",
-    "section": "48",
-    "level": "intermediate",
-    "topics": [
-     "`os.getcwd()`",
-     "`os.chdir()`",
-     "`os.listdir()`",
-     "`os.mkdir()`",
-     "`os.makedirs()`",
-     "`os.remove()`",
-     "`os.rmdir()`",
-     "`os.rename()`",
-     "`os.replace()`",
-     "`os.walk()`",
-     "`os.scandir()`",
-     "`os.stat()`"
-    ]
-   },
-   {
-    "id": "python-48-2",
-    "title": "Модуль os — часть 2",
-    "section": "48",
-    "level": "intermediate",
-    "topics": [
-     "`os.path`",
-     "`os.environ`",
-     "`os.getenv()`",
-     "`os.putenv()`",
-     "`os.system()`",
-     "`os.name`",
-     "`os.cpu_count()`",
-     "`os.getpid()`",
-     "`os.getppid()`",
-     "Переменные окружения",
-     "Работа с процессами",
-     "Права доступа"
-    ]
-   },
-   {
-    "id": "python-49",
-    "title": "Модуль shutil",
-    "section": "49",
-    "level": "intermediate",
-    "topics": [
-     "`copy()`",
-     "`copy2()`",
-     "`copyfile()`",
-     "`copytree()`",
-     "`move()`",
-     "`rmtree()`",
-     "`disk_usage()`",
-     "`which()`",
-     "`make_archive()`",
-     "`unpack_archive()`",
-     "Архивирование",
-     "Копирование файлов",
-     "Перемещение файлов",
-     "Удаление директорий"
-    ]
-   },
-   {
     "id": "python-50-1",
     "title": "Модули — часть 1",
     "section": "50",
@@ -1376,308 +1289,6 @@ window.CATALOG = [
      "Публичные интерфейсы пакетов",
      "Циклические зависимости",
      "Структура больших проектов"
-    ]
-   },
-   {
-    "id": "python-52-1",
-    "title": "Встроенные модули Python — часть 1",
-    "section": "52",
-    "level": "intermediate",
-    "topics": [
-     "`datetime`",
-     "`date`",
-     "`time`",
-     "`timedelta`",
-     "`timezone`",
-     "`tzinfo`",
-     "`zoneinfo`",
-     "`strftime()`",
-     "`strptime()`",
-     "`timestamp()`",
-     "`fromtimestamp()`",
-     "`math`",
-     "`cmath`",
-     "`statistics`"
-    ]
-   },
-   {
-    "id": "python-52-2",
-    "title": "Встроенные модули Python — часть 2",
-    "section": "52",
-    "level": "intermediate",
-    "topics": [
-     "`random`",
-     "`secrets`",
-     "`decimal`",
-     "`fractions`",
-     "`sys`",
-     "`os`",
-     "`platform`",
-     "`subprocess`",
-     "`signal`",
-     "`getpass`",
-     "`resource`",
-     "`json`",
-     "`csv`",
-     "`pickle`"
-    ]
-   },
-   {
-    "id": "python-52-3",
-    "title": "Встроенные модули Python — часть 3",
-    "section": "52",
-    "level": "intermediate",
-    "topics": [
-     "`marshal`",
-     "`struct`",
-     "`array`",
-     "`collections`",
-     "`itertools`",
-     "`functools`",
-     "`operator`",
-     "`re`",
-     "`string`",
-     "`textwrap`",
-     "`difflib`",
-     "`unicodedata`",
-     "`pprint`",
-     "`pathlib`"
-    ]
-   },
-   {
-    "id": "python-52-4",
-    "title": "Встроенные модули Python — часть 4",
-    "section": "52",
-    "level": "intermediate",
-    "topics": [
-     "`glob`",
-     "`fnmatch`",
-     "`shutil`",
-     "`tempfile`",
-     "`zipfile`",
-     "`tarfile`",
-     "`gzip`",
-     "`bz2`",
-     "`lzma`",
-     "`socket`",
-     "`ssl`",
-     "`http`",
-     "`urllib`",
-     "`ipaddress`"
-    ]
-   },
-   {
-    "id": "python-52-5",
-    "title": "Встроенные модули Python — часть 5",
-    "section": "52",
-    "level": "intermediate",
-    "topics": [
-     "`email`",
-     "`smtplib`",
-     "`imaplib`",
-     "`ftplib`",
-     "`logging`",
-     "`argparse`",
-     "`configparser`",
-     "`enum`",
-     "`uuid`",
-     "`hashlib`",
-     "`hmac`",
-     "`copy`",
-     "`inspect`",
-     "`dis`"
-    ]
-   },
-   {
-    "id": "python-52-6",
-    "title": "Встроенные модули Python — часть 6",
-    "section": "52",
-    "level": "intermediate",
-    "topics": [
-     "`traceback`",
-     "`warnings`",
-     "`abc`",
-     "`contextlib`",
-     "`weakref`",
-     "`gc`",
-     "`types`",
-     "`typing`",
-     "`pdb`",
-     "`timeit`",
-     "`profile`",
-     "`cProfile`",
-     "`trace`"
-    ]
-   },
-   {
-    "id": "python-80",
-    "title": "JSON",
-    "section": "80",
-    "level": "intermediate",
-    "topics": [
-     "JSON Syntax",
-     "`json.dumps()`",
-     "`json.dump()`",
-     "`json.loads()`",
-     "`json.load()`",
-     "JSON Encoding",
-     "JSON Decoding",
-     "JSON Serialization",
-     "JSON Deserialization",
-     "Вложенные JSON-объекты",
-     "Обработка JSON",
-     "JSON Schema",
-     "Работа с большими JSON-файлами"
-    ]
-   },
-   {
-    "id": "python-81",
-    "title": "CSV",
-    "section": "81",
-    "level": "intermediate",
-    "topics": [
-     "CSV Syntax",
-     "`csv.reader()`",
-     "`csv.writer()`",
-     "`csv.DictReader()`",
-     "`csv.DictWriter()`",
-     "Delimiters",
-     "Quoting",
-     "Headers",
-     "CSV Encoding",
-     "CSV Validation",
-     "Обработка больших CSV"
-    ]
-   },
-   {
-    "id": "python-128-1",
-    "title": "Виртуальные окружения — часть 1",
-    "section": "128",
-    "level": "advanced",
-    "topics": [
-     "Virtual Environments",
-     "`venv`",
-     "`virtualenv`",
-     "`virtualenvwrapper`",
-     "`pip`",
-     "`pip3`",
-     "`ensurepip`",
-     "`pip freeze`",
-     "`requirements.txt`"
-    ]
-   },
-   {
-    "id": "python-128-2",
-    "title": "Виртуальные окружения — часть 2",
-    "section": "128",
-    "level": "advanced",
-    "topics": [
-     "`pip install`",
-     "`pip uninstall`",
-     "`pip list`",
-     "`pip show`",
-     "`pip check`",
-     "`pip cache`",
-     "Package Management",
-     "Dependency Management",
-     "Environment Isolation"
-    ]
-   },
-   {
-    "id": "python-129",
-    "title": "Современные менеджеры зависимостей",
-    "section": "129",
-    "level": "advanced",
-    "topics": [
-     "Poetry",
-     "uv",
-     "PDM",
-     "Pipenv",
-     "Hatch",
-     "Rye",
-     "pyproject.toml",
-     "Dependency Locking",
-     "Dependency Groups",
-     "Optional Dependencies",
-     "Version Constraints",
-     "Semantic Versioning"
-    ]
-   },
-   {
-    "id": "python-130-1",
-    "title": "Качество кода — часть 1",
-    "section": "130",
-    "level": "advanced",
-    "topics": [
-     "Clean Code",
-     "Code Readability",
-     "Code Maintainability",
-     "Code Reusability",
-     "Code Refactoring",
-     "Code Review",
-     "Naming Conventions",
-     "Project Structure",
-     "Modular Design"
-    ]
-   },
-   {
-    "id": "python-130-2",
-    "title": "Качество кода — часть 2",
-    "section": "130",
-    "level": "advanced",
-    "topics": [
-     "Separation of Concerns",
-     "SOLID",
-     "DRY",
-     "KISS",
-     "YAGNI",
-     "PEP 8",
-     "PEP 257",
-     "PEP 20",
-     "PEP 484"
-    ]
-   },
-   {
-    "id": "python-131",
-    "title": "Форматирование и линтинг",
-    "section": "131",
-    "level": "advanced",
-    "topics": [
-     "Black",
-     "Ruff Formatter",
-     "isort",
-     "autopep8",
-     "YAPF",
-     "Ruff Linter",
-     "Flake8",
-     "Pylint",
-     "Pyflakes",
-     "Pycodestyle",
-     "Mypy",
-     "Pyright",
-     "Pre-commit",
-     "EditorConfig"
-    ]
-   },
-   {
-    "id": "python-132",
-    "title": "Документирование",
-    "section": "132",
-    "level": "advanced",
-    "topics": [
-     "README",
-     "Docstrings",
-     "API Documentation",
-     "Technical Documentation",
-     "Architecture Documentation",
-     "User Documentation",
-     "Sphinx",
-     "MkDocs",
-     "pdoc",
-     "autodoc",
-     "reStructuredText",
-     "Markdown",
-     "Mermaid Diagrams"
     ]
    },
    {
@@ -1846,138 +1457,6 @@ window.CATALOG = [
      "`AsyncExitStack`",
      "`nullcontext()`",
      "`chdir()`"
-    ]
-   },
-   {
-    "id": "python-78",
-    "title": "Модуль re",
-    "section": "78",
-    "level": "intermediate",
-    "topics": [
-     "Regular Expressions",
-     "`re.compile()`",
-     "`re.match()`",
-     "`re.search()`",
-     "`re.fullmatch()`",
-     "`re.findall()`",
-     "`re.finditer()`",
-     "`re.split()`",
-     "`re.sub()`",
-     "`re.subn()`",
-     "`re.escape()`",
-     "`re.purge()`"
-    ]
-   },
-   {
-    "id": "python-79-1",
-    "title": "Синтаксис регулярных выражений — часть 1",
-    "section": "79",
-    "level": "intermediate",
-    "topics": [
-     "Обычные символы",
-     "Метасимволы",
-     "Символьные классы",
-     "`[]`",
-     "`[^]`",
-     "`\\d`",
-     "`\\D`",
-     "`\\s`",
-     "`\\S`",
-     "`\\w`",
-     "`\\W`",
-     "`\\b`"
-    ]
-   },
-   {
-    "id": "python-79-2",
-    "title": "Синтаксис регулярных выражений — часть 2",
-    "section": "79",
-    "level": "intermediate",
-    "topics": [
-     "`\\B`",
-     "`^`",
-     "`$`",
-     "`.`",
-     "`*`",
-     "`+`",
-     "`?`",
-     "`{n}`",
-     "`{n,m}`",
-     "Альтернация `|`",
-     "Группы `()`",
-     "Именованные группы"
-    ]
-   },
-   {
-    "id": "python-79-3",
-    "title": "Синтаксис регулярных выражений — часть 3",
-    "section": "79",
-    "level": "intermediate",
-    "topics": [
-     "Backreferences",
-     "Lookahead",
-     "Negative Lookahead",
-     "Lookbehind",
-     "Negative Lookbehind",
-     "Greedy Matching",
-     "Lazy Matching",
-     "Flags",
-     "Multiline",
-     "Ignorecase",
-     "Dotall",
-     "Verbose"
-    ]
-   },
-   {
-    "id": "python-82",
-    "title": "XML",
-    "section": "82",
-    "level": "intermediate",
-    "topics": [
-     "XML Structure",
-     "XML Elements",
-     "XML Attributes",
-     "XML Namespaces",
-     "XML Parsing",
-     "XML Serialization",
-     "`xml.etree.ElementTree`",
-     "`xml.dom`",
-     "`xml.sax`",
-     "XPath",
-     "XSLT"
-    ]
-   },
-   {
-    "id": "python-83",
-    "title": "YAML",
-    "section": "83",
-    "level": "intermediate",
-    "topics": [
-     "YAML Syntax",
-     "YAML Parsing",
-     "YAML Serialization",
-     "`safe_load()`",
-     "`safe_dump()`",
-     "YAML Validation",
-     "Работа с конфигурациями"
-    ]
-   },
-   {
-    "id": "python-84",
-    "title": "Другие форматы",
-    "section": "84",
-    "level": "intermediate",
-    "topics": [
-     "TOML",
-     "INI",
-     "HTML",
-     "Markdown",
-     "Protocol Buffers",
-     "MessagePack",
-     "BSON",
-     "Avro",
-     "Parquet",
-     "ORC"
     ]
    },
    {
@@ -2931,6 +2410,581 @@ window.CATALOG = [
      "`verify()`",
      "`member`",
      "`nonmember`"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "stdlib",
+  "title": "Стандартная библиотека Python",
+  "icon": "lib",
+  "color": "#7fd1b9",
+  "description": "Готовые модули Python: pathlib, os, shutil, datetime, math, random, collections, itertools, logging и другие.",
+  "plan": [
+   {
+    "id": "stdlib-47-1",
+    "title": "Модуль pathlib — часть 1",
+    "section": "47",
+    "level": "intermediate",
+    "topics": [
+     "`Path`",
+     "`PurePath`",
+     "`PurePosixPath`",
+     "`PureWindowsPath`",
+     "`exists()`",
+     "`is_file()`",
+     "`is_dir()`",
+     "`mkdir()`",
+     "`rmdir()`",
+     "`unlink()`",
+     "`rename()`",
+     "`replace()`",
+     "`glob()`",
+     "`rglob()`"
+    ]
+   },
+   {
+    "id": "stdlib-47-2",
+    "title": "Модуль pathlib — часть 2",
+    "section": "47",
+    "level": "intermediate",
+    "topics": [
+     "`iterdir()`",
+     "`resolve()`",
+     "`absolute()`",
+     "`suffix`",
+     "`suffixes`",
+     "`stem`",
+     "`name`",
+     "`parent`",
+     "`parents`",
+     "`read_text()`",
+     "`write_text()`",
+     "`read_bytes()`",
+     "`write_bytes()`"
+    ]
+   },
+   {
+    "id": "stdlib-48-1",
+    "title": "Модуль os — часть 1",
+    "section": "48",
+    "level": "intermediate",
+    "topics": [
+     "`os.getcwd()`",
+     "`os.chdir()`",
+     "`os.listdir()`",
+     "`os.mkdir()`",
+     "`os.makedirs()`",
+     "`os.remove()`",
+     "`os.rmdir()`",
+     "`os.rename()`",
+     "`os.replace()`",
+     "`os.walk()`",
+     "`os.scandir()`",
+     "`os.stat()`"
+    ]
+   },
+   {
+    "id": "stdlib-48-2",
+    "title": "Модуль os — часть 2",
+    "section": "48",
+    "level": "intermediate",
+    "topics": [
+     "`os.path`",
+     "`os.environ`",
+     "`os.getenv()`",
+     "`os.putenv()`",
+     "`os.system()`",
+     "`os.name`",
+     "`os.cpu_count()`",
+     "`os.getpid()`",
+     "`os.getppid()`",
+     "Переменные окружения",
+     "Работа с процессами",
+     "Права доступа"
+    ]
+   },
+   {
+    "id": "stdlib-49",
+    "title": "Модуль shutil",
+    "section": "49",
+    "level": "intermediate",
+    "topics": [
+     "`copy()`",
+     "`copy2()`",
+     "`copyfile()`",
+     "`copytree()`",
+     "`move()`",
+     "`rmtree()`",
+     "`disk_usage()`",
+     "`which()`",
+     "`make_archive()`",
+     "`unpack_archive()`",
+     "Архивирование",
+     "Копирование файлов",
+     "Перемещение файлов",
+     "Удаление директорий"
+    ]
+   },
+   {
+    "id": "stdlib-52-1",
+    "title": "Встроенные модули Python — часть 1",
+    "section": "52",
+    "level": "intermediate",
+    "topics": [
+     "`datetime`",
+     "`date`",
+     "`time`",
+     "`timedelta`",
+     "`timezone`",
+     "`tzinfo`",
+     "`zoneinfo`",
+     "`strftime()`",
+     "`strptime()`",
+     "`timestamp()`",
+     "`fromtimestamp()`",
+     "`math`",
+     "`cmath`",
+     "`statistics`"
+    ]
+   },
+   {
+    "id": "stdlib-52-2",
+    "title": "Встроенные модули Python — часть 2",
+    "section": "52",
+    "level": "intermediate",
+    "topics": [
+     "`random`",
+     "`secrets`",
+     "`decimal`",
+     "`fractions`",
+     "`sys`",
+     "`os`",
+     "`platform`",
+     "`subprocess`",
+     "`signal`",
+     "`getpass`",
+     "`resource`",
+     "`json`",
+     "`csv`",
+     "`pickle`"
+    ]
+   },
+   {
+    "id": "stdlib-52-3",
+    "title": "Встроенные модули Python — часть 3",
+    "section": "52",
+    "level": "intermediate",
+    "topics": [
+     "`marshal`",
+     "`struct`",
+     "`array`",
+     "`collections`",
+     "`itertools`",
+     "`functools`",
+     "`operator`",
+     "`re`",
+     "`string`",
+     "`textwrap`",
+     "`difflib`",
+     "`unicodedata`",
+     "`pprint`",
+     "`pathlib`"
+    ]
+   },
+   {
+    "id": "stdlib-52-4",
+    "title": "Встроенные модули Python — часть 4",
+    "section": "52",
+    "level": "intermediate",
+    "topics": [
+     "`glob`",
+     "`fnmatch`",
+     "`shutil`",
+     "`tempfile`",
+     "`zipfile`",
+     "`tarfile`",
+     "`gzip`",
+     "`bz2`",
+     "`lzma`",
+     "`socket`",
+     "`ssl`",
+     "`http`",
+     "`urllib`",
+     "`ipaddress`"
+    ]
+   },
+   {
+    "id": "stdlib-52-5",
+    "title": "Встроенные модули Python — часть 5",
+    "section": "52",
+    "level": "intermediate",
+    "topics": [
+     "`email`",
+     "`smtplib`",
+     "`imaplib`",
+     "`ftplib`",
+     "`logging`",
+     "`argparse`",
+     "`configparser`",
+     "`enum`",
+     "`uuid`",
+     "`hashlib`",
+     "`hmac`",
+     "`copy`",
+     "`inspect`",
+     "`dis`"
+    ]
+   },
+   {
+    "id": "stdlib-52-6",
+    "title": "Встроенные модули Python — часть 6",
+    "section": "52",
+    "level": "intermediate",
+    "topics": [
+     "`traceback`",
+     "`warnings`",
+     "`abc`",
+     "`contextlib`",
+     "`weakref`",
+     "`gc`",
+     "`types`",
+     "`typing`",
+     "`pdb`",
+     "`timeit`",
+     "`profile`",
+     "`cProfile`",
+     "`trace`"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "formats",
+  "title": "Форматы данных",
+  "icon": "{ }",
+  "color": "#ffcc80",
+  "description": "JSON, CSV, XML, YAML, TOML и другие форматы: чтение, запись и обработка в Python.",
+  "plan": [
+   {
+    "id": "formats-80",
+    "title": "JSON",
+    "section": "80",
+    "level": "intermediate",
+    "topics": [
+     "JSON Syntax",
+     "`json.dumps()`",
+     "`json.dump()`",
+     "`json.loads()`",
+     "`json.load()`",
+     "JSON Encoding",
+     "JSON Decoding",
+     "JSON Serialization",
+     "JSON Deserialization",
+     "Вложенные JSON-объекты",
+     "Обработка JSON",
+     "JSON Schema",
+     "Работа с большими JSON-файлами"
+    ]
+   },
+   {
+    "id": "formats-81",
+    "title": "CSV",
+    "section": "81",
+    "level": "intermediate",
+    "topics": [
+     "CSV Syntax",
+     "`csv.reader()`",
+     "`csv.writer()`",
+     "`csv.DictReader()`",
+     "`csv.DictWriter()`",
+     "Delimiters",
+     "Quoting",
+     "Headers",
+     "CSV Encoding",
+     "CSV Validation",
+     "Обработка больших CSV"
+    ]
+   },
+   {
+    "id": "formats-82",
+    "title": "XML",
+    "section": "82",
+    "level": "intermediate",
+    "topics": [
+     "XML Structure",
+     "XML Elements",
+     "XML Attributes",
+     "XML Namespaces",
+     "XML Parsing",
+     "XML Serialization",
+     "`xml.etree.ElementTree`",
+     "`xml.dom`",
+     "`xml.sax`",
+     "XPath",
+     "XSLT"
+    ]
+   },
+   {
+    "id": "formats-83",
+    "title": "YAML",
+    "section": "83",
+    "level": "intermediate",
+    "topics": [
+     "YAML Syntax",
+     "YAML Parsing",
+     "YAML Serialization",
+     "`safe_load()`",
+     "`safe_dump()`",
+     "YAML Validation",
+     "Работа с конфигурациями"
+    ]
+   },
+   {
+    "id": "formats-84",
+    "title": "Другие форматы",
+    "section": "84",
+    "level": "intermediate",
+    "topics": [
+     "TOML",
+     "INI",
+     "HTML",
+     "Markdown",
+     "Protocol Buffers",
+     "MessagePack",
+     "BSON",
+     "Avro",
+     "Parquet",
+     "ORC"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "regex",
+  "title": "Регулярные выражения",
+  "icon": ".*",
+  "color": "#f48fb1",
+  "description": "Поиск и обработка текста по шаблонам: модуль re и синтаксис регулярных выражений.",
+  "plan": [
+   {
+    "id": "regex-78",
+    "title": "Модуль re",
+    "section": "78",
+    "level": "intermediate",
+    "topics": [
+     "Regular Expressions",
+     "`re.compile()`",
+     "`re.match()`",
+     "`re.search()`",
+     "`re.fullmatch()`",
+     "`re.findall()`",
+     "`re.finditer()`",
+     "`re.split()`",
+     "`re.sub()`",
+     "`re.subn()`",
+     "`re.escape()`",
+     "`re.purge()`"
+    ]
+   },
+   {
+    "id": "regex-79-1",
+    "title": "Синтаксис регулярных выражений — часть 1",
+    "section": "79",
+    "level": "intermediate",
+    "topics": [
+     "Обычные символы",
+     "Метасимволы",
+     "Символьные классы",
+     "`[]`",
+     "`[^]`",
+     "`\\d`",
+     "`\\D`",
+     "`\\s`",
+     "`\\S`",
+     "`\\w`",
+     "`\\W`",
+     "`\\b`"
+    ]
+   },
+   {
+    "id": "regex-79-2",
+    "title": "Синтаксис регулярных выражений — часть 2",
+    "section": "79",
+    "level": "intermediate",
+    "topics": [
+     "`\\B`",
+     "`^`",
+     "`$`",
+     "`.`",
+     "`*`",
+     "`+`",
+     "`?`",
+     "`{n}`",
+     "`{n,m}`",
+     "Альтернация `|`",
+     "Группы `()`",
+     "Именованные группы"
+    ]
+   },
+   {
+    "id": "regex-79-3",
+    "title": "Синтаксис регулярных выражений — часть 3",
+    "section": "79",
+    "level": "intermediate",
+    "topics": [
+     "Backreferences",
+     "Lookahead",
+     "Negative Lookahead",
+     "Lookbehind",
+     "Negative Lookbehind",
+     "Greedy Matching",
+     "Lazy Matching",
+     "Flags",
+     "Multiline",
+     "Ignorecase",
+     "Dotall",
+     "Verbose"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "py-tools",
+  "title": "Инструменты Python-разработчика",
+  "icon": "🛠",
+  "color": "#90caf9",
+  "description": "Виртуальные окружения, pip, Poetry и uv, качество кода, линтеры, форматтеры и документация.",
+  "plan": [
+   {
+    "id": "py-tools-128-1",
+    "title": "Виртуальные окружения — часть 1",
+    "section": "128",
+    "level": "advanced",
+    "topics": [
+     "Virtual Environments",
+     "`venv`",
+     "`virtualenv`",
+     "`virtualenvwrapper`",
+     "`pip`",
+     "`pip3`",
+     "`ensurepip`",
+     "`pip freeze`",
+     "`requirements.txt`"
+    ]
+   },
+   {
+    "id": "py-tools-128-2",
+    "title": "Виртуальные окружения — часть 2",
+    "section": "128",
+    "level": "advanced",
+    "topics": [
+     "`pip install`",
+     "`pip uninstall`",
+     "`pip list`",
+     "`pip show`",
+     "`pip check`",
+     "`pip cache`",
+     "Package Management",
+     "Dependency Management",
+     "Environment Isolation"
+    ]
+   },
+   {
+    "id": "py-tools-129",
+    "title": "Современные менеджеры зависимостей",
+    "section": "129",
+    "level": "advanced",
+    "topics": [
+     "Poetry",
+     "uv",
+     "PDM",
+     "Pipenv",
+     "Hatch",
+     "Rye",
+     "pyproject.toml",
+     "Dependency Locking",
+     "Dependency Groups",
+     "Optional Dependencies",
+     "Version Constraints",
+     "Semantic Versioning"
+    ]
+   },
+   {
+    "id": "py-tools-130-1",
+    "title": "Качество кода — часть 1",
+    "section": "130",
+    "level": "advanced",
+    "topics": [
+     "Clean Code",
+     "Code Readability",
+     "Code Maintainability",
+     "Code Reusability",
+     "Code Refactoring",
+     "Code Review",
+     "Naming Conventions",
+     "Project Structure",
+     "Modular Design"
+    ]
+   },
+   {
+    "id": "py-tools-130-2",
+    "title": "Качество кода — часть 2",
+    "section": "130",
+    "level": "advanced",
+    "topics": [
+     "Separation of Concerns",
+     "SOLID",
+     "DRY",
+     "KISS",
+     "YAGNI",
+     "PEP 8",
+     "PEP 257",
+     "PEP 20",
+     "PEP 484"
+    ]
+   },
+   {
+    "id": "py-tools-131",
+    "title": "Форматирование и линтинг",
+    "section": "131",
+    "level": "advanced",
+    "topics": [
+     "Black",
+     "Ruff Formatter",
+     "isort",
+     "autopep8",
+     "YAPF",
+     "Ruff Linter",
+     "Flake8",
+     "Pylint",
+     "Pyflakes",
+     "Pycodestyle",
+     "Mypy",
+     "Pyright",
+     "Pre-commit",
+     "EditorConfig"
+    ]
+   },
+   {
+    "id": "py-tools-132",
+    "title": "Документирование",
+    "section": "132",
+    "level": "advanced",
+    "topics": [
+     "README",
+     "Docstrings",
+     "API Documentation",
+     "Technical Documentation",
+     "Architecture Documentation",
+     "User Documentation",
+     "Sphinx",
+     "MkDocs",
+     "pdoc",
+     "autodoc",
+     "reStructuredText",
+     "Markdown",
+     "Mermaid Diagrams"
     ]
    }
   ]

@@ -20,7 +20,11 @@ MAX_TOPICS = 14
 # id, title, icon, color, description
 COURSES = [
     ("basics", "Основы программирования", "01", "#9be564", "С чего начинается программирование: алгоритмы, переменные, условия, циклы и логика."),
-    ("python", "Python", "Py", "#3fd68a", "Язык Python от установки до модулей: синтаксис, типы данных, коллекции, функции, файлы и инструменты."),
+    ("python", "Python", "Py", "#3fd68a", "Язык Python с полного нуля: print и input, типы данных, условия, циклы, коллекции, функции, исключения и файлы."),
+    ("stdlib", "Стандартная библиотека Python", "lib", "#7fd1b9", "Готовые модули Python: pathlib, os, shutil, datetime, math, random, collections, itertools, logging и другие."),
+    ("formats", "Форматы данных", "{ }", "#ffcc80", "JSON, CSV, XML, YAML, TOML и другие форматы: чтение, запись и обработка в Python."),
+    ("regex", "Регулярные выражения", ".*", "#f48fb1", "Поиск и обработка текста по шаблонам: модуль re и синтаксис регулярных выражений."),
+    ("py-tools", "Инструменты Python-разработчика", "🛠", "#90caf9", "Виртуальные окружения, pip, Poetry и uv, качество кода, линтеры, форматтеры и документация."),
     ("oop", "ООП в Python", "{}", "#c792ea", "Объектно-ориентированное программирование: классы, наследование, полиморфизм, dunder-методы, dataclasses."),
     ("python-pro", "Продвинутый Python", "Py+", "#2ec4a6", "Типизация, асинхронность, многопоточность, внутреннее устройство и оптимизация Python."),
     ("algorithms", "Алгоритмы и структуры данных", "Σ", "#ffb86b", "Сложность алгоритмов, поиск, сортировка, структуры данных, графы и алгоритмические подходы."),
@@ -47,7 +51,11 @@ COURSES = [
 
 RANGES = [
     ("basics", [(1, 1)]),
-    ("python", [(2, 52), (64, 68), (78, 84), (128, 132)]),
+    ("python", [(2, 46), (50, 51), (64, 68)]),
+    ("stdlib", [(47, 49), (52, 52)]),
+    ("formats", [(80, 84)]),
+    ("regex", [(78, 79)]),
+    ("py-tools", [(128, 132)]),
     ("oop", [(53, 63)]),
     ("python-pro", [(97, 105), (146, 152)]),
     ("algorithms", [(69, 77)]),
@@ -83,13 +91,16 @@ PRELUDE = {
     "fastapi": [("fa-1", "Что такое API и FastAPI. Первое приложение"), ("fa-2", "Параметры пути и запроса")],
     "docker": [("dk-1", "Что такое Docker и контейнеры"), ("dk-2", "Образы и контейнеры: основные команды")],
     "mysql": [("my-1", "Базы данных и SQL. Первые таблицы"), ("my-2", "SELECT: выборка и фильтрация")],
+    "python": [("py-0-1", "Что такое Python. Первая программа: print()"),
+               ("py-0-2", "Ввод данных: input(), int() и float()"),
+               ("py-0-3", "Красивый вывод: sep, end и f-строки")],
     "postgresql": [("pg-1", "Знакомство с PostgreSQL и psql"), ("pg-2", "Типы данных PostgreSQL")],
 }
 
 
 # Courses on the home screen, from easiest to hardest.
 COURSE_ORDER = ["basics", "html", "python", "javascript", "git", "databases", "mysql", "postgresql", "oop",
-                "algorithms", "testing", "web", "flask", "fastapi", "django", "api", "python-pro", "docker",
+                "stdlib", "formats", "regex", "py-tools", "algorithms", "testing", "web", "flask", "fastapi", "django", "api", "python-pro", "docker",
                 "devops", "security", "architecture", "data", "ai", "automation"]
 
 # Lesson order inside a course, from easiest to hardest (roadmap section numbers).
@@ -99,10 +110,10 @@ SECTION_ORDER = {
                "7.2", "7.3", "7.4", "7.5", "7.6", "7.7", "7.8", "7.9", "7.10",
                "12.1", "12.2", "12.3", "21", "22", "13", "14", "16.1", "16.2", "16.3", "30", "24",
                "31", "32", "33", "34", "35", "12.4", "37", "38", "39", "40", "41", "42",
-               "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "80", "81",
-               "128", "129", "130", "131", "132", "26", "25", "15", "16.4", "36",
-               "64", "65", "66", "67", "68", "78", "79", "82", "83", "84",
+               "43", "44", "45", "46", "50", "51", "26", "25", "15", "16.4", "36",
+               "64", "65", "66", "67", "68",
                "5.3", "5.4", "5.5", "23", "8", "9", "10"],
+    "stdlib": ["47", "48", "49", "52"],
     "web": ["106", "107", "110", "108", "109"],
     "architecture": ["133", "134", "135", "137", "138", "139", "136"],
     "devops": ["140", "141", "124", "125", "143", "144", "145"],
@@ -158,6 +169,14 @@ def main():
     for cid, order in SECTION_ORDER.items():
         rank = {n: i for i, n in enumerate(order)}
         lessons[cid].sort(key=lambda l: rank.get(l["section"], len(rank)))  # stable: keeps parts in order
+    # Single lessons that must sit elsewhere than their section: id -> put right after this id.
+    MOVE_AFTER = {"python-4-2": "python-33"}
+    for cid in lessons:
+        for lid, after in MOVE_AFTER.items():
+            ids = [l["id"] for l in lessons[cid]]
+            if lid in ids and after in ids:
+                item = lessons[cid].pop(ids.index(lid))
+                lessons[cid].insert([l["id"] for l in lessons[cid]].index(after) + 1, item)
     courses = []
     for cid, title, icon, color, desc in sorted(COURSES, key=lambda c: COURSE_ORDER.index(c[0])):
         pre = [{"id": i, "title": t, "level": "beginner", "topics": []} for i, t in PRELUDE.get(cid, [])]

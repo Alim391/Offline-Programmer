@@ -12,7 +12,8 @@
   // ---------- helpers ----------
   const course = (id) => window.COURSES.find((c) => c.id === id);
   const isPassed = (lessonId) => !!(progress[lessonId] && progress[lessonId].passed);
-  function isUnlocked(c, idx) { return idx === 0 || isPassed(c.plan[idx - 1].id); }
+  // A lesson the learner already started stays open even if new lessons were inserted before it in an update.
+  function isUnlocked(c, idx) { return idx === 0 || isPassed(c.plan[idx - 1].id) || !!progress[c.plan[idx].id]; }
   function coursePct(c) {
     // Progress is measured against the full course plan, so unpublished topics count as "remaining".
     const total = c.plan.length;

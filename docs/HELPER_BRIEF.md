@@ -13,6 +13,17 @@ Read first, carefully:
 - content/registry.js — how markdown-lite `body` is rendered (only the listed syntax works).
 - Optionally look at an existing finished lesson file of the same course in content/lessons/ for style.
 
+The user's rules (2026-12-17, strict):
+- The learner starts from ABSOLUTE ZERO. Never use in theory examples, tasks, starter code, solutions or quiz
+  anything that is not taught in an earlier lesson of the course plan (catalog order) or in this lesson's own
+  theory. Read the topic lists of all earlier lessons of the course to know what is allowed.
+- Python course starter kit (lessons py-0-1..py-0-3, first in the plan) teaches: what a program is, print()
+  with text/numbers/several arguments, # comments, simple variables with =, input() (returns a string),
+  int(), float(), str(), the arithmetic operators + - * / // % ** on numbers, print(sep=, end=), basic f-strings
+  {name} / {expression} / {x:.2f}, and round(). Everything else must come from later lessons in order.
+- Every task statement follows the «Task statement standard» in docs/LESSON_FORMAT.md («Входные данные:» and
+  «Выходные данные:» parts, etc.). The validator enforces it.
+
 Lessons learned from earlier helpers:
 - Task `q`, `method`, `solution` and all quiz text are shown as plain escaped text (newlines kept), NOT markdown.
   Don't use backticks/bold there; use «…» for inline code names.

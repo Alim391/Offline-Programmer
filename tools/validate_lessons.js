@@ -71,8 +71,15 @@ for (const [id, l] of Object.entries(ctx.window.LESSONS)) {
   for (const [i, t] of (l.tasks || []).entries()) {
     const tag = `${id} task ${i + 1}`;
     if (!isText(t.q) || !isText(t.solution) || !isText(t.method)) { err(tag, "needs q, solution, method"); continue; }
-    if (t.check === false) continue;
+    const qt = typeof t.q === "string" ? t.q : (t.q && t.q.ru) || "";
+    if (t.check === false) {
+      if (!/Что сделать:/.test(qt) || !/Результат:/.test(qt)) err(tag, "statement standard: a check:false task needs «Что сделать:» and «Результат:» parts");
+      continue;
+    }
     const lang = t.lang;
+    const need = lang === "sql" ? ["Таблицы:", "Выходные данные:"] : lang === "html" ? ["Что должно быть на странице:"] : ["Входные данные:", "Выходные данные:"];
+    const lacking = need.filter((w) => !qt.includes(w));
+    if (lacking.length) err(tag, `statement standard: q must contain ${lacking.map((w) => "«" + w + "»").join(" and ")} (see docs/LESSON_FORMAT.md)`);
     if (!["python", "javascript", "sql", "html"].includes(lang)) { err(tag, `auto-check task needs lang python|javascript|sql|html (or check:false), got ${lang}`); continue; }
     if (!Array.isArray(t.tests) || t.tests.length !== 3) { err(tag, "needs exactly 3 tests"); continue; }
     if (lang === "html") { t.tests.forEach((x, k) => { if (typeof x.check !== "string") err(tag, `test ${k + 1}: html test needs check`); }); continue; }
