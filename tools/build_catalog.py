@@ -20,13 +20,10 @@ MAX_TOPICS = 14
 # id, title, icon, color, description
 COURSES = [
     ("basics", "Основы программирования", "01", "#9be564", "С чего начинается программирование: алгоритмы, переменные, условия, циклы и логика."),
-    ("python", "Python", "Py", "#3fd68a", "Язык Python с полного нуля: print и input, типы данных, условия, циклы, коллекции, функции, исключения и файлы."),
-    ("stdlib", "Стандартная библиотека Python", "lib", "#7fd1b9", "Готовые модули Python: pathlib, os, shutil, datetime, math, random, collections, itertools, logging и другие."),
+    ("python", "Python с нуля до Junior", "Py", "#3fd68a", "Обязательная программа: от полного новичка до уверенного владения основами Python. 20 блоков, от print() до итогового проекта."),
     ("formats", "Форматы данных", "{ }", "#ffcc80", "JSON, CSV, XML, YAML, TOML и другие форматы: чтение, запись и обработка в Python."),
     ("regex", "Регулярные выражения", ".*", "#f48fb1", "Поиск и обработка текста по шаблонам: модуль re и синтаксис регулярных выражений."),
-    ("py-tools", "Инструменты Python-разработчика", "🛠", "#90caf9", "Виртуальные окружения, pip, Poetry и uv, качество кода, линтеры, форматтеры и документация."),
-    ("oop", "ООП в Python", "{}", "#c792ea", "Объектно-ориентированное программирование: классы, наследование, полиморфизм, dunder-методы, dataclasses."),
-    ("python-pro", "Продвинутый Python", "Py+", "#2ec4a6", "Типизация, асинхронность, многопоточность, внутреннее устройство и оптимизация Python."),
+    ("python-pro", "Продвинутый Python", "Py+", "#2ec4a6", "Продолжение после курса для новичков: объекты и память, декораторы, генераторы, продвинутое ООП, типизация, асинхронность, потоки, внутреннее устройство и стандартная библиотека."),
     ("algorithms", "Алгоритмы и структуры данных", "Σ", "#ffb86b", "Сложность алгоритмов, поиск, сортировка, структуры данных, графы и алгоритмические подходы."),
     ("testing", "Тестирование", "✓", "#7ee8a1", "unittest, pytest, моки, покрытие и другие виды тестирования."),
     ("git", "Git и GitHub", "⎇", "#f78166", "Контроль версий: коммиты, ветки, слияния, GitHub, pull request и совместная работа."),
@@ -51,13 +48,9 @@ COURSES = [
 
 RANGES = [
     ("basics", [(1, 1)]),
-    ("python", [(2, 46), (50, 51), (64, 68)]),
-    ("stdlib", [(47, 49), (52, 52)]),
+    # Python, OOP and advanced-Python roadmap sections are replaced by the user's own plans (PLAN_FILES).
     ("formats", [(80, 84)]),
     ("regex", [(78, 79)]),
-    ("py-tools", [(128, 132)]),
-    ("oop", [(53, 63)]),
-    ("python-pro", [(97, 105), (146, 152)]),
     ("algorithms", [(69, 77)]),
     ("testing", [(92, 96)]),
     ("git", [(126, 127)]),
@@ -91,29 +84,39 @@ PRELUDE = {
     "fastapi": [("fa-1", "Что такое API и FastAPI. Первое приложение"), ("fa-2", "Параметры пути и запроса")],
     "docker": [("dk-1", "Что такое Docker и контейнеры"), ("dk-2", "Образы и контейнеры: основные команды")],
     "mysql": [("my-1", "Базы данных и SQL. Первые таблицы"), ("my-2", "SELECT: выборка и фильтрация")],
-    "python": [("py-0-1", "Что такое Python. Первая программа: print()"),
-               ("py-0-2", "Ввод данных: input(), int() и float()"),
-               ("py-0-3", "Красивый вывод: sep, end и f-строки")],
     "postgresql": [("pg-1", "Знакомство с PostgreSQL и psql"), ("pg-2", "Типы данных PostgreSQL")],
 }
 
 
 # Courses on the home screen, from easiest to hardest.
-COURSE_ORDER = ["basics", "html", "python", "javascript", "git", "databases", "mysql", "postgresql", "oop",
-                "stdlib", "formats", "regex", "py-tools", "algorithms", "testing", "web", "flask", "fastapi", "django", "api", "python-pro", "docker",
+# Courses whose plan comes from a hand-written plan file (the user's own topic order), not from the roadmap.
+# File format: "## id | title" lines, each followed by "- topic" lines.
+PLAN_FILES = {"python": ("python-junior-plan.txt", 8), "python-pro": ("python-advanced-plan.txt", 6)}
+
+
+def parse_plan_file(name, beginner_blocks):
+    plan = []
+    for line in (ROOT / "docs" / name).read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            lid, title = [x.strip() for x in line[3:].split("|", 1)]
+            block = int(lid.split("-")[1])
+            if name.startswith("python-junior"):
+                level = "beginner" if block <= beginner_blocks else "intermediate"
+            else:
+                level = "intermediate" if block <= beginner_blocks else "advanced"
+            plan.append({"id": lid, "title": title, "section": lid.split("-", 1)[1], "level": level, "topics": []})
+        elif line.startswith("- ") and plan:
+            plan[-1]["topics"].append(line[2:].strip())
+    return plan
+
+
+COURSE_ORDER = ["basics", "python", "html", "javascript", "git", "databases", "mysql", "postgresql", "python-pro",
+                "formats", "regex", "algorithms", "testing", "web", "flask", "fastapi", "django", "api", "docker",
                 "devops", "security", "architecture", "data", "ai", "automation"]
 
 # Lesson order inside a course, from easiest to hardest (roadmap section numbers).
 # Sections not listed keep their roadmap order after the listed ones.
 SECTION_ORDER = {
-    "python": ["2", "3", "4", "5.1", "5.2", "6", "11", "7.1", "17", "18", "19", "20", "27", "28", "29",
-               "7.2", "7.3", "7.4", "7.5", "7.6", "7.7", "7.8", "7.9", "7.10",
-               "12.1", "12.2", "12.3", "21", "22", "13", "14", "16.1", "16.2", "16.3", "30", "24",
-               "31", "32", "33", "34", "35", "12.4", "37", "38", "39", "40", "41", "42",
-               "43", "44", "45", "46", "50", "51", "26", "25", "15", "16.4", "36",
-               "64", "65", "66", "67", "68",
-               "5.3", "5.4", "5.5", "23", "8", "9", "10"],
-    "stdlib": ["47", "48", "49", "52"],
     "web": ["106", "107", "110", "108", "109"],
     "architecture": ["133", "134", "135", "137", "138", "139", "136"],
     "devops": ["140", "141", "124", "125", "143", "144", "145"],
@@ -125,7 +128,7 @@ def course_of(num: str) -> str:
     for cid, ranges in RANGES:
         if any(a <= major <= b for a, b in ranges):
             return cid
-    raise ValueError(num)
+    return None  # section dropped: covered by a course from PLAN_FILES
 
 
 def level_of(roadmap_level: int) -> str:
@@ -157,8 +160,12 @@ def parse():
 
 def main():
     lessons = {c[0]: [] for c in COURSES}
+    for cid, (fname, lvl) in PLAN_FILES.items():
+        lessons[cid] = parse_plan_file(fname, lvl)
     for s in parse():
         cid = course_of(s["num"])
+        if cid is None:
+            continue
         parts = max(1, math.ceil(len(s["topics"]) / MAX_TOPICS))
         size = math.ceil(len(s["topics"]) / parts)
         for p in range(parts):

@@ -6,7 +6,11 @@
   function initBackground() {
     const c = document.getElementById("bg-canvas");
     const ctx = c.getContext("2d");
-    const glyphs = ["{ }", "</>", "def", "=>", "SELECT", "()", "[]", "if", "for", "λ", "#", "&&", "::", "import", "let", "docker"];
+    // A calm "chaos" of programming symbols: brackets, operators, keywords drifting and turning in all directions.
+    const glyphs = ["{", "}", "[", "]", "(", ")", "<", ">", "</>", "/", "÷", "*", "+", "-", "=", "==", "!=", "<=", ">=", "=>", "->",
+      "?", "!", ":", ";", "::", "%", "#", "&&", "||", "&", "|", "^", "~", "@", "$", "λ", "Σ", "π", "∞", "\\n", "0", "1", "01",
+      "{ }", "[ ]", "( )", "def", "if", "else", "for", "while", "return", "class", "import", "print()", "len()", "True", "None",
+      "let", "const", "fn", "SELECT", "x²", "i++", "/* */", "//", "**", "...", "<div>", "async", "await", "++", "≠", "≤", "≥"];
     let W, H, pts = [], words = [];
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -14,7 +18,13 @@
       c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px";
       const n = Math.min(70, Math.floor((innerWidth * innerHeight) / 22000));
       pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35 * dpr, vy: (Math.random() - .5) * .35 * dpr }));
-      words = Array.from({ length: 14 }, () => ({ x: Math.random() * W, y: Math.random() * H, s: (10 + Math.random() * 10) * dpr, v: (.15 + Math.random() * .35) * dpr, t: glyphs[Math.floor(Math.random() * glyphs.length)], a: .05 + Math.random() * .1 }));
+      const nw = Math.min(110, Math.floor((innerWidth * innerHeight) / 13000));
+      words = Array.from({ length: nw }, () => {
+        const ang = Math.random() * Math.PI * 2, sp = (.08 + Math.random() * .3) * dpr;
+        return { x: Math.random() * W, y: Math.random() * H, s: (9 + Math.random() * 22) * dpr, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+          r: Math.random() * Math.PI * 2, vr: (Math.random() - .5) * .004, t: glyphs[Math.floor(Math.random() * glyphs.length)],
+          a: .04 + Math.random() * .13, ph: Math.random() * Math.PI * 2, hue: Math.random() < .2 ? 1 : 0 };
+      });
     }
     resize();
     addEventListener("resize", resize);
@@ -38,12 +48,19 @@
         ctx.fillStyle = "rgba(120,255,190,.55)";
         ctx.beginPath(); ctx.arc(pts[i].x, pts[i].y, 1.6, 0, Math.PI * 2); ctx.fill();
       }
+      const now = performance.now() / 1000;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
       for (const w of words) {
-        w.y -= w.v;
-        if (w.y < -30) { w.y = H + 30; w.x = Math.random() * W; }
-        ctx.font = `${w.s}px Consolas, monospace`;
-        ctx.fillStyle = `rgba(46,232,143,${w.a})`;
-        ctx.fillText(w.t, w.x, w.y);
+        w.x += w.vx; w.y += w.vy; w.r += w.vr;
+        const m = 60;
+        if (w.x < -m) w.x = W + m; else if (w.x > W + m) w.x = -m;
+        if (w.y < -m) w.y = H + m; else if (w.y > H + m) w.y = -m;
+        const alpha = w.a * (0.65 + 0.35 * Math.sin(now * 0.8 + w.ph)); // gentle twinkle
+        ctx.save(); ctx.translate(w.x, w.y); ctx.rotate(w.r);
+        ctx.font = `${w.s}px Consolas, "Fira Code", monospace`;
+        ctx.fillStyle = w.hue ? `rgba(160,255,215,${alpha})` : `rgba(46,232,143,${alpha})`;
+        ctx.fillText(w.t, 0, 0);
+        ctx.restore();
       }
       if (!document.hidden) requestAnimationFrame(frame); else setTimeout(() => requestAnimationFrame(frame), 500);
     }

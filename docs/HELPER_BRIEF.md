@@ -17,10 +17,15 @@ The user's rules (2026-12-17, strict):
 - The learner starts from ABSOLUTE ZERO. Never use in theory examples, tasks, starter code, solutions or quiz
   anything that is not taught in an earlier lesson of the course plan (catalog order) or in this lesson's own
   theory. Read the topic lists of all earlier lessons of the course to know what is allowed.
-- Python course starter kit (lessons py-0-1..py-0-3, first in the plan) teaches: what a program is, print()
-  with text/numbers/several arguments, # comments, simple variables with =, input() (returns a string),
-  int(), float(), str(), the arithmetic operators + - * / // % ** on numbers, print(sep=, end=), basic f-strings
-  {name} / {expression} / {x:.2f}, and round(). Everything else must come from later lessons in order.
+- Course «python» = «Python с нуля до Junior» (plan: docs/python-junior-plan.txt, 20 blocks, ids pyj-B-N, the user's
+  own topic order — follow it strictly). The very first lessons teach what programming is, print(), input()...;
+  a lesson may only use topics of EARLIER pyj lessons and its own topics. Example: string methods (block 5) come
+  before if/else (block 7) and loops (block 8), so block 5 tasks print results directly (True/False, numbers,
+  strings) without if or loops; «Перебор строки» (pyj-5-3) introduces a minimal `for ch in s` itself.
+  Course «python-pro» = «Продвинутый Python» (plan: docs/python-advanced-plan.txt, ids pya-B-N): everything from
+  the junior course is allowed, plus earlier pya lessons.
+- Old Python/OOP lessons (an earlier plan) are kept in docs/drafts/old-python/*.js. You MAY reuse their theory
+  text, examples, tasks and quiz questions when the topic matches — but adapt them to the new order and rules.
 - Every task statement follows the «Task statement standard» in docs/LESSON_FORMAT.md («Входные данные:» and
   «Выходные данные:» parts, etc.). The validator enforces it.
 

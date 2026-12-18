@@ -62,7 +62,7 @@
     setTimeout(() => { el.style.transition = "opacity .4s"; el.style.opacity = 0; setTimeout(() => el.remove(), 400); }, 2600);
   }
 
-  function modal({ icon, title, text, ok, cancel, danger }) {
+  function modal({ icon, title, text, ok, cancel, danger, delay }) {
     return new Promise((resolve) => {
       const root = $("#modal-root");
       root.innerHTML = `<div class="modal-backdrop"><div class="modal card" role="dialog" aria-modal="true">
@@ -72,8 +72,19 @@
       const close = (v) => { root.innerHTML = ""; resolve(v); };
       root.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => close(b.dataset.r === "1")));
       root.querySelector(".modal-backdrop").addEventListener("click", (e) => { if (e.target.classList.contains("modal-backdrop")) close(false); });
-      root.querySelector('[data-r="1"]').focus();
+      const okBtn = root.querySelector('[data-r="1"]');
+      if (delay) {
+        // The confirm button unlocks only after a short countdown.
+        okBtn.disabled = true; let left = delay;
+        const tick = () => { if (!okBtn.isConnected) return; if (left <= 0) { okBtn.disabled = false; okBtn.textContent = ok; okBtn.focus(); return; } okBtn.textContent = `${ok} (${left})`; left--; setTimeout(tick, 1000); };
+        tick(); root.querySelector('[data-r="0"]').focus();
+      } else okBtn.focus();
     });
+  }
+  // Copyright notice shown at the bottom of the home page and in settings.
+  function copyrightBlock() {
+    return `<footer class="copyright card"><div class="cmark">©</div><div><b>${new Date().getFullYear()} Offline Programmer</b> · ${esc(t("rights"))}
+      <div class="muted">${esc(t("noCopy"))}</div></div></footer>`;
   }
 
   function setNav(route) {
@@ -213,7 +224,8 @@
       <p class="sub" data-i18n="coursesSub"></p>
       ${cont}
       <h2 data-i18n="chooseCourse" style="margin-bottom:18px"></h2>
-      <div class="grid stagger">${cards}</div>`, "home");
+      <div class="grid stagger">${cards}</div>
+      ${copyrightBlock()}`, "home");
   }
 
   // ---------- Course ----------
@@ -697,6 +709,7 @@
           <p class="muted" style="margin-bottom:0"><span data-i18n="version"></span>: <b>${window.APP_CONFIG.APP_VERSION}</b> · <span data-i18n="lastCheck"></span>: ${last ? fmtDateTime(last) : esc(t("never"))}</p></div>
         <div class="card ${installPrompt ? "" : "hidden"}" id="install-card"><h3 data-i18n="installApp"></h3><p class="muted" data-i18n="installHint"></p><button class="btn" id="install" data-i18n="installApp"></button></div>
         <div class="card"><h3 data-i18n="dataSection"></h3><button class="btn btn-danger" id="reset" data-i18n="resetProgress"></button></div>
+        ${copyrightBlock()}
       </div>`, "settings");
 
     $("#save-name").addEventListener("click", async () => {
@@ -724,8 +737,10 @@
       installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; $("#install-card").classList.add("hidden");
     });
     $("#reset").addEventListener("click", async () => {
-      const ok = await modal({ icon: "⚠️", title: t("resetProgress"), text: t("resetConfirm"), ok: t("resetProgress"), danger: true });
-      if (!ok) return;
+      // Four steps: the button, «Вы уверены?», «невозможно восстановить», and a final confirmation with a countdown.
+      if (!(await modal({ icon: "⚠️", title: t("areYouSure"), text: t("resetConfirm"), ok: t("next"), danger: true }))) return;
+      if (!(await modal({ icon: "🗑️", title: t("resetNoRestore"), text: t("resetNoRestoreText"), ok: t("next"), danger: true }))) return;
+      if (!(await modal({ icon: "⛔", title: t("resetFinal"), text: t("resetFinalText", { name: profile ? profile.name : "" }), ok: t("deleteForever"), danger: true, delay: 5 }))) return;
       const lang = I18N.lang;
       await DB.resetAll(); await DB.setSetting("lang", lang);
       profile = null; progress = {}; location.hash = "#/"; route();
