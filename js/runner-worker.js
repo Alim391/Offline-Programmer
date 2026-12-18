@@ -23,8 +23,11 @@ async function runPython(code, input) {
   let out = "";
   const lines = (input || "").split("\n");
   let pos = 0;
-  py.setStdout({ batched: (s) => { out += s + "\n"; } });
-  py.setStderr({ batched: (s) => { out += s + "\n"; } });
+  // Raw byte handlers: "batched" mode loses a last line printed without a newline (print(x, end=" ")).
+  const dec = new TextDecoder();
+  const sink = { write: (buf) => { out += dec.decode(buf, { stream: true }); return buf.length; } };
+  py.setStdout(sink);
+  py.setStderr(sink);
   py.setStdin({ stdin: () => (pos < lines.length ? lines[pos++] : null) });
   try { await py.loadPackagesFromImports(code, { messageCallback: () => {}, errorCallback: () => {} }); } catch (_) { /* package not bundled: import will fail below */ }
   const ns = py.globals.get("dict")();
