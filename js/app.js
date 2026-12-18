@@ -17,7 +17,19 @@
     // Progress is measured against the full course plan, so unpublished topics count as "remaining".
     const total = c.plan.length;
     if (!total) return 0;
-    return Math.round((c.plan.filter((p) => isPassed(p.id)).length / total) * 100);
+    let sum = 0;
+    c.plan.forEach((p, i) => { sum += lessonFrac(c.lessons[i], progress[p.id]); });
+    return sum > 0 ? Math.max(1, Math.round((sum / total) * 100)) : 0;
+  }
+  // Partial credit for a lesson in progress: quiz = 30%, auto-checked tasks = 70%.
+  function lessonFrac(l, rec) {
+    if (!rec) return 0;
+    if (rec.passed) return 1;
+    if (!l) return 0;
+    const auto = autoTasks(l).length;
+    const solved = (rec.solved || []).length;
+    const f = (rec.quizPassed ? 0.3 : 0) + (auto ? 0.7 * Math.min(solved, auto) / auto : 0.7 * (rec.quizPassed ? 1 : 0));
+    return Math.min(f, 0.99);
   }
   // A certificate requires every topic of the course plan to exist and be passed.
   const courseDone = (c) => c.plan.length > 0 && c.lessons.every((l) => l && isPassed(l.id));
@@ -217,7 +229,10 @@
       const done = isPassed(l.id), open = isUnlocked(c, idx);
       const cls = done ? "done" : open ? "current" : "locked";
       const rec = progress[l.id];
-      const badge = done ? `<span class="badge ok">✓ ${rec.bestScore}/10</span>` : open ? `<span class="badge" data-i18n="${rec ? "continue" : "startLesson"}"></span>` : `<span class="badge lock">🔒 <span data-i18n="locked"></span></span>`;
+      const fr = lessonFrac(l, rec);
+      const partial = !done && rec && (rec.quizPassed || (rec.solved || []).length)
+        ? `<span class="badge">${rec.quizPassed ? "🎯 ✓" : "🎯 —"} · 🧩 ${(rec.solved || []).length}/${autoTasks(l).length} · ${Math.round(fr * 100)}%</span>` : "";
+      const badge = done ? `<span class="badge ok">✓ ${rec.bestScore}/10</span>` : open ? (partial || `<span class="badge" data-i18n="${rec ? "continue" : "startLesson"}"></span>`) : `<span class="badge lock">🔒 <span data-i18n="locked"></span></span>`;
       return `<div class="lesson-row ${cls}" data-lesson="${l.id}" data-open="${open ? 1 : 0}" title="${open ? "" : esc(t("lockedHint"))}">
         <div class="num">${done ? "✓" : idx + 1}</div>
         <div class="t"><b>${esc(l.title)}</b><small data-i18n="level_${l.level}"></small></div>${badge}</div>`;
@@ -288,7 +303,7 @@
     rec.solved = rec.solved || []; rec.code = rec.code || {};
     if (!progress[l.id]) { await saveRec(rec); await DB.log("start", { course: c.id, lesson: l.id }); }
     await DB.setSetting("lastLesson", { course: c.id, lesson: l.id, ts: Date.now() });
-    tab = tab || "theory";
+    tab = tab || rec.lastTab || "theory";
     const translated = I18N.lang === "ru" || (l.body && typeof l.body === "object" && l.body[I18N.lang]);
 
     const tasks = l.tasks.map((tk, i) => {
@@ -355,6 +370,7 @@
     const showTab = (name) => {
       app.querySelectorAll("[data-pane]").forEach((p) => p.classList.toggle("hidden", p.dataset.pane !== name));
       app.querySelectorAll(".tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+      if (rec.lastTab !== name) { rec.lastTab = name; saveRec(rec); }
       const pane = app.querySelector(`[data-pane="${name}"]`);
       pane.style.animation = "none"; void pane.offsetWidth; pane.style.animation = "pageIn .45s var(--ease) both";
       app.querySelectorAll(".CodeMirror").forEach((cm) => cm.CodeMirror && cm.CodeMirror.refresh());
@@ -448,13 +464,11 @@
     }));
 
     // Quiz: every answer is checked immediately; the result appears after the last answer.
-    const answers = new Array(l.quiz.length).fill(null);
-    app.querySelectorAll(".quiz-q").forEach((qEl) => {
-      const qi = +qEl.dataset.q, q = l.quiz[qi];
-      qEl.querySelectorAll(".opt").forEach((o) => o.addEventListener("click", async () => {
-        if (answers[qi] !== null) return;
-        answers[qi] = +o.dataset.o;
-        const right = answers[qi] === q.a;
+    // Answers are saved as they are given, so a reopened lesson shows the quiz as it was left.
+    const saved = Array.isArray(rec.quizAnswers) && rec.quizAnswers.length === l.quiz.length ? rec.quizAnswers : null;
+    const answers = saved ? saved.slice() : new Array(l.quiz.length).fill(null);
+    function markQ(qEl, qi, o) {
+      const q = l.quiz[qi], right = answers[qi] === q.a;
         qEl.querySelector(".opts").classList.add("locked");
         o.classList.add("sel");
         qEl.querySelectorAll(".opt").forEach((x) => {
@@ -464,6 +478,15 @@
         const fb = qEl.querySelector(".feedback");
         fb.className = "feedback " + (right ? "ok" : "bad");
         fb.innerHTML = `<b>${esc(right ? t("correct") : t("incorrect"))}</b>${q.e ? " " + esc(L(q.e)) : ""}`;
+    }
+    app.querySelectorAll(".quiz-q").forEach((qEl) => {
+      const qi = +qEl.dataset.q;
+      if (answers[qi] !== null) markQ(qEl, qi, qEl.querySelector(`.opt[data-o="${answers[qi]}"]`));
+      qEl.querySelectorAll(".opt").forEach((o) => o.addEventListener("click", async () => {
+        if (answers[qi] !== null) return;
+        answers[qi] = +o.dataset.o;
+        markQ(qEl, qi, o);
+        rec.quizAnswers = answers.slice(); await saveRec(rec);
         if (answers.every((a) => a !== null)) await finishQuiz();
         else {
           const nextQ = app.querySelector(`.quiz-q[data-q="${answers.findIndex((a) => a === null)}"]`);
@@ -471,21 +494,25 @@
         }
       }));
     });
-    async function finishQuiz() {
+    if (answers.every((a) => a !== null)) finishQuiz(true);
+    async function finishQuiz(restoring) {
       const score = answers.filter((a, i) => a === l.quiz[i].a).length;
       const ok = score >= PASS();
-      rec.attempts = (rec.attempts || 0) + 1;
-      rec.bestScore = Math.max(rec.bestScore || 0, score);
-      rec.scores = [...(rec.scores || []), score];
-      if (ok) rec.quizPassed = true;
-      await DB.log(ok ? "quiz" : "fail", { course: c.id, lesson: l.id, score });
+      if (!restoring) {
+        rec.attempts = (rec.attempts || 0) + 1;
+        rec.bestScore = Math.max(rec.bestScore || 0, score);
+        rec.scores = [...(rec.scores || []), score];
+        if (ok) rec.quizPassed = true;
+        await DB.log(ok ? "quiz" : "fail", { course: c.id, lesson: l.id, score });
+      }
       const res = $("#quiz-result");
       res.innerHTML = `<div class="card quiz-result ${ok ? "ok" : "bad"}">
         <div class="big">${score}/10</div>
         <h2>${esc(ok ? t("quizDone") : t("failed", { n: PASS() }))}</h2>
         <p class="muted">${esc(t("score", { a: score, b: 10 }))}</p></div>`;
       $("#quiz-actions").innerHTML = `<button class="btn btn-ghost" id="retry">↻ ${esc(t("retry"))}</button>`;
-      $("#retry").addEventListener("click", () => viewLesson(cid, lid, "quiz"));
+      $("#retry").addEventListener("click", async () => { rec.quizAnswers = null; await saveRec(rec); viewLesson(cid, lid, "quiz"); });
+      if (restoring) return;
       res.scrollIntoView({ behavior: "smooth", block: "center" });
       const justPassed = await updatePassed(c, l, rec);
       renderStatus(justPassed);
@@ -586,13 +613,33 @@
 
     // heatmap: last 105 days
     const DAY = 86400000, today = new Date(); today.setHours(0, 0, 0, 0);
-    const counts = {};
-    acts.forEach((a) => { const d = new Date(a.ts); d.setHours(0, 0, 0, 0); counts[d.getTime()] = (counts[d.getTime()] || 0) + 1; });
+    // Colour by study time per day: more hours -> darker green.
+    const secs = {};
+    for (let i = 0; i < 105; i++) { const ts = today.getTime() - i * DAY; secs[ts] = await DB.getSetting("time:" + dayKey(new Date(ts)), 0); }
+    const level = (s) => (s <= 0 ? 0 : s < 1800 ? 1 : s < 3600 ? 2 : s < 5400 ? 3 : s < 7200 ? 4 : 5);
+    const fmtDur = (s) => { const m = Math.round(s / 60); return m >= 60 ? `${Math.floor(m / 60)} ${t("hShort")} ${m % 60 ? (m % 60) + " " + t("mShort") : ""}`.trim() : `${m} ${t("mShort")}`; };
     let heat = "";
+    // Start the grid on a Monday so rows are weekdays.
+    const start = new Date(today.getTime() - 104 * DAY); const pad = (start.getDay() + 6) % 7;
+    for (let i = 0; i < pad; i++) heat += `<span class="pad"></span>`;
     for (let i = 104; i >= 0; i--) {
-      const n = counts[today.getTime() - i * DAY] || 0;
-      heat += `<span data-l="${n === 0 ? 0 : n < 3 ? 1 : n < 6 ? 2 : n < 10 ? 3 : 4}" title="${fmtDate(today.getTime() - i * DAY)}: ${n}"></span>`;
+      const ts = today.getTime() - i * DAY, s = secs[ts] || 0;
+      heat += `<span data-l="${level(s)}" title="${fmtDate(ts)}: ${fmtDur(s)}"></span>`;
     }
+    const legend = `<div class="heat-legend"><small>${esc(t("less"))}</small>${[0, 1, 2, 3, 4, 5].map((k) => `<span data-l="${k}"></span>`).join("")}<small>${esc(t("more"))}</small>
+      <small class="muted">0 · &lt;30 ${esc(t("mShort"))} · &lt;1 ${esc(t("hShort"))} · &lt;1.5 ${esc(t("hShort"))} · &lt;2 ${esc(t("hShort"))} · 2+ ${esc(t("hShort"))}</small></div>`;
+    // Bar chart: last 30 days, height = hours.
+    const days30 = []; for (let i = 29; i >= 0; i--) days30.push(today.getTime() - i * DAY);
+    const maxS = Math.max(3600, ...days30.map((ts) => secs[ts] || 0));
+    const maxH = Math.ceil(maxS / 3600);
+    const bars = days30.map((ts) => { const s = secs[ts] || 0, d = new Date(ts);
+      return `<div class="tb" title="${fmtDate(ts)}: ${fmtDur(s)}"><span data-l="${level(s)}" style="--h:${(s / (maxH * 3600)) * 100}%"></span><small>${d.getDate() % 5 === 0 || ts === today.getTime() ? d.getDate() : ""}</small></div>`; }).join("");
+    const axis = Array.from({ length: maxH + 1 }, (_, k) => `<small style="bottom:${(k / maxH) * 100}%">${k} ${esc(t("hShort"))}</small>`).join("");
+    const totalS = Object.values(secs).reduce((a, b) => a + b, 0);
+    const timeChart = `<div class="card time-card"><div class="row" style="justify-content:space-between;align-items:baseline"><h3 style="margin:0">⏱ ${esc(t("studyTime"))}</h3>
+      <span class="muted">${esc(t("totalTime"))}: <b>${esc(fmtDur(totalS))}</b></span></div>
+      <div class="time-chart"><div class="axis">${axis}</div><div class="bars">${bars}</div></div><small class="muted">${esc(t("last30"))}</small>
+      <div class="heat">${heat}</div>${legend}</div>`;
     const icons = { start: "📖", pass: "✅", fail: "🎯", quiz: "🎯", check: "🧪", solution: "👁", cert: "🏆", join: "🌱", endday: "🌙" };
     const actList = acts.slice(0, 30).map((a) => {
       const c = a.data.course && course(a.data.course);
@@ -618,9 +665,9 @@
         <div class="card stat"><div class="v" data-count="${sols}">0</div><div class="k" data-i18n="solutionsViewed"></div></div>
         <div class="card stat"><div class="v" data-count="${certs.length}">0</div><div class="k" data-i18n="certificates"></div></div>
       </div>
+      ${timeChart}
       <div class="two-col">
         <div class="card"><h3 data-i18n="coursesProgress"></h3>${cp}
-          <div class="heat">${heat}</div>
           ${certs.length ? `<h3 style="margin-top:22px" data-i18n="certificates"></h3><div class="cert-list">${certs.map((c) => `<a class="btn btn-sm" href="#/cert/${c.id}">🏆 ${esc(c.title)}</a>`).join("")}</div>` : ""}
         </div>
         <div class="card"><h3 data-i18n="recentActivity"></h3>${actList ? `<ul class="activity">${actList}</ul>` : `<p class="muted" data-i18n="noActivity"></p>`}</div>

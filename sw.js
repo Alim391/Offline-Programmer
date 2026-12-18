@@ -1,6 +1,6 @@
 // Service worker: keeps the whole app in a local cache so it works fully offline.
 // Bump CACHE_VERSION together with APP_VERSION (js/config.js) and version.json on every release.
-const CACHE_VERSION = "0.3.0";
+const CACHE_VERSION = "0.3.1";
 const CACHE = "op-cache-" + CACHE_VERSION;
 const ASSETS = [
   "./",
@@ -14,6 +14,7 @@ const ASSETS = [
   "js/updater.js",
   "js/app.js",
   "js/i18n-extra.js",
+  "js/i18n-activity.js",
   "js/editor.js",
   "js/runner.js",
   "js/runner-worker.js",
@@ -25,8 +26,8 @@ const ASSETS = [
   "content/lessons/databases-01.js",
   "content/lessons/databases-02.js",
   "content/lessons/databases-03.js",
-  "content/lessons/docker.js",
-  "content/lessons/fastapi.js",
+  "content/lessons/docker-01.js",
+  "content/lessons/fastapi-01.js",
   "content/lessons/git-01.js",
   "content/lessons/html-01.js",
   "content/lessons/html-02.js",
@@ -39,6 +40,8 @@ const ASSETS = [
   "content/lessons/oop-01.js",
   "content/lessons/oop-02.js",
   "content/lessons/oop-03.js",
+  "content/lessons/oop-04.js",
+  "content/lessons/oop-05.js",
   "content/lessons/postgresql-01.js",
   "content/lessons/postgresql-02.js",
   "content/lessons/python-01.js",
@@ -50,6 +53,10 @@ const ASSETS = [
   "content/lessons/python-07.js",
   "content/lessons/python-08.js",
   "content/lessons/python-09.js",
+  "content/lessons/python-10.js",
+  "content/lessons/python-11.js",
+  "content/lessons/python-12.js",
+  "content/lessons/python-13.js",
   "vendor/codemirror/closebrackets.js",
   "vendor/codemirror/codemirror.css",
   "vendor/codemirror/codemirror.js",
