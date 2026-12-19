@@ -35,12 +35,27 @@ window.L = function (v) {
 
 // Builds window.COURSES from the catalog. course.lessons is index-aligned with course.plan;
 // a null entry means the lesson is planned but not written yet ("coming soon").
+// Course and lesson titles in other languages: content/i18n/<lang>/titles.js calls
+//   addCatalogTranslations("en", { "python": { title, description }, "pyj-1-1": { title } })
+window.CATALOG_TR = window.CATALOG_TR || {};
+window.addCatalogTranslations = function (lang, map) {
+  window.CATALOG_TR[lang] = Object.assign(window.CATALOG_TR[lang] || {}, map);
+};
 window.buildCourses = function () {
-  window.COURSES = (window.CATALOG || []).map((c) => ({
-    ...c,
-    roadmap: c.plan.map((p) => p.title),
-    lessons: c.plan.map((p) => (window.LESSONS[p.id] ? { ...window.LESSONS[p.id], title: p.title, level: p.level, topics: p.topics } : null))
-  }));
+  const lang = (window.I18N && window.I18N.lang) || "ru";
+  const tr = (lang !== "ru" && window.CATALOG_TR[lang]) || {};
+  const T = (o, k) => (tr[o.id] && tr[o.id][k]) || o[k];
+  window.COURSES = (window.CATALOG || []).map((c) => {
+    const plan = c.plan.map((p) => ({ ...p, title: T(p, "title") }));
+    return {
+      ...c,
+      title: T(c, "title"),
+      description: T(c, "description"),
+      plan,
+      roadmap: plan.map((p) => p.title),
+      lessons: plan.map((p) => (window.LESSONS[p.id] ? { ...window.LESSONS[p.id], title: p.title, level: p.level, topics: p.topics } : null))
+    };
+  });
 };
 
 window.renderMd = function (src) {

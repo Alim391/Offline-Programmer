@@ -1,0 +1,1054 @@
+// Generated: course and lesson titles in Simplified Chinese.
+addCatalogTranslations("zh", {
+  "basics": {
+    "title": "编程基础",
+    "description": "编程从这里开始：算法、变量、条件、循环与逻辑。"
+  },
+  "basics-1-1": {
+    "title": "编程入门（第 1 部分）"
+  },
+  "basics-1-2": {
+    "title": "编程入门（第 2 部分）"
+  },
+  "python": {
+    "title": "Python 从零到初级开发者",
+    "description": "必修课程：从零基础到熟练掌握 Python 基础。共 20 个单元，从 print() 到结业项目。"
+  },
+  "pyj-1-1": {
+    "title": "什么是编程，什么是 Python"
+  },
+  "pyj-1-2": {
+    "title": "程序是如何运行的"
+  },
+  "pyj-1-3": {
+    "title": "第一个程序、代码规范与错误"
+  },
+  "pyj-2-1": {
+    "title": "屏幕输出：print()"
+  },
+  "pyj-2-2": {
+    "title": "数据输入：input() 与类型转换"
+  },
+  "pyj-2-3": {
+    "title": "bool()、type() 与 isinstance()"
+  },
+  "pyj-3-1": {
+    "title": "变量：创建、命名与赋值"
+  },
+  "pyj-3-2": {
+    "title": "变量：多重赋值与类型"
+  },
+  "pyj-4-1": {
+    "title": "数字：int、float、complex"
+  },
+  "pyj-4-2": {
+    "title": "算术运算"
+  },
+  "pyj-4-3": {
+    "title": "运算优先级、round() 与 abs()"
+  },
+  "pyj-5-1": {
+    "title": "字符串：创建、引号与转义"
+  },
+  "pyj-5-2": {
+    "title": "字符串：拼接、索引与切片"
+  },
+  "pyj-5-3": {
+    "title": "字符串长度、in 与遍历字符串"
+  },
+  "pyj-5-4": {
+    "title": "字符串格式化与 f-string"
+  },
+  "pyj-5-5": {
+    "title": "大小写方法：lower、upper、capitalize、title、swapcase"
+  },
+  "pyj-5-6": {
+    "title": "strip、lstrip、rstrip 与 replace 方法"
+  },
+  "pyj-5-7": {
+    "title": "字符串查找：find、rfind、index、count、startswith、endswith"
+  },
+  "pyj-5-8": {
+    "title": "分割与连接：split、rsplit、join"
+  },
+  "pyj-5-9": {
+    "title": "字符串检测：isalpha、isdigit 等"
+  },
+  "pyj-6-1": {
+    "title": "bool 类型与比较运算符"
+  },
+  "pyj-6-2": {
+    "title": "逻辑运算符、in、is 与真值"
+  },
+  "pyj-7-1": {
+    "title": "条件语句：if、else、elif"
+  },
+  "pyj-7-2": {
+    "title": "嵌套条件与复合条件"
+  },
+  "pyj-7-3": {
+    "title": "三元运算符与条件表达式"
+  },
+  "pyj-7-4": {
+    "title": "match-case 与多分支处理"
+  },
+  "pyj-8-1": {
+    "title": "什么是循环：while 循环"
+  },
+  "pyj-8-2": {
+    "title": "for 循环与 range() 函数"
+  },
+  "pyj-8-3": {
+    "title": "嵌套循环、break、continue、pass"
+  },
+  "pyj-8-4": {
+    "title": "无限循环、遍历序列与循环中的 else"
+  },
+  "pyj-9-1": {
+    "title": "列表：创建、索引、切片与修改"
+  },
+  "pyj-9-2": {
+    "title": "列表：添加、删除、合并与遍历"
+  },
+  "pyj-9-3": {
+    "title": "嵌套列表与复制"
+  },
+  "pyj-9-4": {
+    "title": "列表方法：append、extend、insert、remove、pop、clear"
+  },
+  "pyj-9-5": {
+    "title": "列表方法：index、count、sort、reverse、copy"
+  },
+  "pyj-10-1": {
+    "title": "元组：创建、索引、切片与遍历"
+  },
+  "pyj-10-2": {
+    "title": "元组：解包、方法及与列表的区别"
+  },
+  "pyj-11-1": {
+    "title": "集合：创建与元素唯一性"
+  },
+  "pyj-11-2": {
+    "title": "集合运算"
+  },
+  "pyj-11-3": {
+    "title": "集合方法：add、update、remove、discard、pop、clear"
+  },
+  "pyj-11-4": {
+    "title": "union、intersection、difference 方法与 frozenset"
+  },
+  "pyj-12-1": {
+    "title": "字典：创建、键与值"
+  },
+  "pyj-12-2": {
+    "title": "遍历字典与嵌套字典"
+  },
+  "pyj-12-3": {
+    "title": "字典方法：get、keys、values、items、update"
+  },
+  "pyj-12-4": {
+    "title": "字典方法：pop、popitem、setdefault、clear、copy、fromkeys"
+  },
+  "pyj-13-1": {
+    "title": "函数：def、调用、形参与实参"
+  },
+  "pyj-13-2": {
+    "title": "return 与参数类型"
+  },
+  "pyj-13-3": {
+    "title": "作用域、global 与 nonlocal"
+  },
+  "pyj-13-4": {
+    "title": "*args、**kwargs、解包与文档字符串"
+  },
+  "pyj-13-5": {
+    "title": "递归与 lambda"
+  },
+  "pyj-14-1": {
+    "title": "错误与异常"
+  },
+  "pyj-14-2": {
+    "title": "try 与 except"
+  },
+  "pyj-14-3": {
+    "title": "else、finally、raise 与自定义异常"
+  },
+  "pyj-15-1": {
+    "title": "文件：open() 与打开模式"
+  },
+  "pyj-15-2": {
+    "title": "读取文件：read、readline、readlines"
+  },
+  "pyj-15-3": {
+    "title": "写入文件：write、writelines 与追加"
+  },
+  "pyj-15-4": {
+    "title": "编码、close()、with 与文本文件"
+  },
+  "pyj-16-1": {
+    "title": "什么是面向对象：类、对象、属性与方法"
+  },
+  "pyj-16-2": {
+    "title": "class、__init__ 与 self"
+  },
+  "pyj-16-3": {
+    "title": "类属性与实例属性、实例方法"
+  },
+  "pyj-16-4": {
+    "title": "继承、重写与封装"
+  },
+  "pyj-16-5": {
+    "title": "多态、super()、多重继承与 property"
+  },
+  "pyj-17-1": {
+    "title": "len、range、enumerate、zip"
+  },
+  "pyj-17-2": {
+    "title": "map、filter、sorted、reversed"
+  },
+  "pyj-17-3": {
+    "title": "sum、min、max、any、all"
+  },
+  "pyj-17-4": {
+    "title": "round、abs、pow、divmod"
+  },
+  "pyj-17-5": {
+    "title": "ord、chr、bin、oct、hex"
+  },
+  "pyj-18-1": {
+    "title": "算法：顺序、分支与循环结构"
+  },
+  "pyj-18-2": {
+    "title": "查找、计数、排序、最大值与最小值"
+  },
+  "pyj-18-3": {
+    "title": "数字、字符串、列表与字典练习题"
+  },
+  "pyj-18-4": {
+    "title": "逻辑题、算法复杂度与大 O 表示法"
+  },
+  "pyj-19-1": {
+    "title": "项目：计算器与货币转换器"
+  },
+  "pyj-19-2": {
+    "title": "项目：密码生成器与“猜数字”"
+  },
+  "pyj-19-3": {
+    "title": "项目：“石头剪刀布”与记账本"
+  },
+  "pyj-19-4": {
+    "title": "项目：通讯录与任务管理器"
+  },
+  "pyj-19-5": {
+    "title": "项目：文本分析器与学生管理"
+  },
+  "pyj-19-6": {
+    "title": "项目：商店、用户注册与文件存储"
+  },
+  "pyj-20-1": {
+    "title": "阅读他人代码、整洁代码与查找错误"
+  },
+  "pyj-20-2": {
+    "title": "问题分解、独立解题与测试"
+  },
+  "pyj-20-3": {
+    "title": "语法复习与常见错误"
+  },
+  "pyj-20-4": {
+    "title": "初级开发者实战练习"
+  },
+  "pyj-20-5": {
+    "title": "结业考试"
+  },
+  "pyj-20-6": {
+    "title": "结业项目"
+  },
+  "html": {
+    "title": "HTML",
+    "description": "网页标记语言：结构、文本、链接、表单与语义化。"
+  },
+  "html-1": {
+    "title": "什么是 HTML：文档结构"
+  },
+  "html-2": {
+    "title": "文本、标题、列表与链接"
+  },
+  "html-3": {
+    "title": "图片、音频与视频"
+  },
+  "html-4": {
+    "title": "表格"
+  },
+  "html-5": {
+    "title": "表单与输入框"
+  },
+  "html-6": {
+    "title": "语义化标记"
+  },
+  "html-7": {
+    "title": "Meta 标签与 SEO 基础"
+  },
+  "html-8": {
+    "title": "无障碍访问（a11y）"
+  },
+  "html-9": {
+    "title": "HTML + CSS：引入样式"
+  },
+  "html-10": {
+    "title": "结业项目：个人主页"
+  },
+  "javascript": {
+    "title": "JavaScript",
+    "description": "浏览器的语言：交互式网站、Web 应用以及基于 Node.js 的服务器。"
+  },
+  "js-1": {
+    "title": "JavaScript 入门：变量"
+  },
+  "js-2": {
+    "title": "数据类型与运算符"
+  },
+  "js-3": {
+    "title": "条件与循环"
+  },
+  "js-4": {
+    "title": "函数与箭头函数"
+  },
+  "js-5": {
+    "title": "数组及其方法"
+  },
+  "js-6": {
+    "title": "对象"
+  },
+  "js-7": {
+    "title": "DOM：操作页面"
+  },
+  "js-8": {
+    "title": "事件"
+  },
+  "js-9": {
+    "title": "异步编程：Promise 与 async/await"
+  },
+  "js-10": {
+    "title": "fetch 与 API 调用"
+  },
+  "js-11": {
+    "title": "ES 模块"
+  },
+  "js-12": {
+    "title": "类"
+  },
+  "js-13": {
+    "title": "Node.js 基础"
+  },
+  "git": {
+    "title": "Git 与 GitHub",
+    "description": "版本控制：提交、分支、合并、GitHub、pull request 与团队协作。"
+  },
+  "git-126-1": {
+    "title": "Git（第 1 部分）"
+  },
+  "git-126-2": {
+    "title": "Git（第 2 部分）"
+  },
+  "git-126-3": {
+    "title": "Git（第 3 部分）"
+  },
+  "git-127-1": {
+    "title": "GitHub（第 1 部分）"
+  },
+  "git-127-2": {
+    "title": "GitHub（第 2 部分）"
+  },
+  "databases": {
+    "title": "数据库与 SQL",
+    "description": "数据库基础、SQL 语言、SQLite、ORM 与 NoSQL。"
+  },
+  "databases-85-1": {
+    "title": "数据库基础（第 1 部分）"
+  },
+  "databases-85-2": {
+    "title": "数据库基础（第 2 部分）"
+  },
+  "databases-86-1": {
+    "title": "SQL（第 1 部分）"
+  },
+  "databases-86-2": {
+    "title": "SQL（第 2 部分）"
+  },
+  "databases-86-3": {
+    "title": "SQL（第 3 部分）"
+  },
+  "databases-87": {
+    "title": "SQLite"
+  },
+  "databases-90-1": {
+    "title": "ORM（第 1 部分）"
+  },
+  "databases-90-2": {
+    "title": "ORM（第 2 部分）"
+  },
+  "databases-91-1": {
+    "title": "NoSQL（第 1 部分）"
+  },
+  "databases-91-2": {
+    "title": "NoSQL（第 2 部分）"
+  },
+  "mysql": {
+    "title": "MySQL",
+    "description": "最流行的开源关系型数据库管理系统，以及如何在 Python 中使用它。"
+  },
+  "my-1": {
+    "title": "数据库与 SQL：创建第一张表"
+  },
+  "my-2": {
+    "title": "SELECT：查询与过滤"
+  },
+  "mysql-89": {
+    "title": "MySQL"
+  },
+  "postgresql": {
+    "title": "PostgreSQL",
+    "description": "功能强大的开源数据库管理系统：SQL、JSONB、索引以及在 Python 中的使用。"
+  },
+  "pg-1": {
+    "title": "初识 PostgreSQL 与 psql"
+  },
+  "pg-2": {
+    "title": "PostgreSQL 数据类型"
+  },
+  "postgresql-88-1": {
+    "title": "PostgreSQL（第 1 部分）"
+  },
+  "postgresql-88-2": {
+    "title": "PostgreSQL（第 2 部分）"
+  },
+  "python-pro": {
+    "title": "Python 进阶",
+    "description": "入门课程的延续：对象与内存、装饰器、生成器、高级面向对象、类型注解、异步编程、多线程、内部机制与标准库。"
+  },
+  "pya-1-1": {
+    "title": "对象模型、标识与引用"
+  },
+  "pya-1-2": {
+    "title": "浅拷贝与深拷贝"
+  },
+  "pya-1-3": {
+    "title": "垃圾回收、引用计数与内存"
+  },
+  "pya-2-1": {
+    "title": "函数即对象、闭包与 LEGB"
+  },
+  "pya-2-2": {
+    "title": "装饰器"
+  },
+  "pya-2-3": {
+    "title": "高阶函数与 lambda 进阶"
+  },
+  "pya-3-1": {
+    "title": "迭代协议与迭代器"
+  },
+  "pya-3-2": {
+    "title": "生成器、yield 与 yield from"
+  },
+  "pya-3-3": {
+    "title": "生成器的 send()、throw() 与 close()"
+  },
+  "pya-4-1": {
+    "title": "列表、集合与字典推导式"
+  },
+  "pya-4-2": {
+    "title": "嵌套推导式与条件推导式"
+  },
+  "pya-4-3": {
+    "title": "解包与结构匹配"
+  },
+  "pya-5-1": {
+    "title": "collections：Counter、defaultdict、deque"
+  },
+  "pya-5-2": {
+    "title": "namedtuple、ChainMap 与 OrderedDict"
+  },
+  "pya-5-3": {
+    "title": "heapq、bisect、array 与 queue"
+  },
+  "pya-6-1": {
+    "title": ":= 运算符与扩展解包"
+  },
+  "pya-6-2": {
+    "title": "模式匹配：复杂的 match-case"
+  },
+  "pya-6-3": {
+    "title": "类型注解：Union、Optional、Generic"
+  },
+  "pya-7-1": {
+    "title": "魔术方法：__str__、__repr__、__len__"
+  },
+  "pya-7-2": {
+    "title": "容器与迭代：__getitem__、__iter__、__next__"
+  },
+  "pya-7-3": {
+    "title": "__call__、对象比较与算术运算"
+  },
+  "pya-7-4": {
+    "title": "类中的 __enter__ 与 __exit__"
+  },
+  "pya-7-5": {
+    "title": "抽象类、Mixin 与组合"
+  },
+  "pya-7-6": {
+    "title": "描述符与元类入门"
+  },
+  "pya-8-1": {
+    "title": "上下文管理器协议"
+  },
+  "pya-8-2": {
+    "title": "contextlib 与资源管理"
+  },
+  "pya-9-1": {
+    "title": "typing：Any、Union、Optional、Literal"
+  },
+  "pya-9-2": {
+    "title": "TypedDict、Protocol、TypeVar、Generic"
+  },
+  "pya-9-3": {
+    "title": "Callable、Final、ClassVar、Annotated"
+  },
+  "pya-9-4": {
+    "title": "泛型类与泛型函数"
+  },
+  "pya-10-1": {
+    "title": "同步、异步、并发与并行"
+  },
+  "pya-10-2": {
+    "title": "协程、async、await 与 asyncio.run()"
+  },
+  "pya-10-3": {
+    "title": "asyncio.create_task() 与 asyncio.gather()"
+  },
+  "pya-10-4": {
+    "title": "异步迭代器、异步生成器与错误处理"
+  },
+  "pya-11-1": {
+    "title": "线程、进程与 GIL"
+  },
+  "pya-11-2": {
+    "title": "竞态条件、死锁、Lock 与 Semaphore"
+  },
+  "pya-11-3": {
+    "title": "Queue、同步以及线程与进程的选择"
+  },
+  "pya-12-1": {
+    "title": "程序生命周期、字节码与 dis"
+  },
+  "pya-12-2": {
+    "title": "命名空间与作用域"
+  },
+  "pya-12-3": {
+    "title": "导入机制与 sys.modules"
+  },
+  "pya-12-4": {
+    "title": "__name__、__main__ 与垃圾回收"
+  },
+  "pya-13-1": {
+    "title": "动态属性：getattr、setattr、hasattr、delattr"
+  },
+  "pya-13-2": {
+    "title": "globals、locals、vars、dir、type"
+  },
+  "pya-13-3": {
+    "title": "描述符、元类与内省"
+  },
+  "pya-14-1": {
+    "title": "二进制数据：bytes、bytearray、memoryview"
+  },
+  "pya-14-2": {
+    "title": "编码、缓冲与流式处理"
+  },
+  "pya-14-3": {
+    "title": "序列化与数据格式"
+  },
+  "pya-15-1": {
+    "title": "算法复杂度：时间与空间"
+  },
+  "pya-15-2": {
+    "title": "性能分析与循环优化"
+  },
+  "pya-15-3": {
+    "title": "数据结构、缓存与记忆化"
+  },
+  "pya-15-4": {
+    "title": "内存与性能瓶颈定位"
+  },
+  "pya-16-1": {
+    "title": "unittest 与 doctest"
+  },
+  "pya-16-2": {
+    "title": "pytest、fixture 与参数化"
+  },
+  "pya-16-3": {
+    "title": "Mock、异常、集成测试与覆盖率"
+  },
+  "pya-16-4": {
+    "title": "静态分析、代码检查工具与格式化"
+  },
+  "pya-16-5": {
+    "title": "SOLID 与重构"
+  },
+  "pya-17-1": {
+    "title": "math、random、statistics"
+  },
+  "pya-17-2": {
+    "title": "decimal 与 fractions"
+  },
+  "pya-17-3": {
+    "title": "datetime、time、calendar"
+  },
+  "pya-17-4": {
+    "title": "pathlib、os、sys、shutil"
+  },
+  "pya-17-5": {
+    "title": "json、csv、pickle"
+  },
+  "pya-17-6": {
+    "title": "正则表达式：re"
+  },
+  "pya-17-7": {
+    "title": "collections、itertools、functools、operator"
+  },
+  "pya-17-8": {
+    "title": "logging、argparse、subprocess"
+  },
+  "pya-17-9": {
+    "title": "copy、enum、dataclasses"
+  },
+  "pya-17-10": {
+    "title": "abc、contextlib、inspect"
+  },
+  "pya-18-1": {
+    "title": "应用架构与模块化"
+  },
+  "pya-18-2": {
+    "title": "设计模式与依赖注入"
+  },
+  "pya-18-3": {
+    "title": "SOLID、DRY、KISS、YAGNI"
+  },
+  "pya-18-4": {
+    "title": "大型应用中的错误处理、日志与配置"
+  },
+  "pya-18-5": {
+    "title": "项目依赖与文档"
+  },
+  "pya-19-1": {
+    "title": "eval、exec、compile 与动态执行"
+  },
+  "pya-19-2": {
+    "title": "安全、__import__ 与导入钩子"
+  },
+  "pya-19-3": {
+    "title": "底层内存与解释器机制"
+  },
+  "formats": {
+    "title": "数据格式",
+    "description": "JSON、CSV、XML、YAML、TOML 等格式：在 Python 中读取、写入与处理。"
+  },
+  "formats-80": {
+    "title": "JSON"
+  },
+  "formats-81": {
+    "title": "CSV"
+  },
+  "formats-82": {
+    "title": "XML"
+  },
+  "formats-83": {
+    "title": "YAML"
+  },
+  "formats-84": {
+    "title": "其他格式"
+  },
+  "regex": {
+    "title": "正则表达式",
+    "description": "基于模式的文本搜索与处理：re 模块与正则表达式语法。"
+  },
+  "regex-78": {
+    "title": "re 模块"
+  },
+  "regex-79-1": {
+    "title": "正则表达式语法（第 1 部分）"
+  },
+  "regex-79-2": {
+    "title": "正则表达式语法（第 2 部分）"
+  },
+  "regex-79-3": {
+    "title": "正则表达式语法（第 3 部分）"
+  },
+  "algorithms": {
+    "title": "算法与数据结构",
+    "description": "算法复杂度、查找、排序、数据结构、图与算法思想。"
+  },
+  "algorithms-69": {
+    "title": "算法基础"
+  },
+  "algorithms-70": {
+    "title": "查找"
+  },
+  "algorithms-71": {
+    "title": "排序"
+  },
+  "algorithms-72": {
+    "title": "线性数据结构"
+  },
+  "algorithms-73": {
+    "title": "非线性数据结构"
+  },
+  "algorithms-74": {
+    "title": "哈希结构"
+  },
+  "algorithms-75-1": {
+    "title": "图（第 1 部分）"
+  },
+  "algorithms-75-2": {
+    "title": "图（第 2 部分）"
+  },
+  "algorithms-76-1": {
+    "title": "算法思想（第 1 部分）"
+  },
+  "algorithms-76-2": {
+    "title": "算法思想（第 2 部分）"
+  },
+  "algorithms-77": {
+    "title": "算法实战题"
+  },
+  "testing": {
+    "title": "软件测试",
+    "description": "unittest、pytest、mock、覆盖率以及其他类型的测试。"
+  },
+  "testing-92-1": {
+    "title": "测试基础（第 1 部分）"
+  },
+  "testing-92-2": {
+    "title": "测试基础（第 2 部分）"
+  },
+  "testing-93-1": {
+    "title": "unittest 模块（第 1 部分）"
+  },
+  "testing-93-2": {
+    "title": "unittest 模块（第 2 部分）"
+  },
+  "testing-94-1": {
+    "title": "Pytest（第 1 部分）"
+  },
+  "testing-94-2": {
+    "title": "Pytest（第 2 部分）"
+  },
+  "testing-94-3": {
+    "title": "Pytest（第 3 部分）"
+  },
+  "testing-95-1": {
+    "title": "Mock 测试（第 1 部分）"
+  },
+  "testing-95-2": {
+    "title": "Mock 测试（第 2 部分）"
+  },
+  "testing-96": {
+    "title": "其他测试类型"
+  },
+  "web": {
+    "title": "网络与 Web 基础",
+    "description": "网络与互联网的工作原理：TCP/IP、HTTP、套接字以及 Python 的 HTTP 库。"
+  },
+  "web-106-1": {
+    "title": "网络基础（第 1 部分）"
+  },
+  "web-106-2": {
+    "title": "网络基础（第 2 部分）"
+  },
+  "web-107-1": {
+    "title": "使用 HTTP（第 1 部分）"
+  },
+  "web-107-2": {
+    "title": "使用 HTTP（第 2 部分）"
+  },
+  "web-110-1": {
+    "title": "Web 基础（第 1 部分）"
+  },
+  "web-110-2": {
+    "title": "Web 基础（第 2 部分）"
+  },
+  "web-108": {
+    "title": "Python 的 HTTP 库"
+  },
+  "web-109": {
+    "title": "套接字编程"
+  },
+  "flask": {
+    "title": "Flask",
+    "description": "轻量级 Python Web 框架：路由、模板、表单与扩展。"
+  },
+  "flask-111-1": {
+    "title": "Flask（第 1 部分）"
+  },
+  "flask-111-2": {
+    "title": "Flask（第 2 部分）"
+  },
+  "fastapi": {
+    "title": "FastAPI",
+    "description": "用于构建 API 的现代高性能 Python 框架。"
+  },
+  "fa-1": {
+    "title": "什么是 API 与 FastAPI：第一个应用"
+  },
+  "fa-2": {
+    "title": "路径参数与查询参数"
+  },
+  "fastapi-113-1": {
+    "title": "FastAPI（第 1 部分）"
+  },
+  "fastapi-113-2": {
+    "title": "FastAPI（第 2 部分）"
+  },
+  "fastapi-113-3": {
+    "title": "FastAPI（第 3 部分）"
+  },
+  "django": {
+    "title": "Django 与 DRF",
+    "description": "全功能 Web 框架 Django 与 Django REST Framework。"
+  },
+  "django-112-1": {
+    "title": "Django（第 1 部分）"
+  },
+  "django-112-2": {
+    "title": "Django（第 2 部分）"
+  },
+  "django-112-3": {
+    "title": "Django（第 3 部分）"
+  },
+  "django-114-1": {
+    "title": "Django REST Framework（第 1 部分）"
+  },
+  "django-114-2": {
+    "title": "Django REST Framework（第 2 部分）"
+  },
+  "api": {
+    "title": "REST API 与集成",
+    "description": "REST API 设计、GraphQL、WebSocket 以及与外部服务的集成。"
+  },
+  "api-115-1": {
+    "title": "REST API 开发（第 1 部分）"
+  },
+  "api-115-2": {
+    "title": "REST API 开发（第 2 部分）"
+  },
+  "api-116": {
+    "title": "GraphQL"
+  },
+  "api-117": {
+    "title": "WebSocket"
+  },
+  "api-118-1": {
+    "title": "API 集成（第 1 部分）"
+  },
+  "api-118-2": {
+    "title": "API 集成（第 2 部分）"
+  },
+  "api-119-1": {
+    "title": "常用集成（第 1 部分）"
+  },
+  "api-119-2": {
+    "title": "常用集成（第 2 部分）"
+  },
+  "docker": {
+    "title": "Docker",
+    "description": "容器：打包应用，让它在任何电脑上都以相同方式运行。"
+  },
+  "dk-1": {
+    "title": "什么是 Docker 与容器"
+  },
+  "dk-2": {
+    "title": "镜像与容器：基本命令"
+  },
+  "docker-142-1": {
+    "title": "Docker（第 1 部分）"
+  },
+  "docker-142-2": {
+    "title": "Docker（第 2 部分）"
+  },
+  "devops": {
+    "title": "DevOps 与部署",
+    "description": "Linux、服务器、日志、监控、CI/CD、部署与云计算。"
+  },
+  "devops-140-1": {
+    "title": "Linux 基础（第 1 部分）"
+  },
+  "devops-140-2": {
+    "title": "Linux 基础（第 2 部分）"
+  },
+  "devops-141-1": {
+    "title": "服务器操作（第 1 部分）"
+  },
+  "devops-141-2": {
+    "title": "服务器操作（第 2 部分）"
+  },
+  "devops-124-1": {
+    "title": "日志（第 1 部分）"
+  },
+  "devops-124-2": {
+    "title": "日志（第 2 部分）"
+  },
+  "devops-125": {
+    "title": "监控"
+  },
+  "devops-143-1": {
+    "title": "CI/CD（第 1 部分）"
+  },
+  "devops-143-2": {
+    "title": "CI/CD（第 2 部分）"
+  },
+  "devops-144-1": {
+    "title": "部署 Python 应用（第 1 部分）"
+  },
+  "devops-144-2": {
+    "title": "部署 Python 应用（第 2 部分）"
+  },
+  "devops-145-1": {
+    "title": "云计算技术（第 1 部分）"
+  },
+  "devops-145-2": {
+    "title": "云计算技术（第 2 部分）"
+  },
+  "security": {
+    "title": "安全",
+    "description": "信息安全基础、密码学与 Web 应用防护。"
+  },
+  "security-120": {
+    "title": "信息安全基础"
+  },
+  "security-121-1": {
+    "title": "密码学（第 1 部分）"
+  },
+  "security-121-2": {
+    "title": "密码学（第 2 部分）"
+  },
+  "security-122-1": {
+    "title": "Web 安全（第 1 部分）"
+  },
+  "security-122-2": {
+    "title": "Web 安全（第 2 部分）"
+  },
+  "security-123": {
+    "title": "Python 安全工具"
+  },
+  "architecture": {
+    "title": "架构与系统设计",
+    "description": "应用架构、设计模式、系统设计、缓存与消息队列。"
+  },
+  "architecture-133-1": {
+    "title": "架构基础（第 1 部分）"
+  },
+  "architecture-133-2": {
+    "title": "架构基础（第 2 部分）"
+  },
+  "architecture-134-1": {
+    "title": "应用设计（第 1 部分）"
+  },
+  "architecture-134-2": {
+    "title": "应用设计（第 2 部分）"
+  },
+  "architecture-135-1": {
+    "title": "设计模式（第 1 部分）"
+  },
+  "architecture-135-2": {
+    "title": "设计模式（第 2 部分）"
+  },
+  "architecture-137-1": {
+    "title": "缓存（第 1 部分）"
+  },
+  "architecture-137-2": {
+    "title": "缓存（第 2 部分）"
+  },
+  "architecture-138-1": {
+    "title": "消息队列（第 1 部分）"
+  },
+  "architecture-138-2": {
+    "title": "消息队列（第 2 部分）"
+  },
+  "architecture-139": {
+    "title": "后台任务"
+  },
+  "architecture-136-1": {
+    "title": "系统设计（第 1 部分）"
+  },
+  "architecture-136-2": {
+    "title": "系统设计（第 2 部分）"
+  },
+  "data": {
+    "title": "数据分析",
+    "description": "NumPy、Pandas、数据可视化与统计学。"
+  },
+  "data-153-1": {
+    "title": "NumPy（第 1 部分）"
+  },
+  "data-153-2": {
+    "title": "NumPy（第 2 部分）"
+  },
+  "data-154-1": {
+    "title": "Pandas（第 1 部分）"
+  },
+  "data-154-2": {
+    "title": "Pandas（第 2 部分）"
+  },
+  "data-154-3": {
+    "title": "Pandas（第 3 部分）"
+  },
+  "data-155-1": {
+    "title": "数据可视化（第 1 部分）"
+  },
+  "data-155-2": {
+    "title": "数据可视化（第 2 部分）"
+  },
+  "data-156-1": {
+    "title": "统计学（第 1 部分）"
+  },
+  "data-156-2": {
+    "title": "统计学（第 2 部分）"
+  },
+  "ai": {
+    "title": "机器学习与人工智能",
+    "description": "机器学习、scikit-learn、深度学习、AI 框架与大语言模型。"
+  },
+  "ai-157-1": {
+    "title": "机器学习基础（第 1 部分）"
+  },
+  "ai-157-2": {
+    "title": "机器学习基础（第 2 部分）"
+  },
+  "ai-158": {
+    "title": "Scikit-learn"
+  },
+  "ai-159-1": {
+    "title": "深度学习（第 1 部分）"
+  },
+  "ai-159-2": {
+    "title": "深度学习（第 2 部分）"
+  },
+  "ai-160": {
+    "title": "AI 框架"
+  },
+  "ai-161-1": {
+    "title": "生成式 AI 与大语言模型（第 1 部分）"
+  },
+  "ai-161-2": {
+    "title": "生成式 AI 与大语言模型（第 2 部分）"
+  },
+  "automation": {
+    "title": "Python 自动化",
+    "description": "自动化处理文件、浏览器、任务、报表、邮件与 Excel。"
+  },
+  "automation-162-1": {
+    "title": "自动化（第 1 部分）"
+  },
+  "automation-162-2": {
+    "title": "自动化（第 2 部分）"
+  }
+});
