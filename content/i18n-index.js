@@ -7,6 +7,26 @@ window.TRANSLATION_FILES = {
   "content/i18n/bn/titles.js"
  ],
  "en": [
+  "content/i18n/en/python-j01.js",
+  "content/i18n/en/python-j02.js",
+  "content/i18n/en/python-j03.js",
+  "content/i18n/en/python-j04.js",
+  "content/i18n/en/python-j05.js",
+  "content/i18n/en/python-j06.js",
+  "content/i18n/en/python-j07.js",
+  "content/i18n/en/python-j08.js",
+  "content/i18n/en/python-j09.js",
+  "content/i18n/en/python-j10.js",
+  "content/i18n/en/python-j11.js",
+  "content/i18n/en/python-j12.js",
+  "content/i18n/en/python-j13.js",
+  "content/i18n/en/python-j14.js",
+  "content/i18n/en/python-j15.js",
+  "content/i18n/en/python-j16.js",
+  "content/i18n/en/python-j17.js",
+  "content/i18n/en/python-j18.js",
+  "content/i18n/en/python-j19.js",
+  "content/i18n/en/python-j20.js",
   "content/i18n/en/titles.js"
  ],
  "es": [
