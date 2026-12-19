@@ -1,6 +1,6 @@
 // Service worker: keeps the whole app in a local cache so it works fully offline.
 // Bump CACHE_VERSION together with APP_VERSION (js/config.js) and version.json on every release.
-const CACHE_VERSION = "0.5.0";
+const CACHE_VERSION = "0.6.0";
 const CACHE = "op-cache-" + CACHE_VERSION;
 const ASSETS = [
   "./",
@@ -71,6 +71,16 @@ const ASSETS = [
   "content/lessons/python-j30.js",
   "content/lessons/python-j31.js",
   "content/lessons/python-j32.js",
+  "content/lessons/python-j33.js",
+  "content/lessons/python-j34.js",
+  "content/lessons/python-j35.js",
+  "content/lessons/python-j36.js",
+  "content/lessons/python-j37.js",
+  "content/lessons/python-j38.js",
+  "content/lessons/python-j39.js",
+  "content/lessons/python-j40.js",
+  "content/lessons/python-j41.js",
+  "content/lessons/python-j42.js",
   "vendor/codemirror/closebrackets.js",
   "vendor/codemirror/codemirror.css",
   "vendor/codemirror/codemirror.js",
