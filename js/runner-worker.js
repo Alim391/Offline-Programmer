@@ -18,6 +18,19 @@ async function getSQL() {
   return SQL;
 }
 
+// Pyodide cannot block on an event loop, so asyncio.run() fails ("stack switching not supported").
+// Code runs with top-level await allowed, so top-level asyncio.run(x) becomes await (x).
+function fixAsyncioRun(code) {
+  if (!code.includes("asyncio.run(")) return code;
+  let topIf = false;
+  return code.split("\n").map((line) => {
+    const ind = line.match(/^\s*/)[0].length;
+    if (line.trim() && ind === 0) topIf = /^(if|else|elif|try|except|finally|for|while|with)\b/.test(line.trim());
+    if ((ind === 0 || topIf) && /\basyncio\.run\(/.test(line)) return line.replace(/\basyncio\.run\(/g, "await (");
+    return line;
+  }).join("\n");
+}
+
 async function runPython(code, input) {
   const py = await getPython();
   let out = "";
@@ -40,10 +53,17 @@ async function runPython(code, input) {
     "    if line == '':\n" +
     "        raise EOFError('EOF when reading a line')\n" +
     "    return line.rstrip('\\n')\n" +
-    "builtins.input = _op_input\n"
+    "builtins.input = _op_input\n" +
+    // Pyodide's WebLoop reports a task's exception as "unhandled" as soon as the task fails, even if the
+    // program awaits the task later. CPython stays silent in that case, so drop these early reports.
+    "import asyncio\n" +
+    "def _op_exc(loop, ctx):\n" +
+    "    if ctx.get('message') or set(ctx) - {'exception'}:\n" +
+    "        loop.default_exception_handler(ctx)\n" +
+    "asyncio.get_event_loop().set_exception_handler(_op_exc)\n"
   );
   try {
-    await py.runPythonAsync(code, { globals: ns });
+    await py.runPythonAsync(fixAsyncioRun(code), { globals: ns });
     py.runPython("import sys; sys.stdout.flush()");
     return { ok: true, stdout: out };
   } catch (e) {
