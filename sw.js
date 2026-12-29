@@ -35,6 +35,8 @@ const ASSETS = [
   "content/lessons/html-04.js",
   "content/lessons/html-05.js",
   "content/lessons/html-06.js",
+  "content/lessons/html-07.js",
+  "content/lessons/html-08.js",
   "content/lessons/javascript-01.js",
   "content/lessons/javascript-02.js",
   "content/lessons/javascript-03.js",

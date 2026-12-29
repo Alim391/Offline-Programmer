@@ -982,5 +982,333 @@ addLessons("html", [
     "e": "Важные сведения не должны зависеть от чужого сервиса."
    }
   ]
+ },
+ {
+  "id": "html-3-5",
+  "body": "## Растр и вектор\nФотография — это **растр**: сетка из цветных точек. Увеличьте её, и станут видны квадратики. Логотип, стрелку или схему удобнее хранить как **вектор**: описание фигур — «круг с центром тут, радиус такой-то». Браузер рисует фигуры заново при любом размере, поэтому они всегда чёткие.\n\n**SVG** (Scalable Vector Graphics) — векторный формат для веба. Самое интересное: SVG — это тоже разметка с тегами, и его можно писать прямо в HTML.\n\n## Два способа вставить SVG\n### Как картинку\n```html\n<img src=\"logo.svg\" width=\"120\" height=\"40\" alt=\"Чайная лавка\">\n```\nПросто и удобно: файл кэшируется, `alt` описывает содержимое. Но изменить цвет такой картинки стилями страницы нельзя.\n\n### Прямо в разметке\n```html\n<svg width=\"100\" height=\"100\" viewBox=\"0 0 100 100\">\n  <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"green\"/>\n</svg>\n```\nТакой SVG становится частью страницы: его фигуры можно красить стилями и оживлять скриптами. Обычно так вставляют иконки.\n\n> Внутри SVG действуют строгие правила: пустой элемент закрывают косой чертой — <circle ... />. Здесь она действительно работает, в отличие от обычных тегов HTML.\n\n## Координаты и viewBox\nТочка отсчёта — **левый верхний угол**. Ось `x` идёт вправо, ось `y` — **вниз**, а не вверх, как в школьной математике.\n\n- `width` и `height` — размер рисунка **на странице**;\n- `viewBox=\"0 0 100 100\"` — внутреннее поле, в котором мы рисуем: начало по `x`, начало по `y`, ширина, высота.\n\nПредставьте лист бумаги 100 на 100 клеток. `viewBox` — это лист, а `width` и `height` — размер рамки, в которую его вставили. Лист растянется по рамке:\n```html\n<svg width=\"50\" height=\"50\" viewBox=\"0 0 100 100\">...</svg>\n<svg width=\"400\" height=\"400\" viewBox=\"0 0 100 100\">...</svg>\n```\nРисунок внутри один и тот же, а размер на экране разный. Пишите `viewBox` всегда: без него рисунок не масштабируется, а обрезается.\n\n## Фигуры\n### Прямоугольник rect\n```html\n<rect x=\"10\" y=\"20\" width=\"80\" height=\"40\" rx=\"8\" fill=\"gold\"/>\n```\n`x` и `y` — левый верхний угол, `rx` — скругление углов.\n\n### Круг circle и эллипс ellipse\n```html\n<circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"tomato\"/>\n<ellipse cx=\"50\" cy=\"50\" rx=\"45\" ry=\"20\" fill=\"skyblue\"/>\n```\n`cx` и `cy` — центр, `r` — радиус, у эллипса два радиуса.\n\n### Линия line\n```html\n<line x1=\"10\" y1=\"10\" x2=\"90\" y2=\"90\" stroke=\"black\" stroke-width=\"4\"/>\n```\nНачало и конец. У линии нет площади, поэтому без `stroke` её не видно.\n\n### Ломаная polyline и многоугольник polygon\n```html\n<polyline points=\"10,80 40,30 60,60 90,10\" fill=\"none\" stroke=\"green\" stroke-width=\"3\"/>\n<polygon points=\"50,10 90,90 10,90\" fill=\"orange\"/>\n```\nВ `points` перечислены точки `x,y`. `<polygon>` сам соединяет последнюю точку с первой, `<polyline>` — нет.\n\n## Цвет: fill и stroke\n- `fill` — заливка. По умолчанию **чёрная**. `fill=\"none\"` — без заливки;\n- `stroke` — контур, по умолчанию его нет;\n- `stroke-width` — толщина контура;\n- `opacity` — прозрачность от 0 до 1;\n- `stroke-linecap=\"round\"` — скруглённые концы линий.\n\nОсобое значение `currentColor` берёт цвет окружающего текста. Иконка с `fill=\"currentColor\"` сама перекрасится вместе с надписью на кнопке.\n\nФигуры рисуются по порядку: **следующая ложится поверх предыдущей**. Поэтому фон пишут первым.\n\n## path: любая линия\n`<path>` рисует фигуры любой сложности. Атрибут `d` — список команд для воображаемого карандаша:\n- `M x y` — поставить карандаш в точку (move);\n- `L x y` — провести прямую (line);\n- `H x` и `V y` — горизонталь и вертикаль;\n- `Q` и `C` — плавные кривые;\n- `A` — дуга;\n- `Z` — замкнуть фигуру.\n```html\n<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  <path d=\"M4 12 L10 18 L20 6\" fill=\"none\" stroke=\"green\" stroke-width=\"3\"/>\n</svg>\n```\nЭто галочка: начали в (4, 12), провели линию вниз до (10, 18), потом вверх до (20, 6). Заглавные буквы — координаты от угла, строчные (`l`, `h`) — от текущей точки.\n\nСложные кривые руками не пишут: рисуют в редакторе (Inkscape, Figma) и сохраняют как SVG. Ваша задача — понимать, что внутри.\n\n## Текст и группы\n```html\n<svg width=\"200\" height=\"60\" viewBox=\"0 0 200 60\">\n  <rect width=\"200\" height=\"60\" fill=\"darkgreen\"/>\n  <text x=\"100\" y=\"38\" text-anchor=\"middle\" font-size=\"24\" fill=\"white\">Скидка</text>\n</svg>\n```\n`y` у текста — нижняя линия букв, `text-anchor=\"middle\"` ставит середину строки в точку `x`.\n\n`<g>` — группа. Общие атрибуты можно написать один раз, а `transform` сдвинет или повернёт всю группу:\n```html\n<g fill=\"none\" stroke=\"black\" stroke-width=\"2\" transform=\"translate(20 10)\">\n  <circle cx=\"20\" cy=\"20\" r=\"15\"/>\n  <line x1=\"20\" y1=\"35\" x2=\"20\" y2=\"70\"/>\n</g>\n```\n\n## Повторяем фигуры: defs, symbol и use\n`<symbol>` описывает рисунок, но не показывает его, а `<use>` вставляет копию по `id`:\n```html\n<svg width=\"0\" height=\"0\" aria-hidden=\"true\">\n  <symbol id=\"icon-star\" viewBox=\"0 0 24 24\">\n    <polygon points=\"12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9\"/>\n  </symbol>\n</svg>\n\n<svg width=\"24\" height=\"24\" aria-hidden=\"true\"><use href=\"#icon-star\"/></svg>\n<svg width=\"48\" height=\"48\" aria-hidden=\"true\"><use href=\"#icon-star\"/></svg>\n```\nЗвезда описана один раз, а показана дважды, в разных размерах. Так устроены наборы иконок. Рядом часто встречается `<defs>` — «склад» для заготовок: градиентов, узоров, фигур.\n\n## Доступность SVG\nЕсли рисунок несёт **смысл**, дайте ему роль и имя:\n```html\n<svg role=\"img\" aria-label=\"Продажи растут\" width=\"100\" height=\"60\" viewBox=\"0 0 100 60\">\n  <polyline points=\"5,55 40,35 60,40 95,5\" fill=\"none\" stroke=\"green\" stroke-width=\"3\"/>\n</svg>\n```\n`role=\"img\"` говорит диктору: «это одна картинка», `aria-label` работает как `alt`. Внутри SVG можно также написать `<title>` — первым элементом; он станет всплывающей подсказкой.\n\nЕсли рисунок **украшает** и рядом есть текст, спрячьте его от диктора:\n```html\n<p><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><circle cx=\"8\" cy=\"8\" r=\"6\"/></svg> В наличии</p>\n```\n\n## Карты изображений: map и area\nИногда на **одной** картинке нужно несколько ссылок: план этажа, карта города. Элемент `<map>` описывает зоны, а `usemap` связывает с ним картинку:\n```html\n<img src=\"floor.png\" width=\"400\" height=\"300\" alt=\"План этажа\" usemap=\"#floor\">\n<map name=\"floor\">\n  <area shape=\"rect\" coords=\"0,0,200,150\" href=\"cafe.html\" alt=\"Кафе\">\n  <area shape=\"circle\" coords=\"300,75,50\" href=\"shop.html\" alt=\"Магазин\">\n  <area shape=\"poly\" coords=\"0,300,200,300,100,180\" href=\"hall.html\" alt=\"Зал\">\n</map>\n```\n- `rect` — левый верхний и правый нижний углы;\n- `circle` — центр и радиус;\n- `poly` — список точек;\n- `alt` обязателен: это текст ссылки.\n\nМинус: координаты заданы в пикселях картинки и **не меняются** вместе с ней. На телефоне зоны съедут. Поэтому сегодня вместо карты изображений обычно берут SVG, где фигуры завёрнуты в ссылки `<a>`.\n\n## А canvas?\n`<canvas>` — ещё один элемент для графики: пустой холст, на котором рисует JavaScript. Без скрипта он ничего не покажет, поэтому мы встретимся с ним в курсе JavaScript.\n\n## Типичные ошибки\n- Нет `viewBox`: рисунок обрезан.\n- Линия или ломаная без `stroke`.\n- Забыли `fill=\"none\"` у ломаной: появилась чёрная заливка.\n- Фон нарисован последним и закрыл всё.\n- Смысловая иконка без `aria-label`.",
+  "tasks": [
+   {
+    "q": "Нарисуйте зелёный круг.\n\nЧто должно быть на странице:\n- <svg> шириной и высотой 100, с viewBox, равным 0 0 100 100;\n- внутри <circle> с центром в точке (50, 50) и радиусом 40;\n- заливка круга — green.",
+    "lang": "html",
+    "starter": "",
+    "solution": "<svg width=\"100\" height=\"100\" viewBox=\"0 0 100 100\">\n  <circle cx=\"50\" cy=\"50\" r=\"40\" fill=\"green\"/>\n</svg>",
+    "method": "cx и cy задают центр, r — радиус. Круг радиусом 40 помещается в поле 100 на 100 с запасом по 10 с каждой стороны.",
+    "tests": [
+     {
+      "check": "doc.querySelector('svg')?.getAttribute('width') === '100' && doc.querySelector('svg').getAttribute('height') === '100' && doc.querySelector('svg').getAttribute('viewBox') === '0 0 100 100'",
+      "label": "SVG с размерами и viewBox"
+     },
+     {
+      "check": "['cx:50', 'cy:50', 'r:40'].every(p => doc.querySelector('svg circle')?.getAttribute(p.split(':')[0]) === p.split(':')[1])",
+      "label": "Круг с центром (50, 50) и радиусом 40"
+     },
+     {
+      "check": "doc.querySelector('circle')?.getAttribute('fill') === 'green'",
+      "label": "Заливка green"
+     }
+    ]
+   },
+   {
+    "q": "Нарисуйте треугольник с контуром.\n\nЧто должно быть на странице:\n- <svg> с любым viewBox;\n- <polygon> ровно из трёх точек;\n- заливка orange, контур black толщиной 2.",
+    "lang": "html",
+    "starter": "",
+    "solution": "<svg width=\"100\" height=\"100\" viewBox=\"0 0 100 100\">\n  <polygon points=\"50,10 90,90 10,90\" fill=\"orange\" stroke=\"black\" stroke-width=\"2\"/>\n</svg>",
+    "method": "В points перечислены вершины. Последнюю точку с первой многоугольник соединяет сам, поэтому точек три, а не четыре.",
+    "tests": [
+     {
+      "check": "doc.querySelector('svg[viewBox] polygon') !== null",
+      "label": "Есть svg с viewBox и polygon внутри"
+     },
+     {
+      "check": "doc.querySelector('polygon')?.points.numberOfItems === 3",
+      "label": "Ровно три вершины"
+     },
+     {
+      "check": "doc.querySelector('polygon')?.getAttribute('fill') === 'orange' && doc.querySelector('polygon').getAttribute('stroke') === 'black' && doc.querySelector('polygon').getAttribute('stroke-width') === '2'",
+      "label": "Заливка и контур"
+     }
+    ]
+   },
+   {
+    "q": "График из стартового кода выглядит как чёрное пятно. Сделайте из него линию.\n\nЧто должно быть на странице:\n- <polyline> с прежними точками;\n- заливки нет;\n- контур green толщиной 3.",
+    "lang": "html",
+    "starter": "<svg width=\"200\" height=\"100\" viewBox=\"0 0 200 100\">\n  <polyline points=\"10,90 60,40 110,60 190,10\"/>\n</svg>",
+    "solution": "<svg width=\"200\" height=\"100\" viewBox=\"0 0 200 100\">\n  <polyline points=\"10,90 60,40 110,60 190,10\" fill=\"none\" stroke=\"green\" stroke-width=\"3\"/>\n</svg>",
+    "method": "По умолчанию фигуры залиты чёрным и не имеют контура. Для линии всё наоборот: fill=\"none\" и видимый stroke.",
+    "tests": [
+     {
+      "check": "doc.querySelector('polyline')?.points.numberOfItems === 4 && doc.querySelector('polyline').points[3].x === 190",
+      "label": "Точки не изменились"
+     },
+     {
+      "check": "doc.querySelector('polyline')?.getAttribute('fill') === 'none'",
+      "label": "Заливки нет"
+     },
+     {
+      "check": "doc.querySelector('polyline')?.getAttribute('stroke') === 'green' && doc.querySelector('polyline').getAttribute('stroke-width') === '3'",
+      "label": "Контур green толщиной 3"
+     }
+    ]
+   },
+   {
+    "q": "Рисунок обрезан: видна только его часть. Добавьте внутреннее поле, чтобы круг поместился целиком.\n\nЧто должно быть на странице:\n- <svg> по-прежнему шириной 50 и высотой 50;\n- viewBox, равный 0 0 200 200;\n- круг с центром (100, 100) и радиусом 90 не изменён.",
+    "lang": "html",
+    "starter": "<svg width=\"50\" height=\"50\">\n  <circle cx=\"100\" cy=\"100\" r=\"90\" fill=\"tomato\"/>\n</svg>",
+    "solution": "<svg width=\"50\" height=\"50\" viewBox=\"0 0 200 200\">\n  <circle cx=\"100\" cy=\"100\" r=\"90\" fill=\"tomato\"/>\n</svg>",
+    "method": "viewBox описывает лист 200 на 200, а width и height — рамку 50 на 50. Браузер сожмёт весь лист до размера рамки.",
+    "tests": [
+     {
+      "check": "doc.querySelector('svg')?.getAttribute('width') === '50' && doc.querySelector('svg').getAttribute('height') === '50'",
+      "label": "Размер на странице 50 на 50"
+     },
+     {
+      "check": "doc.querySelector('svg')?.getAttribute('viewBox')?.trim().split(/[\\s,]+/).join() === '0,0,200,200'",
+      "label": "viewBox равен 0 0 200 200"
+     },
+     {
+      "check": "doc.querySelector('circle')?.getAttribute('r') === '90' && doc.querySelector('circle').getAttribute('cx') === '100'",
+      "label": "Круг не изменён"
+     }
+    ]
+   },
+   {
+    "q": "Нарисуйте флажок «Скидка»: прямоугольник и текст поверх него.\n\nЧто должно быть на странице:\n- <svg> с viewBox, равным 0 0 200 60;\n- первым <rect> шириной 200 и высотой 60 с любой заливкой;\n- после него <text> «Скидка», выровненный по середине (text-anchor со значением middle, x равен 100).",
+    "lang": "html",
+    "starter": "",
+    "solution": "<svg width=\"200\" height=\"60\" viewBox=\"0 0 200 60\">\n  <rect width=\"200\" height=\"60\" fill=\"darkgreen\"/>\n  <text x=\"100\" y=\"38\" text-anchor=\"middle\" font-size=\"24\" fill=\"white\">Скидка</text>\n</svg>",
+    "method": "Фон рисуют первым: каждая следующая фигура ложится поверх предыдущей. text-anchor=\"middle\" ставит середину надписи в точку x.",
+    "tests": [
+     {
+      "check": "doc.querySelector('svg')?.getAttribute('viewBox') === '0 0 200 60' && doc.querySelector('svg > rect')?.getAttribute('width') === '200' && doc.querySelector('rect').getAttribute('height') === '60' && doc.querySelector('rect').hasAttribute('fill')",
+      "label": "Прямоугольник во всё поле с заливкой"
+     },
+     {
+      "check": "doc.querySelector('rect ~ text')?.textContent.trim() === 'Скидка'",
+      "label": "Текст «Скидка» стоит после прямоугольника"
+     },
+     {
+      "check": "doc.querySelector('text')?.getAttribute('text-anchor') === 'middle' && doc.querySelector('text').getAttribute('x') === '100'",
+      "label": "Текст выровнен по середине"
+     }
+    ]
+   },
+   {
+    "q": "Нарисуйте галочку одной линией с помощью <path>.\n\nЧто должно быть на странице:\n- <svg> с viewBox, равным 0 0 24 24;\n- <path> без заливки, с контуром любого цвета;\n- линия начинается в точке (4, 12), идёт в (10, 18), затем в (20, 6).",
+    "lang": "html",
+    "starter": "",
+    "solution": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\">\n  <path d=\"M4 12 L10 18 L20 6\" fill=\"none\" stroke=\"green\" stroke-width=\"3\"/>\n</svg>",
+    "method": "M ставит карандаш в начальную точку, L проводит прямую до следующей. Z здесь не нужен: галочка — незамкнутая линия.",
+    "tests": [
+     {
+      "check": "doc.querySelector('svg[viewBox=\"0 0 24 24\"] path') !== null",
+      "label": "Есть path в поле 24 на 24"
+     },
+     {
+      "check": "(doc.querySelector('path')?.getAttribute('d') || '').match(/-?\\d+(\\.\\d+)?/g)?.join() === '4,12,10,18,20,6' && /^\\s*M/.test(doc.querySelector('path').getAttribute('d')) && !/z/i.test(doc.querySelector('path').getAttribute('d'))",
+      "label": "Линия проходит через точки 4,12 — 10,18 — 20,6"
+     },
+     {
+      "check": "doc.querySelector('path')?.getAttribute('fill') === 'none' && doc.querySelector('path').hasAttribute('stroke')",
+      "label": "Без заливки, с контуром"
+     }
+    ]
+   },
+   {
+    "q": "Опишите иконку один раз и покажите её дважды.\n\nЧто должно быть на странице:\n- <symbol> с id, равным icon-dot, и viewBox; внутри него круг;\n- два отдельных <svg> разного размера, в каждом <use> со ссылкой #icon-dot.",
+    "lang": "html",
+    "starter": "",
+    "solution": "<svg width=\"0\" height=\"0\" aria-hidden=\"true\">\n  <symbol id=\"icon-dot\" viewBox=\"0 0 10 10\">\n    <circle cx=\"5\" cy=\"5\" r=\"4\"/>\n  </symbol>\n</svg>\n<svg width=\"16\" height=\"16\" aria-hidden=\"true\"><use href=\"#icon-dot\"/></svg>\n<svg width=\"48\" height=\"48\" aria-hidden=\"true\"><use href=\"#icon-dot\"/></svg>",
+    "method": "Содержимое <symbol> само не показывается. <use> вставляет его копию, а размер задаёт внешний <svg>. Изменив иконку в одном месте, вы измените все копии.",
+    "tests": [
+     {
+      "check": "doc.querySelector('symbol#icon-dot[viewBox] circle') !== null",
+      "label": "Есть symbol icon-dot с кругом"
+     },
+     {
+      "check": "doc.querySelectorAll('svg > use[href=\"#icon-dot\"]').length === 2",
+      "label": "Иконка использована дважды"
+     },
+     {
+      "check": "new Set([...doc.querySelectorAll('use')].map(u => u.closest('svg').getAttribute('width'))).size === 2",
+      "label": "Копии разного размера"
+     }
+    ]
+   },
+   {
+    "q": "Сделайте доступными два рисунка: график со смыслом и декоративную точку.\n\nЧто должно быть на странице:\n- у первого <svg>: role, равная img, и aria-label «Продажи растут»;\n- у второго <svg>, который стоит рядом с текстом «В наличии»: aria-hidden, равный true;\n- фигуры не изменены.",
+    "lang": "html",
+    "starter": "<svg width=\"100\" height=\"60\" viewBox=\"0 0 100 60\">\n  <polyline points=\"5,55 40,35 95,5\" fill=\"none\" stroke=\"green\" stroke-width=\"3\"/>\n</svg>\n<p><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><circle cx=\"8\" cy=\"8\" r=\"6\"/></svg> В наличии</p>",
+    "solution": "<svg role=\"img\" aria-label=\"Продажи растут\" width=\"100\" height=\"60\" viewBox=\"0 0 100 60\">\n  <polyline points=\"5,55 40,35 95,5\" fill=\"none\" stroke=\"green\" stroke-width=\"3\"/>\n</svg>\n<p><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\"><circle cx=\"8\" cy=\"8\" r=\"6\"/></svg> В наличии</p>",
+    "method": "График сообщает сведения, поэтому ему нужны роль и имя. Точка только украшает готовый текст, и диктор может её пропустить.",
+    "tests": [
+     {
+      "check": "doc.querySelectorAll('svg')[0]?.getAttribute('role') === 'img' && doc.querySelectorAll('svg')[0].getAttribute('aria-label') === 'Продажи растут'",
+      "label": "У графика роль и имя"
+     },
+     {
+      "check": "doc.querySelector('p svg')?.getAttribute('aria-hidden') === 'true'",
+      "label": "Точка скрыта от диктора"
+     },
+     {
+      "check": "doc.querySelector('polyline') !== null && doc.querySelector('p svg circle') !== null && doc.querySelector('p').textContent.trim() === 'В наличии' && doc.querySelector('[aria-label], [aria-hidden]') !== null",
+      "label": "Фигуры и текст на месте"
+     }
+    ]
+   },
+   {
+    "q": "Сделайте план этажа с двумя кликабельными зонами.\n\nЧто должно быть на странице:\n- <img> с файлом floor.png, непустым alt и связью с картой floor;\n- <map> с именем floor;\n- прямоугольная зона от (0, 0) до (200, 150) со ссылкой cafe.html и alt «Кафе»;\n- круглая зона с центром (300, 75) и радиусом 50, ссылкой shop.html и alt «Магазин».",
+    "lang": "html",
+    "starter": "",
+    "solution": "<img src=\"floor.png\" width=\"400\" height=\"300\" alt=\"План этажа\" usemap=\"#floor\">\n<map name=\"floor\">\n  <area shape=\"rect\" coords=\"0,0,200,150\" href=\"cafe.html\" alt=\"Кафе\">\n  <area shape=\"circle\" coords=\"300,75,50\" href=\"shop.html\" alt=\"Магазин\">\n</map>",
+    "method": "В usemap пишут имя карты с решёткой, а в name у <map> — без неё. Для прямоугольника нужны два угла, для круга — центр и радиус.",
+    "tests": [
+     {
+      "check": "doc.querySelector('img')?.getAttribute('usemap') === '#floor' && doc.querySelector('img').alt.trim() !== '' && doc.querySelector('map')?.name === 'floor'",
+      "label": "Картинка связана с картой"
+     },
+     {
+      "check": "((a) => a?.shape === 'rect' && a.coords.replace(/\\s/g, '') === '0,0,200,150' && a.getAttribute('href') === 'cafe.html')(doc.querySelector('map area[alt=\"Кафе\"]'))",
+      "label": "Зона «Кафе»"
+     },
+     {
+      "check": "((a) => a?.shape === 'circle' && a.coords.replace(/\\s/g, '') === '300,75,50' && a.getAttribute('href') === 'shop.html')(doc.querySelector('map area[alt=\"Магазин\"]'))",
+      "label": "Зона «Магазин»"
+     }
+    ]
+   },
+   {
+    "q": "Нарисуйте светофор.\n\nЧто должно быть на странице:\n- <svg> с role, равной img, непустым aria-label и viewBox;\n- первым — прямоугольник <rect> со скруглением rx (корпус);\n- затем группа <g> ровно с тремя кругами: red, gold и green (в этом порядке, сверху вниз).",
+    "lang": "html",
+    "starter": "",
+    "solution": "<svg role=\"img\" aria-label=\"Светофор\" width=\"100\" height=\"220\" viewBox=\"0 0 100 220\">\n  <rect x=\"10\" y=\"5\" width=\"80\" height=\"210\" rx=\"12\" fill=\"dimgray\"/>\n  <g stroke=\"black\" stroke-width=\"2\">\n    <circle cx=\"50\" cy=\"45\" r=\"28\" fill=\"red\"/>\n    <circle cx=\"50\" cy=\"110\" r=\"28\" fill=\"gold\"/>\n    <circle cx=\"50\" cy=\"175\" r=\"28\" fill=\"green\"/>\n  </g>\n</svg>",
+    "method": "Корпус стоит первым, иначе он закрыл бы огни. Общий контур записан один раз на группе. Чем больше cy, тем ниже круг: ось y направлена вниз.",
+    "tests": [
+     {
+      "check": "doc.querySelector('svg[role=\"img\"][viewBox]')?.getAttribute('aria-label')?.trim().length > 0",
+      "label": "SVG с ролью, именем и viewBox"
+     },
+     {
+      "check": "doc.querySelector('svg > rect[rx] ~ g') !== null",
+      "label": "Корпус со скруглением стоит до группы"
+     },
+     {
+      "check": "[...doc.querySelectorAll('g > circle')].map(c => c.getAttribute('fill')).join() === 'red,gold,green' && [...doc.querySelectorAll('g > circle')].map(c => +c.getAttribute('cy')).every((y, i, a) => i === 0 || y > a[i - 1])",
+      "label": "Три круга в нужном порядке сверху вниз"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Почему SVG-логотип остаётся чётким при увеличении?",
+    "o": [
+     "Браузер заново рисует фигуры по их описанию",
+     "В файле хранится очень много пикселей",
+     "Браузер скачивает файл большего размера",
+     "SVG нельзя увеличить"
+    ],
+    "a": 0,
+    "e": "SVG — вектор: в нём записаны фигуры, а не точки."
+   },
+   {
+    "q": "Куда направлена ось y в SVG?",
+    "o": [
+     "Вниз",
+     "Вверх",
+     "Вправо",
+     "Влево"
+    ],
+    "a": 0,
+    "e": "Точка отсчёта — левый верхний угол, чем больше y, тем ниже."
+   },
+   {
+    "q": "Что описывает viewBox?",
+    "o": [
+     "Размер рисунка на странице",
+     "Цвет фона",
+     "Название рисунка",
+     "Внутреннее поле, в координатах которого рисуют"
+    ],
+    "a": 3,
+    "e": "Размер на странице задают width и height, а поле растягивается под них."
+   },
+   {
+    "q": "<line x1=\"0\" y1=\"0\" x2=\"50\" y2=\"50\"/> не видна. Чего не хватает?",
+    "o": [
+     "fill",
+     "viewBox",
+     "stroke",
+     "rx"
+    ],
+    "a": 2,
+    "e": "У линии нет площади для заливки, виден только контур."
+   },
+   {
+    "q": "Какая фигура окажется сверху?",
+    "o": [
+     "Та, что написана первой",
+     "Та, что написана последней",
+     "Самая большая",
+     "Та, у которой есть id"
+    ],
+    "a": 1,
+    "e": "SVG рисует по порядку, каждая следующая фигура ложится поверх."
+   },
+   {
+    "q": "Что означает M в атрибуте d?",
+    "o": [
+     "Поставить карандаш в точку, не рисуя",
+     "Провести прямую",
+     "Замкнуть фигуру",
+     "Задать толщину линии"
+    ],
+    "a": 0,
+    "e": "Дальше рисуют команды L, H, V, C и другие."
+   },
+   {
+    "q": "Для чего нужен <use>?",
+    "o": [
+     "Вставить копию ранее описанной фигуры",
+     "Подключить шрифт",
+     "Задать размер рисунка",
+     "Сделать рисунок ссылкой"
+    ],
+    "a": 0,
+    "e": "<symbol> хранит рисунок, <use href=\"#id\"> показывает его."
+   },
+   {
+    "q": "Как описать смысловой SVG для экранного диктора?",
+    "o": [
+     "role=\"img\" и aria-label",
+     "Атрибут alt у <svg>",
+     "aria-hidden=\"true\"",
+     "Комментарий внутри <svg>"
+    ],
+    "a": 0,
+    "e": "alt есть у <img>, а у <svg> такого атрибута нет."
+   },
+   {
+    "q": "Что делает fill=\"currentColor\"?",
+    "o": [
+     "Делает фигуру прозрачной",
+     "Выбирает случайный цвет",
+     "Повторяет цвет предыдущей фигуры",
+     "Берёт цвет окружающего текста"
+    ],
+    "a": 3,
+    "e": "Удобно для иконок: они меняют цвет вместе с текстом."
+   },
+   {
+    "q": "Главный недостаток карты изображений <map>?",
+    "o": [
+     "Координаты зон не меняются вместе с размером картинки",
+     "Можно сделать только одну зону",
+     "Зоны не могут быть ссылками",
+     "Она работает только с SVG"
+    ],
+    "a": 0,
+    "e": "На узком экране картинка сожмётся, а зоны останутся на прежних местах."
+   }
+  ]
  }
 ]);
