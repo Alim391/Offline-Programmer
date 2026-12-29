@@ -265,37 +265,109 @@ addCatalogTranslations("fr", {
   },
   "html": {
     "title": "HTML",
-    "description": "Le langage de balisage des pages web : structure, texte, liens, formulaires et sémantique."
+    "description": "Cours complet de HTML, de zéro au niveau avancé : texte, médias, tableaux, formulaires, sémantique, SEO, accessibilité, sécurité et un site terminé à la fin."
   },
   "html-1": {
     "title": "Qu'est-ce que HTML. Structure du document"
   },
+  "html-1-2": {
+    "title": "Outils : éditeur, fichiers, DevTools et recherche d'erreurs"
+  },
+  "html-1-3": {
+    "title": "Les attributs en détail : id, class, data-* et autres attributs globaux"
+  },
+  "html-1-4": {
+    "title": "Caractères, espaces, encodage et commentaires"
+  },
   "html-2": {
     "title": "Texte, titres, listes et liens"
+  },
+  "html-2-2": {
+    "title": "Tous les éléments de texte : de sub à ruby"
+  },
+  "html-2-3": {
+    "title": "Les listes en détail : numérotation, imbrication, listes de description"
+  },
+  "html-2-4": {
+    "title": "Les liens et les adresses URL en détail"
+  },
+  "html-2-5": {
+    "title": "Éléments de bloc et en ligne. Règles d'imbrication"
   },
   "html-3": {
     "title": "Images, audio et vidéo"
   },
+  "html-3-2": {
+    "title": "Images adaptatives et vitesse de chargement"
+  },
+  "html-3-3": {
+    "title": "Audio, vidéo et sous-titres en détail"
+  },
+  "html-3-4": {
+    "title": "iframe et intégration de contenu tiers"
+  },
+  "html-3-5": {
+    "title": "Graphiques SVG et images cliquables"
+  },
   "html-4": {
     "title": "Tableaux"
+  },
+  "html-4-2": {
+    "title": "Tableaux complexes en pratique"
   },
   "html-5": {
     "title": "Formulaires et champs de saisie"
   },
+  "html-5-2": {
+    "title": "Tous les types d'input : dates, nombres, fichiers, couleur"
+  },
+  "html-5-3": {
+    "title": "Validation des données dans les formulaires"
+  },
+  "html-5-4": {
+    "title": "Envoi du formulaire : ce qui part au serveur"
+  },
   "html-6": {
     "title": "Balisage sémantique"
+  },
+  "html-6-2": {
+    "title": "Éléments interactifs sans JavaScript : details, dialog, popover"
+  },
+  "html-6-3": {
+    "title": "Balisage des blocs courants d'un site"
   },
   "html-7": {
     "title": "Balises meta et bases du SEO"
   },
+  "html-7-2": {
+    "title": "Données structurées : JSON-LD et microdonnées"
+  },
+  "html-7-3": {
+    "title": "Chargement de la page et performances"
+  },
   "html-8": {
     "title": "Accessibilité (a11y)"
+  },
+  "html-8-2": {
+    "title": "ARIA en détail : rôles, états et modèles prêts à l'emploi"
   },
   "html-9": {
     "title": "HTML + CSS : lier des styles"
   },
+  "html-9-2": {
+    "title": "HTML + CSS : mise en page et adaptabilité"
+  },
   "html-10": {
     "title": "Projet final : page personnelle"
+  },
+  "html-11-1": {
+    "title": "Sécurité du HTML"
+  },
+  "html-11-2": {
+    "title": "template, slot et composants web"
+  },
+  "html-11-3": {
+    "title": "Grand projet final : le site d'un café"
   },
   "javascript": {
     "title": "JavaScript",

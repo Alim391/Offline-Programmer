@@ -265,37 +265,109 @@ addCatalogTranslations("es", {
   },
   "html": {
     "title": "HTML",
-    "description": "El lenguaje de marcado de las páginas web: estructura, texto, enlaces, formularios y semántica."
+    "description": "Curso completo de HTML desde cero hasta nivel avanzado: texto, multimedia, tablas, formularios, semántica, SEO, accesibilidad, seguridad y un sitio web terminado al final."
   },
   "html-1": {
     "title": "Qué es HTML. Estructura del documento"
   },
+  "html-1-2": {
+    "title": "Herramientas: editor, archivos, DevTools y búsqueda de errores"
+  },
+  "html-1-3": {
+    "title": "Atributos en detalle: id, class, data-* y otros atributos globales"
+  },
+  "html-1-4": {
+    "title": "Caracteres, espacios, codificación y comentarios"
+  },
   "html-2": {
     "title": "Texto, encabezados, listas y enlaces"
+  },
+  "html-2-2": {
+    "title": "Todos los elementos de texto: de sub a ruby"
+  },
+  "html-2-3": {
+    "title": "Listas en detalle: numeración, anidamiento, listas de descripción"
+  },
+  "html-2-4": {
+    "title": "Enlaces y direcciones URL en detalle"
+  },
+  "html-2-5": {
+    "title": "Elementos de bloque y en línea. Reglas de anidamiento"
   },
   "html-3": {
     "title": "Imágenes, audio y vídeo"
   },
+  "html-3-2": {
+    "title": "Imágenes adaptables y velocidad de carga"
+  },
+  "html-3-3": {
+    "title": "Audio, vídeo y subtítulos en detalle"
+  },
+  "html-3-4": {
+    "title": "iframe e inserción de contenido externo"
+  },
+  "html-3-5": {
+    "title": "Gráficos SVG y mapas de imágenes"
+  },
   "html-4": {
     "title": "Tablas"
+  },
+  "html-4-2": {
+    "title": "Tablas complejas en la práctica"
   },
   "html-5": {
     "title": "Formularios y campos de entrada"
   },
+  "html-5-2": {
+    "title": "Todos los tipos de input: fechas, números, archivos, color"
+  },
+  "html-5-3": {
+    "title": "Validación de datos en formularios"
+  },
+  "html-5-4": {
+    "title": "Envío del formulario: qué llega al servidor"
+  },
   "html-6": {
     "title": "Marcado semántico"
+  },
+  "html-6-2": {
+    "title": "Elementos interactivos sin JavaScript: details, dialog, popover"
+  },
+  "html-6-3": {
+    "title": "Marcado de los bloques típicos de un sitio"
   },
   "html-7": {
     "title": "Metaetiquetas y fundamentos de SEO"
   },
+  "html-7-2": {
+    "title": "Datos estructurados: JSON-LD y microdatos"
+  },
+  "html-7-3": {
+    "title": "Carga de la página y rendimiento"
+  },
   "html-8": {
     "title": "Accesibilidad (a11y)"
+  },
+  "html-8-2": {
+    "title": "ARIA en detalle: roles, estados y patrones listos"
   },
   "html-9": {
     "title": "HTML + CSS: vincular estilos"
   },
+  "html-9-2": {
+    "title": "HTML + CSS: diseño de página y adaptabilidad"
+  },
   "html-10": {
     "title": "Proyecto final: página personal"
+  },
+  "html-11-1": {
+    "title": "Seguridad en HTML"
+  },
+  "html-11-2": {
+    "title": "template, slot y componentes web"
+  },
+  "html-11-3": {
+    "title": "Gran proyecto final: sitio web de una cafetería"
   },
   "javascript": {
     "title": "JavaScript",

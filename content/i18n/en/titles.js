@@ -265,37 +265,109 @@ addCatalogTranslations("en", {
   },
   "html": {
     "title": "HTML",
-    "description": "The web page markup language: structure, text, links, forms and semantics."
+    "description": "The complete HTML course from zero to advanced: text, media, tables, forms, semantics, SEO, accessibility, security and a finished website at the end."
   },
   "html-1": {
     "title": "What HTML Is. Document Structure"
   },
+  "html-1-2": {
+    "title": "Tools: Editor, Files, DevTools and Finding Errors"
+  },
+  "html-1-3": {
+    "title": "Attributes in Detail: id, class, data-* and Other Global Attributes"
+  },
+  "html-1-4": {
+    "title": "Characters, Whitespace, Encoding and Comments"
+  },
   "html-2": {
     "title": "Text, Headings, Lists and Links"
+  },
+  "html-2-2": {
+    "title": "All Text Elements: from sub to ruby"
+  },
+  "html-2-3": {
+    "title": "Lists in Detail: Numbering, Nesting, Description Lists"
+  },
+  "html-2-4": {
+    "title": "Links and URLs in Detail"
+  },
+  "html-2-5": {
+    "title": "Block and Inline Elements. Nesting Rules"
   },
   "html-3": {
     "title": "Images, Audio and Video"
   },
+  "html-3-2": {
+    "title": "Responsive Images and Loading Speed"
+  },
+  "html-3-3": {
+    "title": "Audio, Video and Subtitles in Detail"
+  },
+  "html-3-4": {
+    "title": "iframe and Embedding Third-Party Content"
+  },
+  "html-3-5": {
+    "title": "SVG Graphics and Image Maps"
+  },
   "html-4": {
     "title": "Tables"
+  },
+  "html-4-2": {
+    "title": "Complex Tables in Practice"
   },
   "html-5": {
     "title": "Forms and Input Fields"
   },
+  "html-5-2": {
+    "title": "All input Types: Dates, Numbers, Files, Color"
+  },
+  "html-5-3": {
+    "title": "Form Data Validation"
+  },
+  "html-5-4": {
+    "title": "Submitting a Form: What Goes to the Server"
+  },
   "html-6": {
     "title": "Semantic Markup"
+  },
+  "html-6-2": {
+    "title": "Interactive Elements without JavaScript: details, dialog, popover"
+  },
+  "html-6-3": {
+    "title": "Markup for Common Site Blocks"
   },
   "html-7": {
     "title": "Meta Tags and SEO Basics"
   },
+  "html-7-2": {
+    "title": "Structured Data: JSON-LD and Microdata"
+  },
+  "html-7-3": {
+    "title": "Page Loading and Performance"
+  },
   "html-8": {
     "title": "Accessibility (a11y)"
+  },
+  "html-8-2": {
+    "title": "ARIA in Detail: Roles, States and Ready-Made Patterns"
   },
   "html-9": {
     "title": "HTML + CSS: Linking Styles"
   },
+  "html-9-2": {
+    "title": "HTML + CSS: Page Layout and Responsiveness"
+  },
   "html-10": {
     "title": "Final Project: Personal Page"
+  },
+  "html-11-1": {
+    "title": "HTML Security"
+  },
+  "html-11-2": {
+    "title": "template, slot and Web Components"
+  },
+  "html-11-3": {
+    "title": "Big Final Project: Coffee Shop Website"
   },
   "javascript": {
     "title": "JavaScript",

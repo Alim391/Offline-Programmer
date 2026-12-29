@@ -982,5 +982,333 @@ addLessons("html", [
     "e": "Он лежит отдельным блоком и не смешивается с разметкой."
    }
   ]
+ },
+ {
+  "id": "html-7-3",
+  "body": "## Почему скорость важна\nЕсли страница не появилась за три секунды, многие просто уходят. Медленный сайт хуже ищется, раздражает и тратит чужой трафик. Удивительно, но значительная часть скорости зависит от HTML: от **порядка** элементов и нескольких атрибутов. Серверы и программы трогать не нужно.\n\n## Как браузер загружает страницу\n- Получает HTML и читает его **сверху вниз**, строя дерево.\n- По пути находит ссылки на файлы: стили, картинки, скрипты — и заказывает их.\n- Когда готовы дерево **и стили**, рисует страницу.\n- Догружает остальное: картинки, шрифты, скрипты.\n\nОтсюда главный принцип: всё, что мешает первому рисованию, должно быть лёгким, а остальное — подождать.\n\nНекоторые файлы **блокируют**: пока они не загружены, работа стоит. Это стили и обычные скрипты в `<head>`.\n\n## Стили\nСтили подключают в `<head>`:\n```html\n<link rel=\"stylesheet\" href=\"css/style.css\">\n```\nБраузер не рисует страницу, пока их не получит, и это правильно: иначе она мелькнула бы без оформления. Что можно сделать:\n- не подключать лишние файлы;\n- стили для печати отметить `media=\"print\"`: на экране они не будут блокировать.\n```html\n<link rel=\"stylesheet\" href=\"css/print.css\" media=\"print\">\n```\n\n## Скрипты: три способа подключить\nЭлемент `<script>` подключает программу на JavaScript. Писать программы мы научимся в другом курсе, а правильно подключить файл — задача HTML.\n\n### Обычный script\n```html\n<script src=\"app.js\"></script>\n```\nВстретив его, браузер **останавливает** чтение страницы, загружает файл, выполняет и только потом идёт дальше. В `<head>` это означает белый экран.\n\n### defer — выполнить в конце\n```html\n<script src=\"app.js\" defer></script>\n```\nФайл загружается параллельно, а выполняется, когда вся страница прочитана. Порядок скриптов сохраняется. Это **лучший выбор по умолчанию**.\n\n### async — выполнить как можно скорее\n```html\n<script src=\"stats.js\" async></script>\n```\nЗагружается параллельно и выполняется сразу после загрузки, в любой момент и в любом порядке. Подходит для независимых скриптов: счётчиков посещений, рекламы.\n\n### type=\"module\"\n```html\n<script type=\"module\" src=\"main.js\"></script>\n```\nСовременный формат — модули. Они ведут себя как `defer` автоматически, писать его не нужно.\n\nЗапомните ещё две вещи:\n- `defer` и `async` работают только вместе с `src`;\n- `</script>` нужен всегда: запись `<script src=\"app.js\"/>` сломает страницу.\n\n### А скрипт в конце body?\nРаньше скрипты ставили перед `</body>`, чтобы не задерживать страницу. Способ работает, но `defer` лучше: браузер узнаёт о файле раньше и успевает его скачать.\n\n## noscript\nСодержимое `<noscript>` видно, только если скрипты отключены:\n```html\n<noscript>\n  <p>Для калькулятора нужен JavaScript. Цены есть <a href=\"prices.html\">в таблице</a>.</p>\n</noscript>\n```\nНе просто сообщайте о проблеме, а давайте другой путь к цели.\n\n## Подсказки: resource hints\nБраузер узнаёт о файле, только когда до него дочитает. Элемент `<link>` в `<head>` помогает ему начать раньше.\n\n### preload — этот файл точно нужен, сейчас\n```html\n<link rel=\"preload\" href=\"fonts/main.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n```\n- `as` обязателен: `font`, `image`, `style`, `script`. Без него файл может загрузиться дважды;\n- шрифтам всегда нужен `crossorigin`, даже если они лежат на вашем сайте.\n\nПрименяйте к одному-трём файлам, которые браузер находит **поздно**: шрифтам из CSS или фоновой картинке первого экрана. Если пометить всё, важного не останется.\n\n### preconnect — скоро понадобится этот сервер\n```html\n<link rel=\"preconnect\" href=\"https://cdn.example.com\">\n```\nСоединение с новым сервером занимает заметное время: найти адрес, договориться о защите. `preconnect` делает это заранее. Подходит для двух-трёх самых важных чужих серверов.\n\n### dns-prefetch — только узнать адрес\n```html\n<link rel=\"dns-prefetch\" href=\"https://stats.example.com\">\n```\nОблегчённый вариант: находит адрес сервера, но не соединяется. Для менее важных.\n\n### prefetch — пригодится на следующей странице\n```html\n<link rel=\"prefetch\" href=\"checkout.html\">\n```\nЗагрузит файл в свободное время. Из корзины почти все идут на оформление — его и готовим. Поддерживается не всеми браузерами, но остальные просто не заметят подсказку.\n\n### modulepreload\n`<link rel=\"modulepreload\" href=\"main.js\">` — то же, что `preload`, но для скриптов-модулей.\n\n## Картинки и рамки\nПовторим то, что уже знаем:\n- `loading=\"lazy\"` всему ниже первого экрана;\n- `fetchpriority=\"high\"` одной главной картинке;\n- `width` и `height` всегда;\n- `srcset`, WebP и AVIF вместо тяжёлых JPEG;\n- `poster` и `preload=\"none\"` для видео.\n\n`loading=\"lazy\"` и `fetchpriority=\"high\"` на одной картинке противоречат друг другу.\n\n## Порядок в head\n```html\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Чайная лавка</title>\n  <link rel=\"preconnect\" href=\"https://cdn.example.com\">\n  <link rel=\"preload\" href=\"fonts/main.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n  <link rel=\"stylesheet\" href=\"css/style.css\">\n  <script src=\"js/app.js\" defer></script>\n  <meta name=\"description\" content=\"Свежий чай с доставкой за день\">\n  <link rel=\"icon\" href=\"favicon.svg\">\n</head>\n```\nСначала кодировка, потом то, что ускоряет, затем стили и скрипты, в конце справочные данные.\n\n## Как измерить\n- Вкладка **Network** в DevTools показывает каждый файл, его вес и время. Там же можно включить медленный интернет.\n- **Lighthouse** в Chrome ставит странице оценку и советует, что исправить.\n\nGoogle оценивает удобство страницы тремя числами (Core Web Vitals):\n- **LCP** — когда появился самый большой элемент; хорошо до 2,5 секунды;\n- **INP** — как быстро страница отвечает на действия; до 200 миллисекунд;\n- **CLS** — насколько сильно прыгает макет; до 0,1.\n\nИзмеряйте до и после правки: иногда «ускорение» только замедляет.\n\n## Типичные ошибки\n- Обычный `<script>` в `<head>` без `defer`.\n- `async` у скриптов, которые зависят друг от друга.\n- `preload` без `as` или для десятка файлов.\n- `loading=\"lazy\"` у главной картинки.\n- Десять разных шрифтов.",
+  "tasks": [
+   {
+    "q": "Скрипт в стартовом коде задерживает показ страницы. Исправьте подключение.\n\nЧто должно быть на странице:\n- в <head> скрипт с файлом js/app.js;\n- он загружается параллельно и выполняется после чтения всей страницы (defer);\n- заголовок <h1> на месте.",
+    "lang": "html",
+    "starter": "<!DOCTYPE html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Лавка</title>\n    <script src=\"js/app.js\"></script>\n  </head>\n  <body>\n    <h1>Чайная лавка</h1>\n  </body>\n</html>",
+    "solution": "<!DOCTYPE html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Лавка</title>\n    <script src=\"js/app.js\" defer></script>\n  </head>\n  <body>\n    <h1>Чайная лавка</h1>\n  </body>\n</html>",
+    "method": "defer — логический атрибут. Файл скачивается, пока браузер читает страницу, а выполняется в конце.",
+    "tests": [
+     {
+      "check": "doc.querySelector('head > script')?.getAttribute('src') === 'js/app.js'",
+      "label": "Скрипт остался в head"
+     },
+     {
+      "check": "doc.querySelector('script[src=\"js/app.js\"]')?.hasAttribute('defer') === true && !doc.querySelector('script').hasAttribute('async')",
+      "label": "У скрипта есть defer"
+     },
+     {
+      "check": "doc.querySelector('h1')?.textContent.trim() === 'Чайная лавка' && doc.querySelector('script[defer]') !== null",
+      "label": "Страница не изменилась"
+     }
+    ]
+   },
+   {
+    "q": "Подберите способ подключения для каждого скрипта.\n\nЧто должно быть на странице:\n- независимый счётчик stats.js — с async;\n- два зависимых скрипта lib.js и app.js, именно в таком порядке — с defer;\n- современный модуль main.js — с type, равным module, без defer.",
+    "lang": "html",
+    "starter": "<script src=\"stats.js\"></script>\n<script src=\"lib.js\"></script>\n<script src=\"app.js\"></script>\n<script src=\"main.js\"></script>",
+    "solution": "<script src=\"stats.js\" async></script>\n<script src=\"lib.js\" defer></script>\n<script src=\"app.js\" defer></script>\n<script type=\"module\" src=\"main.js\"></script>",
+    "method": "async не хранит порядок, поэтому годится только счётчику. defer выполнит lib.js раньше app.js. Модули откладываются сами.",
+    "tests": [
+     {
+      "check": "((s) => !!s && s.hasAttribute('async') && !s.hasAttribute('defer'))(doc.querySelector('script[src=\"stats.js\"]'))",
+      "label": "stats.js с async"
+     },
+     {
+      "check": "[...doc.querySelectorAll('script[defer]')].map(s => s.getAttribute('src')).join() === 'lib.js,app.js' && !doc.querySelector('script[src=\"lib.js\"]').hasAttribute('async') && !doc.querySelector('script[src=\"app.js\"]').hasAttribute('async')",
+      "label": "lib.js и app.js с defer, по порядку"
+     },
+     {
+      "check": "((s) => s?.type === 'module' && !s.hasAttribute('defer'))(doc.querySelector('script[src=\"main.js\"]'))",
+      "label": "main.js подключён как модуль"
+     }
+    ]
+   },
+   {
+    "q": "Загрузите шрифт заранее.\n\nЧто должно быть на странице:\n- в <head> <link> с rel, равным preload, и файлом fonts/main.woff2;\n- указано, что это шрифт (as), и тип font/woff2;\n- есть атрибут crossorigin.",
+    "lang": "html",
+    "starter": "",
+    "solution": "<!DOCTYPE html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Лавка</title>\n    <link rel=\"preload\" href=\"fonts/main.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n  </head>\n  <body>\n    <p>Текст</p>\n  </body>\n</html>",
+    "method": "О шрифте браузер узнаёт поздно, из файла стилей. preload сообщает о нём сразу. Без as и crossorigin файл загрузился бы дважды.",
+    "tests": [
+     {
+      "check": "doc.querySelector('head > link[rel=\"preload\"]')?.getAttribute('href') === 'fonts/main.woff2'",
+      "label": "Предзагрузка файла шрифта"
+     },
+     {
+      "check": "doc.querySelector('link[rel=\"preload\"]')?.getAttribute('as') === 'font' && doc.querySelector('link[rel=\"preload\"]').type === 'font/woff2'",
+      "label": "Указаны as и type"
+     },
+     {
+      "check": "doc.querySelector('link[rel=\"preload\"]')?.hasAttribute('crossorigin') === true",
+      "label": "Есть crossorigin"
+     }
+    ]
+   },
+   {
+    "q": "Подготовьте соединения с чужими серверами.\n\nЧто должно быть на странице:\n- для важного сервера https://cdn.example.com — полное соединение заранее (preconnect);\n- для второстепенного https://stats.example.com — только поиск адреса (dns-prefetch).",
+    "lang": "html",
+    "starter": "",
+    "solution": "<link rel=\"preconnect\" href=\"https://cdn.example.com\">\n<link rel=\"dns-prefetch\" href=\"https://stats.example.com\">",
+    "method": "preconnect делает больше работы и дороже, поэтому его дают двум-трём главным серверам, остальным хватает dns-prefetch.",
+    "tests": [
+     {
+      "check": "/^https:\\/\\/cdn\\.example\\.com\\/?$/.test(doc.querySelector('link[rel=\"preconnect\"]')?.getAttribute('href') || '')",
+      "label": "preconnect к cdn.example.com"
+     },
+     {
+      "check": "/^https:\\/\\/stats\\.example\\.com\\/?$/.test(doc.querySelector('link[rel=\"dns-prefetch\"]')?.getAttribute('href') || '')",
+      "label": "dns-prefetch к stats.example.com"
+     },
+     {
+      "check": "doc.querySelectorAll('link').length === 2",
+      "label": "Подсказок ровно две"
+     }
+    ]
+   },
+   {
+    "q": "Стили для печати не должны задерживать показ на экране.\n\nЧто должно быть на странице:\n- основные стили css/style.css подключены как обычно;\n- css/print.css подключён только для печати.",
+    "lang": "html",
+    "starter": "<link rel=\"stylesheet\" href=\"css/style.css\">\n<link rel=\"stylesheet\" href=\"css/print.css\">",
+    "solution": "<link rel=\"stylesheet\" href=\"css/style.css\">\n<link rel=\"stylesheet\" href=\"css/print.css\" media=\"print\">",
+    "method": "media=\"print\" говорит браузеру, что на экране файл не нужен. Он загрузит его с низким приоритетом и рисовать страницу не задержит.",
+    "tests": [
+     {
+      "check": "((l) => l?.rel === 'stylesheet' && !l.media)(doc.querySelector('link[href=\"css/style.css\"]'))",
+      "label": "Основные стили без ограничений"
+     },
+     {
+      "check": "doc.querySelector('link[href=\"css/print.css\"]')?.rel === 'stylesheet'",
+      "label": "Стили печати подключены"
+     },
+     {
+      "check": "doc.querySelector('link[href=\"css/print.css\"]')?.media === 'print'",
+      "label": "Они действуют только для печати"
+     }
+    ]
+   },
+   {
+    "q": "Помогите посетителю, у которого отключены скрипты.\n\nЧто должно быть на странице:\n- заголовок <h1> «Калькулятор» (уже есть в стартовом коде);\n- после него элемент <noscript>;\n- внутри абзац с пояснением и ссылкой на prices.html.",
+    "lang": "html",
+    "starter": "<h1>Калькулятор</h1>",
+    "solution": "<h1>Калькулятор</h1>\n<noscript>\n  <p>Калькулятору нужен JavaScript. Цены есть <a href=\"prices.html\">в таблице</a>.</p>\n</noscript>",
+    "method": "Хорошее сообщение предлагает другой путь. В этой проверке скрипты отключены, поэтому содержимое noscript становится обычной разметкой.",
+    "tests": [
+     {
+      "check": "doc.querySelector('h1 ~ noscript') !== null",
+      "label": "Есть noscript после заголовка"
+     },
+     {
+      "check": "doc.querySelector('noscript')?.textContent.replace(/<[^>]*>/g, '').trim().length > 10",
+      "label": "Внутри есть пояснение"
+     },
+     {
+      "check": "/href=\"prices\\.html\"/.test(doc.querySelector('noscript')?.innerHTML || '') || doc.querySelector('noscript a[href=\"prices.html\"]') !== null",
+      "label": "Внутри есть ссылка на prices.html"
+     }
+    ]
+   },
+   {
+    "q": "Уберите противоречия в загрузке картинок и рамки.\n\nЧто должно быть на странице:\n- hero.jpg (первый экран): высокий приоритет, без ленивой загрузки;\n- footer-map.jpg и рамка map.html (низ страницы): ленивая загрузка, без высокого приоритета;\n- у обеих картинок остались размеры и alt.",
+    "lang": "html",
+    "starter": "<img src=\"hero.jpg\" loading=\"lazy\" fetchpriority=\"high\" width=\"1200\" height=\"500\" alt=\"Витрина\">\n<p>Длинный текст страницы.</p>\n<img src=\"footer-map.jpg\" fetchpriority=\"high\" width=\"600\" height=\"400\" alt=\"Схема проезда\">\n<iframe src=\"map.html\" title=\"Карта\" width=\"600\" height=\"400\"></iframe>",
+    "solution": "<img src=\"hero.jpg\" fetchpriority=\"high\" width=\"1200\" height=\"500\" alt=\"Витрина\">\n<p>Длинный текст страницы.</p>\n<img src=\"footer-map.jpg\" loading=\"lazy\" width=\"600\" height=\"400\" alt=\"Схема проезда\">\n<iframe src=\"map.html\" title=\"Карта\" width=\"600\" height=\"400\" loading=\"lazy\"></iframe>",
+    "method": "«Лениво» и «срочно» вместе не имеют смысла. Первый экран — срочно, всё внизу — потом.",
+    "tests": [
+     {
+      "check": "((i) => i?.getAttribute('fetchpriority') === 'high' && i.getAttribute('loading') !== 'lazy')(doc.querySelector('img[src=\"hero.jpg\"]'))",
+      "label": "hero.jpg срочная и не ленивая"
+     },
+     {
+      "check": "((i) => i?.getAttribute('loading') === 'lazy' && i.getAttribute('fetchpriority') !== 'high')(doc.querySelector('img[src=\"footer-map.jpg\"]')) && doc.querySelector('iframe')?.getAttribute('loading') === 'lazy'",
+      "label": "Нижняя картинка и рамка ленивые"
+     },
+     {
+      "check": "doc.querySelectorAll('img[width][height][alt]').length === 2 && doc.querySelectorAll('[fetchpriority=\"high\"]').length === 1",
+      "label": "Размеры и alt сохранены"
+     }
+    ]
+   },
+   {
+    "q": "На странице корзины заранее подготовьте следующую страницу.\n\nЧто должно быть на странице:\n- <h1> «Корзина»;\n- <link> с rel, равным prefetch, на checkout.html;\n- ссылка «Оформить заказ» на checkout.html.",
+    "lang": "html",
+    "starter": "",
+    "solution": "<!DOCTYPE html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Корзина</title>\n    <link rel=\"prefetch\" href=\"checkout.html\">\n  </head>\n  <body>\n    <h1>Корзина</h1>\n    <a href=\"checkout.html\">Оформить заказ</a>\n  </body>\n</html>",
+    "method": "prefetch загружает файл в свободное время, поэтому переход окажется быстрым. Имеет смысл, когда следующий шаг почти наверняка известен.",
+    "tests": [
+     {
+      "check": "doc.querySelector('h1')?.textContent.trim() === 'Корзина'",
+      "label": "Заголовок «Корзина»"
+     },
+     {
+      "check": "doc.querySelector('link[rel=\"prefetch\"]')?.getAttribute('href') === 'checkout.html'",
+      "label": "prefetch для checkout.html"
+     },
+     {
+      "check": "[...doc.querySelectorAll('a')].some(a => a.textContent.trim() === 'Оформить заказ' && a.getAttribute('href') === 'checkout.html')",
+      "label": "Ссылка «Оформить заказ»"
+     }
+    ]
+   },
+   {
+    "q": "Главная картинка первого экрана находится поздно. Предзагрузите её и подключите обычным способом.\n\nЧто должно быть на странице:\n- <link> с rel, равным preload, на hero.webp, где as указывает на картинку;\n- на странице <img> с тем же файлом, размерами и непустым alt, без ленивой загрузки.",
+    "lang": "html",
+    "starter": "",
+    "solution": "<!DOCTYPE html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <title>Лавка</title>\n    <link rel=\"preload\" href=\"hero.webp\" as=\"image\">\n  </head>\n  <body>\n    <img src=\"hero.webp\" width=\"1200\" height=\"500\" alt=\"Витрина чайной лавки\">\n  </body>\n</html>",
+    "method": "Предзагруженный файл обязательно должен использоваться, иначе трафик потрачен зря. Поэтому адреса в link и img совпадают.",
+    "tests": [
+     {
+      "check": "((l) => l?.getAttribute('href') === 'hero.webp' && l.getAttribute('as') === 'image')(doc.querySelector('link[rel=\"preload\"]'))",
+      "label": "Предзагрузка картинки"
+     },
+     {
+      "check": "doc.querySelector('img')?.getAttribute('src') === 'hero.webp' && doc.querySelector('img').alt.trim() !== ''",
+      "label": "Картинка использует тот же файл"
+     },
+     {
+      "check": "doc.querySelector('img')?.hasAttribute('width') === true && doc.querySelector('img').hasAttribute('height') && doc.querySelector('img').getAttribute('loading') !== 'lazy'",
+      "label": "Есть размеры, ленивой загрузки нет"
+     }
+    ]
+   },
+   {
+    "q": "Наведите порядок в <head> медленной страницы.\n\nЧто должно быть на странице:\n- первым элементом <head> стоит <meta charset=\"UTF-8\">, есть viewport и <title>;\n- есть preconnect к https://cdn.example.com, и он стоит раньше стилей;\n- стили css/style.css подключены;\n- скрипт js/app.js с defer;\n- всё это лежит в <head>, а в <body> остался <h1>.",
+    "lang": "html",
+    "starter": "<!DOCTYPE html>\n<html lang=\"ru\">\n  <head>\n    <script src=\"js/app.js\"></script>\n    <title>Лавка</title>\n    <link rel=\"stylesheet\" href=\"css/style.css\">\n    <link rel=\"preconnect\" href=\"https://cdn.example.com\">\n    <meta charset=\"UTF-8\">\n  </head>\n  <body>\n    <h1>Чайная лавка</h1>\n  </body>\n</html>",
+    "solution": "<!DOCTYPE html>\n<html lang=\"ru\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <title>Лавка</title>\n    <link rel=\"preconnect\" href=\"https://cdn.example.com\">\n    <link rel=\"stylesheet\" href=\"css/style.css\">\n    <script src=\"js/app.js\" defer></script>\n  </head>\n  <body>\n    <h1>Чайная лавка</h1>\n  </body>\n</html>",
+    "method": "Кодировку браузер ищет в самом начале файла. Подсказка о соединении полезна, только если стоит раньше того, что она ускоряет.",
+    "tests": [
+     {
+      "check": "doc.head.firstElementChild?.hasAttribute('charset') === true && doc.querySelector('head meta[name=\"viewport\"]') !== null && doc.title.trim() !== ''",
+      "label": "Кодировка первая, есть viewport и title"
+     },
+     {
+      "check": "doc.querySelector('head > link[rel=\"preconnect\"][href^=\"https://cdn.example.com\"] ~ link[rel=\"stylesheet\"][href=\"css/style.css\"]') !== null",
+      "label": "preconnect стоит раньше стилей"
+     },
+     {
+      "check": "doc.querySelector('head > script[src=\"js/app.js\"]')?.hasAttribute('defer') === true && doc.querySelector('body > h1') !== null",
+      "label": "Скрипт в head с defer, h1 на месте"
+     }
+    ]
+   }
+  ],
+  "quiz": [
+   {
+    "q": "Почему обычный <script> в <head> опасен для скорости?",
+    "o": [
+     "Браузер останавливает чтение страницы, пока не выполнит его",
+     "Он загружается дважды",
+     "Он удаляет стили",
+     "Он работает только после нажатия"
+    ],
+    "a": 0,
+    "e": "Поэтому добавляют defer."
+   },
+   {
+    "q": "Чем defer отличается от async?",
+    "o": [
+     "defer сохраняет порядок и ждёт конца страницы",
+     "defer быстрее скачивает файл",
+     "async работает только с модулями",
+     "Ничем"
+    ],
+    "a": 0,
+    "e": "async выполняет скрипт сразу после загрузки, в любом порядке."
+   },
+   {
+    "q": "Какому скрипту подходит async?",
+    "o": [
+     "Скрипту, который использует другой скрипт",
+     "Главной программе страницы",
+     "Любому, у которого нет src",
+     "Независимому счётчику посещений"
+    ],
+    "a": 3,
+    "e": "Порядок выполнения async-скриптов непредсказуем."
+   },
+   {
+    "q": "Что обязательно указать у preload?",
+    "o": [
+     "media",
+     "title",
+     "as",
+     "name"
+    ],
+    "a": 2,
+    "e": "Без as браузер не знает приоритет и может загрузить файл дважды."
+   },
+   {
+    "q": "Что делает preconnect?",
+    "o": [
+     "Загружает главную страницу сервера",
+     "Заранее соединяется с сервером",
+     "Сохраняет файлы в кэш навсегда",
+     "Проверяет скорость интернета"
+    ],
+    "a": 1,
+    "e": "Сами файлы при этом ещё не загружаются."
+   },
+   {
+    "q": "Когда уместен prefetch?",
+    "o": [
+     "Для файла, который понадобится на следующей странице",
+     "Для главной картинки этой страницы",
+     "Для основных стилей",
+     "Для кодировки"
+    ],
+    "a": 0,
+    "e": "Он загружается в последнюю очередь, в свободное время."
+   },
+   {
+    "q": "Что показывает CLS?",
+    "o": [
+     "Насколько прыгает макет",
+     "Время ответа сервера",
+     "Вес страницы",
+     "Число ошибок в коде"
+    ],
+    "a": 0,
+    "e": "Сдвиги вызывают картинки без размеров и поздно появившиеся блоки."
+   },
+   {
+    "q": "Что видно в <noscript> у обычного посетителя?",
+    "o": [
+     "Ничего",
+     "Текст серым цветом",
+     "Код скрипта",
+     "Предупреждение браузера"
+    ],
+    "a": 0,
+    "e": "Содержимое показывается, только если скрипты отключены."
+   },
+   {
+    "q": "Как подключить стили для печати, чтобы они не мешали экрану?",
+    "o": [
+     "rel=\"print\"",
+     "defer",
+     "loading=\"lazy\"",
+     "media=\"print\""
+    ],
+    "a": 3,
+    "e": "Для экрана такой файл не блокирует рисование."
+   },
+   {
+    "q": "Почему не стоит ставить preload десяти файлам?",
+    "o": [
+     "Файлы начнут мешать друг другу, и важное замедлится",
+     "Браузер разрешает только один preload",
+     "Файлы не загрузятся вообще",
+     "Стили перестанут работать"
+    ],
+    "a": 0,
+    "e": "Когда срочно всё, срочного нет ничего."
+   }
+  ]
  }
 ]);

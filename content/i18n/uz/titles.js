@@ -265,37 +265,109 @@ addCatalogTranslations("uz", {
   },
   "html": {
     "title": "HTML",
-    "description": "Veb-sahifalarni belgilash tili: tuzilma, matn, havolalar, formalar va semantika."
+    "description": "Noldan yuqori darajagacha toʻliq HTML kursi: matn, media, jadvallar, formalar, semantika, SEO, qulaylik, xavfsizlik va oxirida tayyor sayt."
   },
   "html-1": {
     "title": "HTML nima. Hujjat tuzilmasi"
   },
+  "html-1-2": {
+    "title": "Vositalar: muharrir, fayllar, DevTools va xatolarni topish"
+  },
+  "html-1-3": {
+    "title": "Atributlar batafsil: id, class, data-* va boshqa global atributlar"
+  },
+  "html-1-4": {
+    "title": "Belgilar, boʻshliqlar, kodlash va izohlar"
+  },
   "html-2": {
     "title": "Matn, sarlavhalar, roʻyxatlar va havolalar"
+  },
+  "html-2-2": {
+    "title": "Barcha matn elementlari: sub dan ruby gacha"
+  },
+  "html-2-3": {
+    "title": "Roʻyxatlar batafsil: raqamlash, ichma-ichlik, tavsif roʻyxatlari"
+  },
+  "html-2-4": {
+    "title": "Havolalar va URL manzillar batafsil"
+  },
+  "html-2-5": {
+    "title": "Blok va qator elementlari. Joylashtirish qoidalari"
   },
   "html-3": {
     "title": "Tasvirlar, audio va video"
   },
+  "html-3-2": {
+    "title": "Moslashuvchan rasmlar va yuklanish tezligi"
+  },
+  "html-3-3": {
+    "title": "Audio, video va subtitrlar batafsil"
+  },
+  "html-3-4": {
+    "title": "iframe va tashqi kontentni joylash"
+  },
+  "html-3-5": {
+    "title": "SVG grafika va rasm xaritalari"
+  },
   "html-4": {
     "title": "Jadvallar"
+  },
+  "html-4-2": {
+    "title": "Murakkab jadvallar amalda"
   },
   "html-5": {
     "title": "Formalar va kiritish maydonlari"
   },
+  "html-5-2": {
+    "title": "Barcha input turlari: sanalar, sonlar, fayllar, rang"
+  },
+  "html-5-3": {
+    "title": "Formalarda maʼlumotlarni tekshirish"
+  },
+  "html-5-4": {
+    "title": "Formani yuborish: serverga nima ketadi"
+  },
   "html-6": {
     "title": "Semantik belgilash"
+  },
+  "html-6-2": {
+    "title": "JavaScriptʼsiz interaktiv elementlar: details, dialog, popover"
+  },
+  "html-6-3": {
+    "title": "Saytning odatiy bloklarini belgilash"
   },
   "html-7": {
     "title": "Metateglar va SEO asoslari"
   },
+  "html-7-2": {
+    "title": "Tuzilmali maʼlumotlar: JSON-LD va mikromaʼlumotlar"
+  },
+  "html-7-3": {
+    "title": "Sahifa yuklanishi va unumdorlik"
+  },
   "html-8": {
     "title": "Foydalanish imkoniyati (a11y)"
+  },
+  "html-8-2": {
+    "title": "ARIA batafsil: rollar, holatlar va tayyor andozalar"
   },
   "html-9": {
     "title": "HTML + CSS: uslublarni ulash"
   },
+  "html-9-2": {
+    "title": "HTML + CSS: sahifa joylashuvi va moslashuvchanlik"
+  },
   "html-10": {
     "title": "Yakuniy loyiha: shaxsiy sahifa"
+  },
+  "html-11-1": {
+    "title": "HTML xavfsizligi"
+  },
+  "html-11-2": {
+    "title": "template, slot va veb-komponentlar"
+  },
+  "html-11-3": {
+    "title": "Katta yakuniy loyiha: qahvaxona sayti"
   },
   "javascript": {
     "title": "JavaScript",
