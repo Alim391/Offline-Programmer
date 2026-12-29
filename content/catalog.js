@@ -1056,67 +1056,440 @@ window.CATALOG = [
   "title": "HTML",
   "icon": "</>",
   "color": "#ff8a5b",
-  "description": "Язык разметки веб-страниц: структура, текст, ссылки, формы и семантика.",
+  "description": "Полный курс HTML с нуля до продвинутого уровня: текст, медиа, таблицы, формы, семантика, SEO, доступность, безопасность и готовый сайт в конце.",
   "plan": [
    {
     "id": "html-1",
     "title": "Что такое HTML. Структура документа",
+    "section": "1",
     "level": "beginner",
     "topics": []
+   },
+   {
+    "id": "html-1-2",
+    "title": "Инструменты: редактор, файлы, DevTools и поиск ошибок",
+    "section": "1-2",
+    "level": "beginner",
+    "topics": [
+     "Файлы и папки сайта",
+     "Редактор кода",
+     "Инструменты разработчика",
+     "Как браузер исправляет ошибки разметки",
+     "Проверка разметки валидатором"
+    ]
+   },
+   {
+    "id": "html-1-3",
+    "title": "Атрибуты подробно: id, class, data-* и другие глобальные атрибуты",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
+     "Синтаксис атрибутов",
+     "Логические атрибуты",
+     "Атрибуты с перечислением значений",
+     "`id` и `class`",
+     "`title`, `lang`, `dir`, `translate`",
+     "`hidden` и `inert`",
+     "`contenteditable` и `spellcheck`",
+     "Атрибуты `data-*`"
+    ]
+   },
+   {
+    "id": "html-1-4",
+    "title": "Символы, пробелы, кодировка и комментарии",
+    "section": "1-4",
+    "level": "beginner",
+    "topics": [
+     "Кодировка UTF-8",
+     "Именованные и числовые мнемоники",
+     "Неразрывный пробел и мягкий перенос",
+     "`wbr`",
+     "Типографика: кавычки и тире",
+     "Эмодзи",
+     "Комментарии"
+    ]
    },
    {
     "id": "html-2",
     "title": "Текст, заголовки, списки и ссылки",
+    "section": "2",
     "level": "beginner",
     "topics": []
+   },
+   {
+    "id": "html-2-2",
+    "title": "Все текстовые элементы: от sub до ruby",
+    "section": "2-2",
+    "level": "beginner",
+    "topics": [
+     "`strong`, `em`, `b`, `i`, `u`, `s`",
+     "`mark` и `small`",
+     "`sub` и `sup`",
+     "`del` и `ins`",
+     "`code`, `pre`, `kbd`, `samp`, `var`",
+     "`q`, `blockquote`, `cite`",
+     "`abbr` и `dfn`",
+     "`time` и `data`",
+     "`bdi`, `bdo`, `ruby`"
+    ]
+   },
+   {
+    "id": "html-2-3",
+    "title": "Списки подробно: нумерация, вложенность, словари",
+    "section": "2-3",
+    "level": "beginner",
+    "topics": [
+     "`start`, `reversed`, `type`, `value`",
+     "Вложенные списки",
+     "Содержимое пунктов",
+     "`dl`: группы терминов",
+     "`menu`",
+     "Какой список выбрать"
+    ]
+   },
+   {
+    "id": "html-2-4",
+    "title": "Ссылки и адреса URL подробно",
+    "section": "2-4",
+    "level": "beginner",
+    "topics": [
+     "Из чего состоит URL",
+     "Абсолютные и относительные пути",
+     "Элемент `base`",
+     "Кодирование символов в адресе",
+     "`target` и `rel`",
+     "`download`",
+     "`mailto:`, `tel:`, `sms:`",
+     "Якоря и ссылки на фрагмент текста"
+    ]
+   },
+   {
+    "id": "html-2-5",
+    "title": "Блочные и строчные элементы. Правила вложенности",
+    "section": "2-5",
+    "level": "beginner",
+    "topics": [
+     "`div` и `span`",
+     "Блочное и строчное отображение",
+     "Категории содержимого",
+     "Что куда можно вкладывать",
+     "Автозакрытие тегов",
+     "Необязательные теги"
+    ]
    },
    {
     "id": "html-3",
     "title": "Изображения, аудио и видео",
+    "section": "3",
     "level": "beginner",
     "topics": []
+   },
+   {
+    "id": "html-3-2",
+    "title": "Адаптивные изображения и скорость загрузки",
+    "section": "3-2",
+    "level": "beginner",
+    "topics": [
+     "Плотность пикселей и `srcset` с `x`",
+     "`srcset` с `w` и `sizes`",
+     "`picture`: разный кадр и формат",
+     "Форматы изображений",
+     "`loading`, `decoding`, `fetchpriority`",
+     "Сдвиг макета"
+    ]
+   },
+   {
+    "id": "html-3-3",
+    "title": "Аудио, видео и субтитры подробно",
+    "section": "3-3",
+    "level": "beginner",
+    "topics": [
+     "Атрибуты плеера",
+     "`source` и кодеки",
+     "Автовоспроизведение",
+     "`preload` и `poster`",
+     "Субтитры WebVTT",
+     "Виды дорожек `track`",
+     "Фрагменты медиа"
+    ]
+   },
+   {
+    "id": "html-3-4",
+    "title": "iframe и встраивание чужого содержимого",
+    "section": "3-4",
+    "level": "beginner",
+    "topics": [
+     "`iframe` и его атрибуты",
+     "`title` и доступность",
+     "`sandbox`",
+     "`allow` и `referrerpolicy`",
+     "`srcdoc`",
+     "Карты и видео",
+     "`object` и `embed`"
+    ]
+   },
+   {
+    "id": "html-3-5",
+    "title": "SVG-графика и карты изображений",
+    "section": "3-5",
+    "level": "beginner",
+    "topics": [
+     "Растр и вектор",
+     "`svg` и `viewBox`",
+     "Фигуры",
+     "`path`",
+     "Текст и группы",
+     "`defs`, `symbol` и `use`",
+     "Доступность SVG",
+     "`map` и `area`"
+    ]
    },
    {
     "id": "html-4",
     "title": "Таблицы",
+    "section": "4",
     "level": "beginner",
     "topics": []
+   },
+   {
+    "id": "html-4-2",
+    "title": "Сложные таблицы на практике",
+    "section": "4-2",
+    "level": "beginner",
+    "topics": [
+     "План таблицы по сетке",
+     "Одновременно `colspan` и `rowspan`",
+     "`scope` для групп",
+     "`headers` и `id`",
+     "Широкие таблицы на телефоне",
+     "Когда таблица не нужна"
+    ]
    },
    {
     "id": "html-5",
     "title": "Формы и поля ввода",
+    "section": "5",
     "level": "beginner",
     "topics": []
+   },
+   {
+    "id": "html-5-2",
+    "title": "Все типы input: даты, числа, файлы, цвет",
+    "section": "5-2",
+    "level": "beginner",
+    "topics": [
+     "Текстовые типы",
+     "`number` и `range`",
+     "Дата и время",
+     "`color`",
+     "`file`",
+     "`hidden`",
+     "`inputmode` и `enterkeyhint`",
+     "`autocomplete`",
+     "`datalist`"
+    ]
+   },
+   {
+    "id": "html-5-3",
+    "title": "Проверка данных в формах",
+    "section": "5-3",
+    "level": "beginner",
+    "topics": [
+     "`required`",
+     "Длина текста",
+     "`min`, `max`, `step`",
+     "`type` как проверка",
+     "`pattern` и основы шаблонов",
+     "`novalidate` и `formnovalidate`",
+     "Оформление ошибок",
+     "Почему нужна проверка на сервере"
+    ]
+   },
+   {
+    "id": "html-5-4",
+    "title": "Отправка формы: что уходит на сервер",
+    "section": "5-4",
+    "level": "beginner",
+    "topics": [
+     "`action` и `method`",
+     "Как собираются данные",
+     "`enctype` и файлы",
+     "Несколько кнопок отправки",
+     "Атрибут `form`",
+     "`disabled` и `readonly`",
+     "`output`, `progress`, `meter`",
+     "`optgroup` и `multiple`"
+    ]
    },
    {
     "id": "html-6",
     "title": "Семантическая разметка",
-    "level": "beginner",
+    "section": "6",
+    "level": "intermediate",
     "topics": []
+   },
+   {
+    "id": "html-6-2",
+    "title": "Интерактивные элементы без JavaScript: details, dialog, popover",
+    "section": "6-2",
+    "level": "intermediate",
+    "topics": [
+     "`details` и `summary`",
+     "Аккордеон с `name`",
+     "`dialog`",
+     "`command` и `commandfor`",
+     "`form method=\"dialog\"`",
+     "`popover`",
+     "Что выбрать"
+    ]
+   },
+   {
+    "id": "html-6-3",
+    "title": "Разметка типовых блоков сайта",
+    "section": "6-3",
+    "level": "intermediate",
+    "topics": [
+     "Хлебные крошки",
+     "Постраничная навигация",
+     "Карточка товара",
+     "Комментарии",
+     "`search` и `hgroup`",
+     "Лента и блок автора",
+     "Первый экран"
+    ]
    },
    {
     "id": "html-7",
     "title": "Метатеги и SEO-основы",
-    "level": "beginner",
+    "section": "7",
+    "level": "intermediate",
     "topics": []
+   },
+   {
+    "id": "html-7-2",
+    "title": "Структурированные данные: JSON-LD и микроданные",
+    "section": "7-2",
+    "level": "intermediate",
+    "topics": [
+     "Зачем нужны структурированные данные",
+     "Словарь schema.org",
+     "Синтаксис JSON",
+     "JSON-LD: статья, товар, крошки",
+     "Микроданные",
+     "Проверка и правила"
+    ]
+   },
+   {
+    "id": "html-7-3",
+    "title": "Загрузка страницы и производительность",
+    "section": "7-3",
+    "level": "intermediate",
+    "topics": [
+     "Как браузер загружает страницу",
+     "Стили и блокировка отрисовки",
+     "`script`: `defer`, `async`, `module`",
+     "`noscript`",
+     "`preload`, `preconnect`, `dns-prefetch`, `prefetch`",
+     "Приоритеты изображений",
+     "Чек-лист быстрой страницы"
+    ]
    },
    {
     "id": "html-8",
     "title": "Доступность (a11y)",
-    "level": "beginner",
+    "section": "8",
+    "level": "intermediate",
     "topics": []
+   },
+   {
+    "id": "html-8-2",
+    "title": "ARIA подробно: роли, состояния и готовые шаблоны",
+    "section": "8-2",
+    "level": "intermediate",
+    "topics": [
+     "Дерево доступности",
+     "Пять правил ARIA",
+     "Доступное имя",
+     "Роли",
+     "Состояния и свойства",
+     "Шаблон вкладок",
+     "Живые области",
+     "Доступные формы и ошибки"
+    ]
    },
    {
     "id": "html-9",
     "title": "HTML + CSS: подключение стилей",
-    "level": "beginner",
+    "section": "9",
+    "level": "intermediate",
     "topics": []
+   },
+   {
+    "id": "html-9-2",
+    "title": "HTML + CSS: раскладка страницы и адаптивность",
+    "section": "9-2",
+    "level": "intermediate",
+    "topics": [
+     "Свойство `display`",
+     "Flexbox",
+     "Grid",
+     "Медиазапросы",
+     "Адаптивные картинки в CSS",
+     "Псевдоклассы состояний",
+     "Собираем макет"
+    ]
    },
    {
     "id": "html-10",
     "title": "Итоговый проект: личная страница",
-    "level": "beginner",
+    "section": "10",
+    "level": "intermediate",
     "topics": []
+   },
+   {
+    "id": "html-11-1",
+    "title": "Безопасность HTML",
+    "section": "11-1",
+    "level": "advanced",
+    "topics": [
+     "Чужой текст на странице и XSS",
+     "Экранирование",
+     "Опасные ссылки",
+     "`rel=\"noopener\"` и `noreferrer`",
+     "Целостность файлов: `integrity`",
+     "Content Security Policy",
+     "Безопасные iframe и формы"
+    ]
+   },
+   {
+    "id": "html-11-2",
+    "title": "template, slot и веб-компоненты",
+    "section": "11-2",
+    "level": "advanced",
+    "topics": [
+     "`template`",
+     "Собственные элементы",
+     "Теневое дерево",
+     "`slot`",
+     "`part` и стили",
+     "Когда нужны веб-компоненты"
+    ]
+   },
+   {
+    "id": "html-11-3",
+    "title": "Большой итоговый проект: сайт кофейни",
+    "section": "11-3",
+    "level": "advanced",
+    "topics": [
+     "Техническое задание",
+     "Структура файлов",
+     "Главная страница",
+     "Меню с таблицей цен",
+     "Страница бронирования",
+     "Метаданные и структурированные данные",
+     "Доступность и скорость",
+     "Проверка и публикация"
+    ]
    }
   ]
  },

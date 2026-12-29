@@ -265,37 +265,109 @@ addCatalogTranslations("zh", {
   },
   "html": {
     "title": "HTML",
-    "description": "网页标记语言：结构、文本、链接、表单与语义化。"
+    "description": "从零到高级的完整 HTML 课程：文本、媒体、表格、表单、语义化、SEO、无障碍、安全，最后完成一个网站。"
   },
   "html-1": {
     "title": "什么是 HTML：文档结构"
   },
+  "html-1-2": {
+    "title": "工具：编辑器、文件、DevTools 与查错"
+  },
+  "html-1-3": {
+    "title": "属性详解：id、class、data-* 及其他全局属性"
+  },
+  "html-1-4": {
+    "title": "字符、空白、编码与注释"
+  },
   "html-2": {
     "title": "文本、标题、列表与链接"
+  },
+  "html-2-2": {
+    "title": "全部文本元素：从 sub 到 ruby"
+  },
+  "html-2-3": {
+    "title": "列表详解：编号、嵌套、描述列表"
+  },
+  "html-2-4": {
+    "title": "链接与 URL 详解"
+  },
+  "html-2-5": {
+    "title": "块级元素与行内元素。嵌套规则"
   },
   "html-3": {
     "title": "图片、音频与视频"
   },
+  "html-3-2": {
+    "title": "响应式图片与加载速度"
+  },
+  "html-3-3": {
+    "title": "音频、视频与字幕详解"
+  },
+  "html-3-4": {
+    "title": "iframe 与嵌入第三方内容"
+  },
+  "html-3-5": {
+    "title": "SVG 图形与图像映射"
+  },
   "html-4": {
     "title": "表格"
+  },
+  "html-4-2": {
+    "title": "复杂表格实战"
   },
   "html-5": {
     "title": "表单与输入框"
   },
+  "html-5-2": {
+    "title": "所有 input 类型：日期、数字、文件、颜色"
+  },
+  "html-5-3": {
+    "title": "表单数据验证"
+  },
+  "html-5-4": {
+    "title": "提交表单：哪些数据会发送到服务器"
+  },
   "html-6": {
     "title": "语义化标记"
+  },
+  "html-6-2": {
+    "title": "无需 JavaScript 的交互元素：details、dialog、popover"
+  },
+  "html-6-3": {
+    "title": "网站常见区块的标记"
   },
   "html-7": {
     "title": "Meta 标签与 SEO 基础"
   },
+  "html-7-2": {
+    "title": "结构化数据：JSON-LD 与微数据"
+  },
+  "html-7-3": {
+    "title": "页面加载与性能"
+  },
   "html-8": {
     "title": "无障碍访问（a11y）"
+  },
+  "html-8-2": {
+    "title": "ARIA 详解：角色、状态与现成模式"
   },
   "html-9": {
     "title": "HTML + CSS：引入样式"
   },
+  "html-9-2": {
+    "title": "HTML + CSS：页面布局与响应式"
+  },
   "html-10": {
     "title": "结业项目：个人主页"
+  },
+  "html-11-1": {
+    "title": "HTML 安全"
+  },
+  "html-11-2": {
+    "title": "template、slot 与 Web 组件"
+  },
+  "html-11-3": {
+    "title": "大型结业项目：咖啡馆网站"
   },
   "javascript": {
     "title": "JavaScript",

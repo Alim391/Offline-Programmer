@@ -7,7 +7,7 @@ const path = require("path");
 const vm = require("vm");
 const { spawnSync } = require("child_process");
 
-const ROOT = "/home/user/op";
+const ROOT = path.join(__dirname, "..");
 const ctx = { window: {}, console };
 ctx.window.I18N = { lang: "ru" };
 vm.createContext(ctx);

@@ -30,7 +30,7 @@ COURSES = [
     ("databases", "Базы данных и SQL", "DB", "#5fd3e8", "Основы баз данных, язык SQL, SQLite, ORM и NoSQL."),
     ("mysql", "MySQL", "My", "#5fa8d3", "Самая распространённая открытая реляционная СУБД и работа с ней из Python."),
     ("postgresql", "PostgreSQL", "Pg", "#8fa8ff", "Мощная открытая СУБД: SQL, JSONB, индексы и работа из Python."),
-    ("html", "HTML", "</>", "#ff8a5b", "Язык разметки веб-страниц: структура, текст, ссылки, формы и семантика."),
+    ("html", "HTML", "</>", "#ff8a5b", "Полный курс HTML с нуля до продвинутого уровня: текст, медиа, таблицы, формы, семантика, SEO, доступность, безопасность и готовый сайт в конце."),
     ("javascript", "JavaScript", "JS", "#f7d64a", "Язык браузера: интерактивные сайты, веб-приложения и сервер на Node.js."),
     ("web", "Сети и основы Web", "🌐", "#6ec6ff", "Как устроены сети и интернет: TCP/IP, HTTP, сокеты и HTTP-библиотеки Python."),
     ("flask", "Flask", "Fl", "#e6e6e6", "Лёгкий веб-фреймворк Python: маршруты, шаблоны, формы и расширения."),
@@ -73,10 +73,6 @@ RANGES = [
 
 # Lessons written before the roadmap arrived; they stay first in their course.
 PRELUDE = {
-    "html": [("html-1", "Что такое HTML. Структура документа"), ("html-2", "Текст, заголовки, списки и ссылки"),
-             ("html-3", "Изображения, аудио и видео"), ("html-4", "Таблицы"), ("html-5", "Формы и поля ввода"),
-             ("html-6", "Семантическая разметка"), ("html-7", "Метатеги и SEO-основы"), ("html-8", "Доступность (a11y)"),
-             ("html-9", "HTML + CSS: подключение стилей"), ("html-10", "Итоговый проект: личная страница")],
     "javascript": [("js-1", "Введение в JavaScript. Переменные"), ("js-2", "Типы данных и операторы"), ("js-3", "Условия и циклы"),
                    ("js-4", "Функции и стрелочные функции"), ("js-5", "Массивы и их методы"), ("js-6", "Объекты"),
                    ("js-7", "DOM: работа со страницей"), ("js-8", "События"), ("js-9", "Асинхронность: Promise и async/await"),
@@ -91,7 +87,7 @@ PRELUDE = {
 # Courses on the home screen, from easiest to hardest.
 # Courses whose plan comes from a hand-written plan file (the user's own topic order), not from the roadmap.
 # File format: "## id | title" lines, each followed by "- topic" lines.
-PLAN_FILES = {"python": ("python-junior-plan.txt", 8), "python-pro": ("python-advanced-plan.txt", 6)}
+PLAN_FILES = {"python": ("python-junior-plan.txt", 8), "python-pro": ("python-advanced-plan.txt", 6), "html": ("html-plan.txt", 5)}
 
 
 def parse_plan_file(name, beginner_blocks):
@@ -102,6 +98,8 @@ def parse_plan_file(name, beginner_blocks):
             block = int(lid.split("-")[1])
             if name.startswith("python-junior"):
                 level = "beginner" if block <= beginner_blocks else "intermediate"
+            elif name.startswith("html"):
+                level = "beginner" if block <= beginner_blocks else "intermediate" if block <= 10 else "advanced"
             else:
                 level = "intermediate" if block <= beginner_blocks else "advanced"
             plan.append({"id": lid, "title": title, "section": lid.split("-", 1)[1], "level": level, "topics": []})
