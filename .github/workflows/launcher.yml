@@ -1,0 +1,22 @@
+name: Launcher
+on:
+  pull_request:
+    paths: [launcher.py, start.sh, start.bat, tools/test_launcher.py, .github/workflows/launcher.yml]
+permissions:
+  contents: read
+jobs:
+  start:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python tools/test_launcher.py
+        if: runner.os == 'Windows'
+        env:
+          PYTHONUTF8: "1"
+      - run: python3 tools/test_launcher.py
+        if: runner.os != 'Windows'

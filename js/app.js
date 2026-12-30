@@ -789,7 +789,18 @@
     addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; const card = $("#install-card"); card && card.classList.remove("hidden"); });
     await route();
     await Updater.registerSW();
+    keepServerAlive();
     if (profile) setTimeout(() => Updater.auto(), 1500);
+  }
+
+  // launcher.py stops its background server when no page has reported for a few minutes.
+  // POST, because the service worker answers GET requests from the cache.
+  function keepServerAlive() {
+    if (location.hostname !== "localhost") return;
+    const ping = () => fetch("/__op/ping", { method: "POST", headers: { "X-Offline-Programmer": "1" } })
+      .then((r) => { if (!r.ok) clearInterval(timer); }).catch(() => {});
+    const timer = setInterval(ping, 60000);
+    ping();
   }
 
   window.App = { toast };
