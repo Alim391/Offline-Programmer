@@ -16,6 +16,7 @@ const ASSETS = [
   "js/i18n-extra.js",
   "js/i18n-activity.js",
   "js/editor.js",
+  "js/textcheck.js",
   "js/runner.js",
   "js/runner-worker.js",
   "content/registry.js",

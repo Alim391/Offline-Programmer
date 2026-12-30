@@ -3965,25 +3965,223 @@ window.CATALOG = [
   "title": "Docker",
   "icon": "🐳",
   "color": "#4db8ff",
-  "description": "Контейнеры: упаковка и запуск приложений одинаково на любом компьютере.",
+  "description": "Полный курс Docker с нуля до профессионала: контейнеры, Dockerfile, Compose, сети, безопасность, CI/CD, Kubernetes и готовый проект на сервере.",
   "plan": [
    {
     "id": "dk-1",
     "title": "Что такое Docker и контейнеры",
+    "section": "1",
     "level": "beginner",
     "topics": []
+   },
+   {
+    "id": "dk-1-2",
+    "title": "Установка и настройка Docker на Windows, macOS и Linux",
+    "section": "1-2",
+    "level": "beginner",
+    "topics": [
+     "Engine, CLI, Compose и Desktop",
+     "Установка на Windows и WSL 2",
+     "Установка на macOS",
+     "Установка на Linux",
+     "Группа docker и работа без sudo",
+     "Проверка установки",
+     "Настройки демона daemon.json",
+     "Контексты",
+     "Частые ошибки установки"
+    ]
    },
    {
     "id": "dk-2",
     "title": "Образы и контейнеры: основные команды",
+    "section": "2",
     "level": "beginner",
     "topics": []
    },
    {
+    "id": "dk-2-2",
+    "title": "docker run подробно: процессы, коды выхода, перезапуск",
+    "section": "2-2",
+    "level": "beginner",
+    "topics": [
+     "Главный процесс и PID 1",
+     "Передний план, фон, интерактивный режим",
+     "Коды выхода",
+     "`docker stop` и `docker kill`",
+     "`--init`",
+     "Политики перезапуска",
+     "Метки и фильтры",
+     "Безопасная публикация портов"
+    ]
+   },
+   {
+    "id": "dk-2-3",
+    "title": "Отладка контейнеров: logs, exec, inspect, stats",
+    "section": "2-3",
+    "level": "beginner",
+    "topics": [
+     "`docker logs`",
+     "`docker exec` и `docker attach`",
+     "`docker inspect` и шаблоны",
+     "`docker top`, `stats`, `diff`",
+     "`docker cp`",
+     "`docker events`",
+     "Контейнер падает сразу"
+    ]
+   },
+   {
+    "id": "dk-3-1",
+    "title": "Первый Dockerfile: собираем свой образ",
+    "section": "3-1",
+    "level": "beginner",
+    "topics": [
+     "`FROM`",
+     "`WORKDIR`",
+     "`COPY`",
+     "`RUN`",
+     "`CMD`",
+     "`docker build` и теги",
+     "Контекст сборки",
+     "Образ сайта и образ программы"
+    ]
+   },
+   {
+    "id": "dk-3-2",
+    "title": "Все инструкции Dockerfile",
+    "section": "3-2",
+    "level": "beginner",
+    "topics": [
+     "`ENV` и `ARG`",
+     "`EXPOSE`",
+     "`LABEL`",
+     "`USER` и права",
+     "`VOLUME`",
+     "`ADD` и `COPY`",
+     "`HEALTHCHECK`",
+     "`SHELL`, `STOPSIGNAL`, `ONBUILD`",
+     "Heredoc"
+    ]
+   },
+   {
+    "id": "dk-3-3",
+    "title": "CMD и ENTRYPOINT: как запускается контейнер",
+    "section": "3-3",
+    "level": "beginner",
+    "topics": [
+     "Форма exec и форма shell",
+     "Сигналы и PID 1",
+     "`ENTRYPOINT` и `CMD` вместе",
+     "Скрипт docker-entrypoint.sh",
+     "`exec \"$@\"`",
+     "Замена команды при запуске"
+    ]
+   },
+   {
+    "id": "dk-3-4",
+    "title": "Слои, кеш сборки и .dockerignore",
+    "section": "3-4",
+    "level": "beginner",
+    "topics": [
+     "Из чего состоят слои",
+     "Когда кеш сбрасывается",
+     "Правильный порядок инструкций",
+     "Объединение `RUN`",
+     "`.dockerignore`",
+     "`docker history`",
+     "Очистка кеша"
+    ]
+   },
+   {
+    "id": "dk-3-5",
+    "title": "Многоэтапная сборка (multi-stage)",
+    "section": "3-5",
+    "level": "beginner",
+    "topics": [
+     "Зачем нужны этапы",
+     "`COPY --from`",
+     "Сборка Go, Node.js и Python",
+     "`--target`",
+     "Этап для тестов",
+     "Общий базовый этап"
+    ]
+   },
+   {
+    "id": "dk-3-6",
+    "title": "Базовые образы и уменьшение размера",
+    "section": "3-6",
+    "level": "beginner",
+    "topics": [
+     "Полный образ, slim, alpine",
+     "musl и glibc",
+     "distroless и scratch",
+     "Закрепление версий",
+     "Поиск лишнего",
+     "Чек-лист маленького образа"
+    ]
+   },
+   {
+    "id": "dk-4-1",
+    "title": "Данные: тома, bind mount и tmpfs",
+    "section": "4-1",
+    "level": "intermediate",
+    "topics": [
+     "Почему данные пропадают",
+     "Именованные тома",
+     "Bind mount",
+     "`-v` и `--mount`",
+     "Режим только для чтения",
+     "tmpfs",
+     "Анонимные тома"
+    ]
+   },
+   {
+    "id": "dk-4-2",
+    "title": "Базы данных в контейнерах, права и резервные копии",
+    "section": "4-2",
+    "level": "intermediate",
+    "topics": [
+     "PostgreSQL, MySQL, Redis",
+     "Начальное заполнение базы",
+     "Права на файлы и UID",
+     "Копия тома через tar",
+     "`pg_dump` и восстановление",
+     "Обновление версии базы"
+    ]
+   },
+   {
+    "id": "dk-5-1",
+    "title": "Сети Docker: как контейнеры общаются",
+    "section": "5-1",
+    "level": "intermediate",
+    "topics": [
+     "Сеть bridge",
+     "Свои сети и DNS",
+     "Публикация портов",
+     "Псевдонимы",
+     "Изоляция сетей",
+     "Доступ к компьютеру из контейнера"
+    ]
+   },
+   {
+    "id": "dk-5-2",
+    "title": "Сети подробно: host, none, macvlan, диагностика",
+    "section": "5-2",
+    "level": "intermediate",
+    "topics": [
+     "Драйверы сетей",
+     "`host` и `none`",
+     "`internal`",
+     "Подсети и конфликты адресов",
+     "macvlan и overlay",
+     "Порты, iptables и фаервол",
+     "Диагностика сети"
+    ]
+   },
+   {
     "id": "docker-142-1",
-    "title": "Docker — часть 1",
-    "section": "142",
-    "level": "advanced",
+    "title": "Повторение: образы, контейнеры, Dockerfile и тома",
+    "section": "142-1",
+    "level": "intermediate",
     "topics": [
      "Containerization",
      "Docker Engine",
@@ -3998,9 +4196,144 @@ window.CATALOG = [
     ]
    },
    {
+    "id": "dk-6-1",
+    "title": "Docker Compose: несколько контейнеров одним файлом",
+    "section": "6-1",
+    "level": "intermediate",
+    "topics": [
+     "Синтаксис YAML",
+     "`services`",
+     "`build` и `image`",
+     "`ports`, `volumes`, `environment`",
+     "Сеть проекта",
+     "`up`, `down`, `ps`, `logs`, `exec`",
+     "Приложение и база"
+    ]
+   },
+   {
+    "id": "dk-6-2",
+    "title": "Compose: переменные, порядок запуска, проверки",
+    "section": "6-2",
+    "level": "intermediate",
+    "topics": [
+     "`.env` и подстановка",
+     "`env_file`",
+     "`healthcheck`",
+     "`depends_on` с условиями",
+     "`restart`",
+     "Секреты",
+     "`docker compose config`"
+    ]
+   },
+   {
+    "id": "dk-6-3",
+    "title": "Compose для разработки и для сервера",
+    "section": "6-3",
+    "level": "intermediate",
+    "topics": [
+     "Несколько файлов",
+     "`compose.override.yaml`",
+     "`profiles`",
+     "`develop.watch`",
+     "Якоря YAML и `extends`",
+     "`include`",
+     "`docker compose run`",
+     "Масштабирование"
+    ]
+   },
+   {
+    "id": "dk-7-1",
+    "title": "Реестры: Docker Hub, GHCR и свой реестр",
+    "section": "7-1",
+    "level": "intermediate",
+    "topics": [
+     "Полное имя образа",
+     "`docker login` и токены",
+     "`docker push`",
+     "Стратегия тегов",
+     "Дайджесты",
+     "Свой реестр",
+     "`docker save` и `docker load`"
+    ]
+   },
+   {
+    "id": "dk-7-2",
+    "title": "BuildKit и buildx: быстрая сборка для любых процессоров",
+    "section": "7-2",
+    "level": "intermediate",
+    "topics": [
+     "BuildKit",
+     "Кеш-монтирование",
+     "Секреты сборки",
+     "Мультиплатформенные образы",
+     "Кеш в реестре",
+     "`docker buildx bake`",
+     "Проверка Dockerfile"
+    ]
+   },
+   {
+    "id": "dk-8-1",
+    "title": "Упаковываем приложения: FastAPI, Node.js, React, Django",
+    "section": "8-1",
+    "level": "advanced",
+    "topics": [
+     "Python и FastAPI",
+     "Node.js",
+     "Сайт на React и nginx",
+     "Django и миграции",
+     "Настройки через окружение",
+     "Чек-лист упаковки"
+    ]
+   },
+   {
+    "id": "dk-8-2",
+    "title": "Nginx и HTTPS: несколько сайтов на одном сервере",
+    "section": "8-2",
+    "level": "advanced",
+    "topics": [
+     "Обратный прокси",
+     "Настройка nginx",
+     "Несколько доменов",
+     "Балансировка",
+     "HTTPS и Let's Encrypt",
+     "Caddy и Traefik"
+    ]
+   },
+   {
+    "id": "dk-9-1",
+    "title": "Безопасность контейнеров",
+    "section": "9-1",
+    "level": "advanced",
+    "topics": [
+     "Почему root опасен",
+     "Capabilities",
+     "Файловая система только для чтения",
+     "docker.sock",
+     "Секреты",
+     "Поиск уязвимостей",
+     "Подписи и SBOM",
+     "Rootless"
+    ]
+   },
+   {
+    "id": "dk-9-2",
+    "title": "Ресурсы, логи и мониторинг",
+    "section": "9-2",
+    "level": "advanced",
+    "topics": [
+     "Память и OOM",
+     "Процессор",
+     "Ограничения в Compose",
+     "Драйверы логов и ротация",
+     "Healthcheck в работе",
+     "Prometheus, cAdvisor, Grafana",
+     "Место на диске"
+    ]
+   },
+   {
     "id": "docker-142-2",
-    "title": "Docker — часть 2",
-    "section": "142",
+    "title": "Повторение: сети, Compose, реестры, безопасность, оптимизация",
+    "section": "142-2",
     "level": "advanced",
     "topics": [
      "Docker Networks",
@@ -4012,6 +4345,97 @@ window.CATALOG = [
      "Container Security",
      "Health Checks",
      "Container Optimization"
+    ]
+   },
+   {
+    "id": "dk-10-1",
+    "title": "CI/CD: автоматическая сборка и проверка образов",
+    "section": "10-1",
+    "level": "advanced",
+    "topics": [
+     "Что такое CI/CD",
+     "GitHub Actions",
+     "Тесты в контейнере",
+     "Публикация образа",
+     "Кеш сборки в CI",
+     "GitLab CI",
+     "Проверка уязвимостей"
+    ]
+   },
+   {
+    "id": "dk-10-2",
+    "title": "Развёртывание на сервере: обновление, откат, копии",
+    "section": "10-2",
+    "level": "advanced",
+    "topics": [
+     "Подготовка сервера",
+     "Первый запуск",
+     "Обновление образа",
+     "Обновление без простоя",
+     "Откат",
+     "Миграции базы",
+     "Резервные копии по расписанию"
+    ]
+   },
+   {
+    "id": "dk-10-3",
+    "title": "Оркестрация: Docker Swarm и Kubernetes",
+    "section": "10-3",
+    "level": "advanced",
+    "topics": [
+     "Зачем нужна оркестрация",
+     "Swarm: сервисы и стек",
+     "Обновление и откат в Swarm",
+     "Kubernetes: Pod, Deployment, Service",
+     "ConfigMap и Secret",
+     "Пробы и ресурсы",
+     "Что выбрать"
+    ]
+   },
+   {
+    "id": "dk-10-4",
+    "title": "Как Docker устроен внутри",
+    "section": "10-4",
+    "level": "advanced",
+    "topics": [
+     "Пространства имён",
+     "cgroups",
+     "OverlayFS",
+     "Стандарт OCI",
+     "containerd и runc",
+     "Docker API",
+     "Podman и другие"
+    ]
+   },
+   {
+    "id": "dk-10-5",
+    "title": "Диагностика сложных проблем и вопросы собеседований",
+    "section": "10-5",
+    "level": "advanced",
+    "topics": [
+     "Порядок поиска причины",
+     "Сборка",
+     "Запуск",
+     "Сеть",
+     "Данные и права",
+     "Диск",
+     "Вопросы собеседований"
+    ]
+   },
+   {
+    "id": "dk-10-6",
+    "title": "Итоговый проект: сервис заметок от Dockerfile до сервера",
+    "section": "10-6",
+    "level": "advanced",
+    "topics": [
+     "Техническое задание",
+     "Приложение",
+     "Dockerfile",
+     "Compose для разработки",
+     "Прокси",
+     "Файл для сервера",
+     "CI/CD",
+     "Проверка"
     ]
    }
   ]

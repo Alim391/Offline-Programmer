@@ -1,0 +1,251 @@
+# Docker: полный курс — план уроков. Формат: "## id | название", затем темы (по одной на строке, "- тема").
+# Уроки dk-1, dk-2, docker-142-1, docker-142-2 написаны раньше; два последних стали уроками повторения.
+## dk-1 | Что такое Docker и контейнеры
+## dk-1-2 | Установка и настройка Docker на Windows, macOS и Linux
+- Engine, CLI, Compose и Desktop
+- Установка на Windows и WSL 2
+- Установка на macOS
+- Установка на Linux
+- Группа docker и работа без sudo
+- Проверка установки
+- Настройки демона daemon.json
+- Контексты
+- Частые ошибки установки
+## dk-2 | Образы и контейнеры: основные команды
+## dk-2-2 | docker run подробно: процессы, коды выхода, перезапуск
+- Главный процесс и PID 1
+- Передний план, фон, интерактивный режим
+- Коды выхода
+- `docker stop` и `docker kill`
+- `--init`
+- Политики перезапуска
+- Метки и фильтры
+- Безопасная публикация портов
+## dk-2-3 | Отладка контейнеров: logs, exec, inspect, stats
+- `docker logs`
+- `docker exec` и `docker attach`
+- `docker inspect` и шаблоны
+- `docker top`, `stats`, `diff`
+- `docker cp`
+- `docker events`
+- Контейнер падает сразу
+## dk-3-1 | Первый Dockerfile: собираем свой образ
+- `FROM`
+- `WORKDIR`
+- `COPY`
+- `RUN`
+- `CMD`
+- `docker build` и теги
+- Контекст сборки
+- Образ сайта и образ программы
+## dk-3-2 | Все инструкции Dockerfile
+- `ENV` и `ARG`
+- `EXPOSE`
+- `LABEL`
+- `USER` и права
+- `VOLUME`
+- `ADD` и `COPY`
+- `HEALTHCHECK`
+- `SHELL`, `STOPSIGNAL`, `ONBUILD`
+- Heredoc
+## dk-3-3 | CMD и ENTRYPOINT: как запускается контейнер
+- Форма exec и форма shell
+- Сигналы и PID 1
+- `ENTRYPOINT` и `CMD` вместе
+- Скрипт docker-entrypoint.sh
+- `exec "$@"`
+- Замена команды при запуске
+## dk-3-4 | Слои, кеш сборки и .dockerignore
+- Из чего состоят слои
+- Когда кеш сбрасывается
+- Правильный порядок инструкций
+- Объединение `RUN`
+- `.dockerignore`
+- `docker history`
+- Очистка кеша
+## dk-3-5 | Многоэтапная сборка (multi-stage)
+- Зачем нужны этапы
+- `COPY --from`
+- Сборка Go, Node.js и Python
+- `--target`
+- Этап для тестов
+- Общий базовый этап
+## dk-3-6 | Базовые образы и уменьшение размера
+- Полный образ, slim, alpine
+- musl и glibc
+- distroless и scratch
+- Закрепление версий
+- Поиск лишнего
+- Чек-лист маленького образа
+## dk-4-1 | Данные: тома, bind mount и tmpfs
+- Почему данные пропадают
+- Именованные тома
+- Bind mount
+- `-v` и `--mount`
+- Режим только для чтения
+- tmpfs
+- Анонимные тома
+## dk-4-2 | Базы данных в контейнерах, права и резервные копии
+- PostgreSQL, MySQL, Redis
+- Начальное заполнение базы
+- Права на файлы и UID
+- Копия тома через tar
+- `pg_dump` и восстановление
+- Обновление версии базы
+## dk-5-1 | Сети Docker: как контейнеры общаются
+- Сеть bridge
+- Свои сети и DNS
+- Публикация портов
+- Псевдонимы
+- Изоляция сетей
+- Доступ к компьютеру из контейнера
+## dk-5-2 | Сети подробно: host, none, macvlan, диагностика
+- Драйверы сетей
+- `host` и `none`
+- `internal`
+- Подсети и конфликты адресов
+- macvlan и overlay
+- Порты, iptables и фаервол
+- Диагностика сети
+## docker-142-1 | Повторение: образы, контейнеры, Dockerfile и тома
+- Containerization
+- Docker Engine
+- Images
+- Containers
+- Dockerfile
+- Docker Build
+- Docker Run
+- Docker Exec
+- Docker Logs
+- Docker Volumes
+## dk-6-1 | Docker Compose: несколько контейнеров одним файлом
+- Синтаксис YAML
+- `services`
+- `build` и `image`
+- `ports`, `volumes`, `environment`
+- Сеть проекта
+- `up`, `down`, `ps`, `logs`, `exec`
+- Приложение и база
+## dk-6-2 | Compose: переменные, порядок запуска, проверки
+- `.env` и подстановка
+- `env_file`
+- `healthcheck`
+- `depends_on` с условиями
+- `restart`
+- Секреты
+- `docker compose config`
+## dk-6-3 | Compose для разработки и для сервера
+- Несколько файлов
+- `compose.override.yaml`
+- `profiles`
+- `develop.watch`
+- Якоря YAML и `extends`
+- `include`
+- `docker compose run`
+- Масштабирование
+## dk-7-1 | Реестры: Docker Hub, GHCR и свой реестр
+- Полное имя образа
+- `docker login` и токены
+- `docker push`
+- Стратегия тегов
+- Дайджесты
+- Свой реестр
+- `docker save` и `docker load`
+## dk-7-2 | BuildKit и buildx: быстрая сборка для любых процессоров
+- BuildKit
+- Кеш-монтирование
+- Секреты сборки
+- Мультиплатформенные образы
+- Кеш в реестре
+- `docker buildx bake`
+- Проверка Dockerfile
+## dk-8-1 | Упаковываем приложения: FastAPI, Node.js, React, Django
+- Python и FastAPI
+- Node.js
+- Сайт на React и nginx
+- Django и миграции
+- Настройки через окружение
+- Чек-лист упаковки
+## dk-8-2 | Nginx и HTTPS: несколько сайтов на одном сервере
+- Обратный прокси
+- Настройка nginx
+- Несколько доменов
+- Балансировка
+- HTTPS и Let's Encrypt
+- Caddy и Traefik
+## dk-9-1 | Безопасность контейнеров
+- Почему root опасен
+- Capabilities
+- Файловая система только для чтения
+- docker.sock
+- Секреты
+- Поиск уязвимостей
+- Подписи и SBOM
+- Rootless
+## dk-9-2 | Ресурсы, логи и мониторинг
+- Память и OOM
+- Процессор
+- Ограничения в Compose
+- Драйверы логов и ротация
+- Healthcheck в работе
+- Prometheus, cAdvisor, Grafana
+- Место на диске
+## docker-142-2 | Повторение: сети, Compose, реестры, безопасность, оптимизация
+- Docker Networks
+- Docker Compose
+- Multi-stage Builds
+- Docker Registry
+- Docker Hub
+- Environment Variables
+- Container Security
+- Health Checks
+- Container Optimization
+## dk-10-1 | CI/CD: автоматическая сборка и проверка образов
+- Что такое CI/CD
+- GitHub Actions
+- Тесты в контейнере
+- Публикация образа
+- Кеш сборки в CI
+- GitLab CI
+- Проверка уязвимостей
+## dk-10-2 | Развёртывание на сервере: обновление, откат, копии
+- Подготовка сервера
+- Первый запуск
+- Обновление образа
+- Обновление без простоя
+- Откат
+- Миграции базы
+- Резервные копии по расписанию
+## dk-10-3 | Оркестрация: Docker Swarm и Kubernetes
+- Зачем нужна оркестрация
+- Swarm: сервисы и стек
+- Обновление и откат в Swarm
+- Kubernetes: Pod, Deployment, Service
+- ConfigMap и Secret
+- Пробы и ресурсы
+- Что выбрать
+## dk-10-4 | Как Docker устроен внутри
+- Пространства имён
+- cgroups
+- OverlayFS
+- Стандарт OCI
+- containerd и runc
+- Docker API
+- Podman и другие
+## dk-10-5 | Диагностика сложных проблем и вопросы собеседований
+- Порядок поиска причины
+- Сборка
+- Запуск
+- Сеть
+- Данные и права
+- Диск
+- Вопросы собеседований
+## dk-10-6 | Итоговый проект: сервис заметок от Dockerfile до сервера
+- Техническое задание
+- Приложение
+- Dockerfile
+- Compose для разработки
+- Прокси
+- Файл для сервера
+- CI/CD
+- Проверка

@@ -148,7 +148,9 @@
     python: "def|return|if|elif|else|for|while|in|import|from|as|class|True|False|None|and|or|not|with|try|except|finally|lambda|async|await|pass|break|continue|print|input|int|str|float|bool|type",
     javascript: "const|let|var|function|return|if|else|for|while|of|in|new|class|true|false|null|undefined|typeof|async|await|import|export|from|console|alert|prompt|confirm",
     sql: "SELECT|FROM|WHERE|AND|OR|NOT|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|DATABASE|DROP|USE|SHOW|TABLES|DATABASES|DESCRIBE|PRIMARY|KEY|AUTO_INCREMENT|NOT NULL|NULL|UNIQUE|DEFAULT|INT|INTEGER|VARCHAR|TEXT|DATETIME|SERIAL|CHECK|RETURNING|LIKE|IN|BETWEEN|IS|AS|DISTINCT|ORDER|BY|LIMIT|NUMERIC|BOOLEAN|UUID|JSONB|ARRAY|ANY|CAST|INTERVAL|DATE|TIMESTAMPTZ|CURRENT_DATE|CURRENT_TIMESTAMP",
-    bash: "docker|run|pull|ps|exec|logs|stop|start|rm|rmi|images|pip|install|python|fastapi|dev|psql|system|prune",
+    bash: "docker|run|pull|ps|exec|logs|stop|start|rm|rmi|images|pip|install|python|fastapi|dev|psql|system|prune|compose|build|push|network|volume|inspect|stats|cp|buildx|swarm|service|stack|kubectl|sudo|curl|cd|mkdir|cat|echo",
+    dockerfile: "FROM|AS|RUN|CMD|LABEL|EXPOSE|ENV|ADD|COPY|ENTRYPOINT|VOLUME|USER|WORKDIR|ARG|ONBUILD|STOPSIGNAL|HEALTHCHECK|SHELL",
+    yaml: "true|false|null|services|image|build|ports|volumes|networks|environment|env_file|depends_on|command|healthcheck|restart|deploy|profiles|secrets|configs|name|apiVersion|kind|metadata|spec|on|jobs|steps|uses|with",
     html: ""
   };
   function highlight(root) {
