@@ -40,7 +40,7 @@ COURSES = [
     ("security", "Безопасность", "🔐", "#ff6b6b", "Основы информационной безопасности, криптография и защита веб-приложений."),
     ("architecture", "Архитектура и System Design", "▦", "#b39ddb", "Архитектура приложений, паттерны проектирования, system design, кэширование и очереди."),
     ("devops", "DevOps и развёртывание", "∞", "#4dd0e1", "Linux, серверы, логирование, мониторинг, CI/CD, развёртывание и облака."),
-    ("docker", "Docker", "🐳", "#4db8ff", "Контейнеры: упаковка и запуск приложений одинаково на любом компьютере."),
+    ("docker", "Docker", "🐳", "#4db8ff", "Полный курс Docker с нуля до профессионала: контейнеры, Dockerfile, Compose, сети, безопасность, CI/CD, Kubernetes и готовый проект на сервере."),
     ("data", "Анализ данных", "📊", "#80cbc4", "NumPy, Pandas, визуализация данных и статистика."),
     ("ai", "Машинное обучение и ИИ", "AI", "#ff9ecd", "Машинное обучение, scikit-learn, deep learning, AI-фреймворки и LLM."),
     ("automation", "Автоматизация на Python", "⚙", "#a5d6a7", "Автоматизация файлов, браузера, задач, отчётов, почты и Excel."),
@@ -65,7 +65,6 @@ RANGES = [
     ("security", [(120, 123)]),
     ("architecture", [(133, 139)]),
     ("devops", [(124, 125), (140, 141), (143, 145)]),
-    ("docker", [(142, 142)]),
     ("data", [(153, 156)]),
     ("ai", [(157, 161)]),
     ("automation", [(162, 999)]),
@@ -78,7 +77,6 @@ PRELUDE = {
                    ("js-7", "DOM: работа со страницей"), ("js-8", "События"), ("js-9", "Асинхронность: Promise и async/await"),
                    ("js-10", "fetch и работа с API"), ("js-11", "Модули ES"), ("js-12", "Классы"), ("js-13", "Node.js: основы")],
     "fastapi": [("fa-1", "Что такое API и FastAPI. Первое приложение"), ("fa-2", "Параметры пути и запроса")],
-    "docker": [("dk-1", "Что такое Docker и контейнеры"), ("dk-2", "Образы и контейнеры: основные команды")],
     "mysql": [("my-1", "Базы данных и SQL. Первые таблицы"), ("my-2", "SELECT: выборка и фильтрация")],
     "postgresql": [("pg-1", "Знакомство с PostgreSQL и psql"), ("pg-2", "Типы данных PostgreSQL")],
 }
@@ -87,7 +85,7 @@ PRELUDE = {
 # Courses on the home screen, from easiest to hardest.
 # Courses whose plan comes from a hand-written plan file (the user's own topic order), not from the roadmap.
 # File format: "## id | title" lines, each followed by "- topic" lines.
-PLAN_FILES = {"python": ("python-junior-plan.txt", 8), "python-pro": ("python-advanced-plan.txt", 6), "html": ("html-plan.txt", 5)}
+PLAN_FILES = {"python": ("python-junior-plan.txt", 8), "python-pro": ("python-advanced-plan.txt", 6), "html": ("html-plan.txt", 5), "docker": ("docker-plan.txt", 3)}
 
 
 def parse_plan_file(name, beginner_blocks):
@@ -95,11 +93,15 @@ def parse_plan_file(name, beginner_blocks):
     for line in (ROOT / "docs" / name).read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
             lid, title = [x.strip() for x in line[3:].split("|", 1)]
-            block = int(lid.split("-")[1])
+            m = re.match(r"dk-(\d+)", lid)
+            if name.startswith("docker"):  # the two review lessons (docker-142-N) keep the block before them
+                block = int(m.group(1)) if m else block
+            else:
+                block = int(lid.split("-")[1])
             if name.startswith("python-junior"):
                 level = "beginner" if block <= beginner_blocks else "intermediate"
-            elif name.startswith("html"):
-                level = "beginner" if block <= beginner_blocks else "intermediate" if block <= 10 else "advanced"
+            elif name.startswith(("html", "docker")):
+                level = "beginner" if block <= beginner_blocks else "intermediate" if block <= (7 if name.startswith("docker") else 10) else "advanced"
             else:
                 level = "intermediate" if block <= beginner_blocks else "advanced"
             plan.append({"id": lid, "title": title, "section": lid.split("-", 1)[1], "level": level, "topics": []})

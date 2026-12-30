@@ -73,6 +73,11 @@ How checking works (offline, in the browser):
   `check` is a JS expression evaluated against the learner's rendered document `doc` (no scripts run).
 - Tests must be different and meaningful (normal case, edge case, another case). The reference `solution`
   MUST pass all 3 tests — the validator runs it.
+- **bash, dockerfile, yaml, text** (Docker course): nothing is executed, `js/textcheck.js` parses the answer and every
+  test is a JS expression over it, e.g. `{ check: 'cmd("docker run", c => c.on("rm") && c.port(8080, 80))', label: "…" }`.
+  Statement needs `Что нужно написать:` instead of input/output data. Accept every correct spelling (short/long flags,
+  any flag order), not only the model answer. The helpers (`cmd`, `at`, `order`, `D`, `svc`, `kind`, `ans`, `has`) are
+  defined in `js/textcheck.js`. Lessons can be written as plain text and built with `tools/build_from_text.js`.
 - Tasks that cannot be auto-checked (shell/Docker/Git commands, theory questions, framework setup) use
   `check: false` and `lang: "bash" | "text" | "python"...` (only for highlighting) with no `tests`.
   Prefer auto-checked tasks: in Python-based courses at least 8 of 10 tasks should be auto-checked

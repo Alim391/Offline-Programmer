@@ -439,6 +439,7 @@ window.CERT_THEMES = {
   "python-pro": ["Модель памяти", "Декораторы и замыкания", "Итераторы и генераторы", "Comprehensions", "Модуль collections", "Pattern Matching", "Продвинутое ООП", "Контекстные менеджеры", "Аннотации типов", "Асинхронность", "Потоки и процессы", "Устройство интерпретатора", "Интроспекция", "Бинарные данные", "Оптимизация", "Тестирование", "Стандартная библиотека", "Архитектура приложений", "Безопасность кода"],
   html: ["Структура документа", "Атрибуты", "Текст и заголовки", "Списки", "Ссылки и URL", "Изображения", "Аудио и видео", "iframe", "SVG", "Таблицы", "Формы", "Проверка данных", "Семантическая разметка", "Интерактивные элементы", "Метатеги и SEO", "Структурированные данные", "Производительность", "Доступность и ARIA", "HTML + CSS", "Безопасность", "Веб-компоненты", "Итоговые проекты"],
   git: ["Контроль версий", "Установка и настройка", "Репозитории", "Коммиты и история", "Ветки", "merge и rebase", "stash, reset, revert", "Удалённые репозитории", "Теги", "Конфликты слияния", "Pull Requests", "Code Review", "Git Flow", "GitHub Issues и Projects", "GitHub Actions", "GitHub Pages"],
+  docker: ["Контейнеры и образы", "Установка Docker", "Отладка контейнеров", "Dockerfile", "CMD и ENTRYPOINT", "Слои и кеш", "Многоэтапная сборка", "Тома и данные", "Базы данных", "Сети", "Docker Compose", "Реестры образов", "BuildKit и buildx", "Nginx и HTTPS", "Безопасность", "Логи и мониторинг", "CI/CD", "Развёртывание на сервере", "Docker Swarm", "Kubernetes", "Диагностика", "Итоговый проект"],
   databases: ["Основы баз данных", "SQL-запросы", "Ключи и связи", "Соединение таблиц (JOIN)", "SQLite", "ORM и SQLAlchemy", "NoSQL", "MongoDB", "Redis"],
   fastapi: ["Что такое API", "Маршруты", "Параметры пути и запроса", "Тело запроса", "Модели ответа", "Pydantic", "Валидация", "Зависимости", "Фоновые задачи", "Middleware", "OAuth2 и JWT", "CORS", "WebSockets", "OpenAPI и Swagger", "Тестирование", "Работа с базой данных", "Развёртывание"],
   formats: ["JSON", "CSV", "XML", "YAML", "TOML", "INI", "Markdown", "Protocol Buffers", "Parquet"],
@@ -462,6 +463,7 @@ window.certTopics = function (c, lang) {
   // Lessons of one section ("Git — part 1", "Git — part 2") become one topic: the common start of their titles.
   const groups = new Map();
   c.plan.forEach((p, i) => {
+    if (/^docker-142-/.test(p.id)) return; // review lessons are not separate topics
     const key = p.section ? (big ? p.section.split("-")[0] : p.section) : "#" + i;
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(p.title);

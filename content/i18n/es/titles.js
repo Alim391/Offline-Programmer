@@ -932,19 +932,103 @@ addCatalogTranslations("es", {
   },
   "docker": {
     "title": "Docker",
-    "description": "Contenedores: empaqueta y ejecuta aplicaciones igual en cualquier ordenador."
+    "description": "Curso completo de Docker de cero a profesional: contenedores, Dockerfile, Compose, redes, seguridad, CI/CD, Kubernetes y un proyecto terminado en un servidor."
   },
   "dk-1": {
     "title": "Qué son Docker y los contenedores"
   },
+  "dk-1-2": {
+    "title": "Instalación y configuración de Docker en Windows, macOS y Linux"
+  },
   "dk-2": {
     "title": "Imágenes y contenedores: comandos básicos"
   },
+  "dk-2-2": {
+    "title": "docker run a fondo: procesos, códigos de salida, reinicio"
+  },
+  "dk-2-3": {
+    "title": "Depuración de contenedores: logs, exec, inspect, stats"
+  },
+  "dk-3-1": {
+    "title": "Tu primer Dockerfile: creamos nuestra propia imagen"
+  },
+  "dk-3-2": {
+    "title": "Todas las instrucciones de Dockerfile"
+  },
+  "dk-3-3": {
+    "title": "CMD y ENTRYPOINT: cómo arranca un contenedor"
+  },
+  "dk-3-4": {
+    "title": "Capas, caché de construcción y .dockerignore"
+  },
+  "dk-3-5": {
+    "title": "Construcción en varias etapas (multi-stage)"
+  },
+  "dk-3-6": {
+    "title": "Imágenes base y reducción de tamaño"
+  },
+  "dk-4-1": {
+    "title": "Datos: volúmenes, bind mounts y tmpfs"
+  },
+  "dk-4-2": {
+    "title": "Bases de datos en contenedores, permisos y copias de seguridad"
+  },
+  "dk-5-1": {
+    "title": "Redes de Docker: cómo se comunican los contenedores"
+  },
+  "dk-5-2": {
+    "title": "Redes a fondo: host, none, macvlan, diagnóstico"
+  },
   "docker-142-1": {
-    "title": "Docker — parte 1"
+    "title": "Repaso: imágenes, contenedores, Dockerfile y volúmenes"
+  },
+  "dk-6-1": {
+    "title": "Docker Compose: varios contenedores en un solo archivo"
+  },
+  "dk-6-2": {
+    "title": "Compose: variables, orden de arranque, comprobaciones"
+  },
+  "dk-6-3": {
+    "title": "Compose para desarrollo y para el servidor"
+  },
+  "dk-7-1": {
+    "title": "Registros: Docker Hub, GHCR y un registro propio"
+  },
+  "dk-7-2": {
+    "title": "BuildKit y buildx: construcción rápida para cualquier procesador"
+  },
+  "dk-8-1": {
+    "title": "Empaquetamos aplicaciones: FastAPI, Node.js, React, Django"
+  },
+  "dk-8-2": {
+    "title": "Nginx y HTTPS: varios sitios en un servidor"
+  },
+  "dk-9-1": {
+    "title": "Seguridad de los contenedores"
+  },
+  "dk-9-2": {
+    "title": "Recursos, registros de eventos y monitorización"
   },
   "docker-142-2": {
-    "title": "Docker — parte 2"
+    "title": "Repaso: redes, Compose, registros, seguridad, optimización"
+  },
+  "dk-10-1": {
+    "title": "CI/CD: construcción y comprobación automática de imágenes"
+  },
+  "dk-10-2": {
+    "title": "Despliegue en un servidor: actualización, reversión, copias"
+  },
+  "dk-10-3": {
+    "title": "Orquestación: Docker Swarm y Kubernetes"
+  },
+  "dk-10-4": {
+    "title": "Cómo funciona Docker por dentro"
+  },
+  "dk-10-5": {
+    "title": "Diagnóstico de problemas difíciles y preguntas de entrevista"
+  },
+  "dk-10-6": {
+    "title": "Proyecto final: servicio de notas, del Dockerfile al servidor"
   },
   "devops": {
     "title": "DevOps y despliegue",

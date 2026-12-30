@@ -1,6 +1,6 @@
 // Service worker: keeps the whole app in a local cache so it works fully offline.
 // Bump CACHE_VERSION together with APP_VERSION (js/config.js) and version.json on every release.
-const CACHE_VERSION = "0.10.0";
+const CACHE_VERSION = "0.11.0";
 const CACHE = "op-cache-" + CACHE_VERSION;
 const ASSETS = [
   "./",
@@ -17,6 +17,7 @@ const ASSETS = [
   "js/i18n-extra.js",
   "js/i18n-activity.js",
   "js/editor.js",
+  "js/textcheck.js",
   "js/runner.js",
   "js/runner-worker.js",
   "content/registry.js",
@@ -28,6 +29,16 @@ const ASSETS = [
   "content/lessons/databases-02.js",
   "content/lessons/databases-03.js",
   "content/lessons/docker-01.js",
+  "content/lessons/docker-02.js",
+  "content/lessons/docker-03.js",
+  "content/lessons/docker-04.js",
+  "content/lessons/docker-05.js",
+  "content/lessons/docker-06.js",
+  "content/lessons/docker-07.js",
+  "content/lessons/docker-08.js",
+  "content/lessons/docker-09.js",
+  "content/lessons/docker-10.js",
+  "content/lessons/docker-11.js",
   "content/lessons/fastapi-01.js",
   "content/lessons/git-01.js",
   "content/lessons/html-01.js",
@@ -206,12 +217,16 @@ const ASSETS = [
   "vendor/codemirror/comment.js",
   "vendor/codemirror/matchbrackets.js",
   "vendor/codemirror/mode/css.js",
+  "vendor/codemirror/mode/dockerfile.js",
   "vendor/codemirror/mode/htmlmixed.js",
   "vendor/codemirror/mode/javascript.js",
   "vendor/codemirror/mode/python.js",
   "vendor/codemirror/mode/shell.js",
   "vendor/codemirror/mode/sql.js",
   "vendor/codemirror/mode/xml.js",
+  "vendor/codemirror/mode/yaml.js",
+  "vendor/codemirror/simple.js",
+  "vendor/jsyaml/js-yaml.min.js",
   "vendor/pyodide/hashlib-1.0.0-cp312-cp312-pyodide_2024_0_wasm32.whl",
   "vendor/pyodide/lzma-1.0.0-cp312-cp312-pyodide_2024_0_wasm32.whl",
   "vendor/pyodide/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl",

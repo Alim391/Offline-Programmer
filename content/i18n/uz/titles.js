@@ -932,19 +932,103 @@ addCatalogTranslations("uz", {
   },
   "docker": {
     "title": "Docker",
-    "description": "Konteynerlar: ilovalarni istalgan kompyuterda bir xil qadoqlash va ishga tushirish."
+    "description": "Docker bo‘yicha noldan professionalgacha to‘liq kurs: konteynerlar, Dockerfile, Compose, tarmoqlar, xavfsizlik, CI/CD, Kubernetes va serverdagi tayyor loyiha."
   },
   "dk-1": {
     "title": "Docker va konteynerlar nima"
   },
+  "dk-1-2": {
+    "title": "Docker’ni Windows, macOS va Linux’da o‘rnatish va sozlash"
+  },
   "dk-2": {
     "title": "Obrazlar va konteynerlar: asosiy buyruqlar"
   },
+  "dk-2-2": {
+    "title": "docker run batafsil: jarayonlar, chiqish kodlari, qayta ishga tushirish"
+  },
+  "dk-2-3": {
+    "title": "Konteynerlarda xatolarni topish: logs, exec, inspect, stats"
+  },
+  "dk-3-1": {
+    "title": "Birinchi Dockerfile: o‘z obrazimizni yig‘amiz"
+  },
+  "dk-3-2": {
+    "title": "Dockerfile’ning barcha ko‘rsatmalari"
+  },
+  "dk-3-3": {
+    "title": "CMD va ENTRYPOINT: konteyner qanday ishga tushadi"
+  },
+  "dk-3-4": {
+    "title": "Qatlamlar, yig‘ish keshi va .dockerignore"
+  },
+  "dk-3-5": {
+    "title": "Ko‘p bosqichli yig‘ish (multi-stage)"
+  },
+  "dk-3-6": {
+    "title": "Asos obrazlar va hajmni kamaytirish"
+  },
+  "dk-4-1": {
+    "title": "Ma’lumotlar: tomlar, bind mount va tmpfs"
+  },
+  "dk-4-2": {
+    "title": "Konteynerlarda ma’lumotlar bazasi, huquqlar va zaxira nusxalar"
+  },
+  "dk-5-1": {
+    "title": "Docker tarmoqlari: konteynerlar qanday muloqot qiladi"
+  },
+  "dk-5-2": {
+    "title": "Tarmoqlar batafsil: host, none, macvlan, tashxis"
+  },
   "docker-142-1": {
-    "title": "Docker — 1-qism"
+    "title": "Takrorlash: obrazlar, konteynerlar, Dockerfile va tomlar"
+  },
+  "dk-6-1": {
+    "title": "Docker Compose: bitta fayl bilan bir nechta konteyner"
+  },
+  "dk-6-2": {
+    "title": "Compose: o‘zgaruvchilar, ishga tushish tartibi, tekshiruvlar"
+  },
+  "dk-6-3": {
+    "title": "Ishlab chiqish va server uchun Compose"
+  },
+  "dk-7-1": {
+    "title": "Reyestrlar: Docker Hub, GHCR va o‘z reyestringiz"
+  },
+  "dk-7-2": {
+    "title": "BuildKit va buildx: istalgan protsessor uchun tez yig‘ish"
+  },
+  "dk-8-1": {
+    "title": "Ilovalarni qadoqlash: FastAPI, Node.js, React, Django"
+  },
+  "dk-8-2": {
+    "title": "Nginx va HTTPS: bitta serverda bir nechta sayt"
+  },
+  "dk-9-1": {
+    "title": "Konteynerlar xavfsizligi"
+  },
+  "dk-9-2": {
+    "title": "Resurslar, loglar va monitoring"
   },
   "docker-142-2": {
-    "title": "Docker — 2-qism"
+    "title": "Takrorlash: tarmoqlar, Compose, reyestrlar, xavfsizlik, optimallashtirish"
+  },
+  "dk-10-1": {
+    "title": "CI/CD: obrazlarni avtomatik yig‘ish va tekshirish"
+  },
+  "dk-10-2": {
+    "title": "Serverga joylashtirish: yangilash, ortga qaytarish, nusxalar"
+  },
+  "dk-10-3": {
+    "title": "Orkestratsiya: Docker Swarm va Kubernetes"
+  },
+  "dk-10-4": {
+    "title": "Docker ichidan qanday tuzilgan"
+  },
+  "dk-10-5": {
+    "title": "Murakkab muammolar tashxisi va suhbat savollari"
+  },
+  "dk-10-6": {
+    "title": "Yakuniy loyiha: Dockerfile’dan servergacha eslatmalar xizmati"
   },
   "devops": {
     "title": "DevOps va joylashtirish",

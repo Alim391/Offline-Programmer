@@ -55,6 +55,7 @@
   async function check(task, lang, code) {
     const tests = task.tests || [];
     if (lang === "html") return checkHTML(code, tests);
+    if (TextCheck.langs.includes(lang)) return TextCheck.check(lang, code, tests);
     const results = [];
     for (const t of tests) {
       const r = await run(lang, code, t.input || "", t.setup || "", t.timeout);
@@ -66,8 +67,10 @@
     return results;
   }
 
-  const supported = (lang) => ["python", "javascript", "sql", "html"].includes(lang);
+  const supported = (lang) => ["python", "javascript", "sql", "html", ...TextCheck.langs].includes(lang);
+  // Tasks checked by a list of requirements instead of input/output examples.
+  const byRules = (lang) => lang === "html" || TextCheck.langs.includes(lang);
   const warmup = () => run("warmup", "", "", "", 60000);
 
-  window.Runner = { run, check, supported, warmup };
+  window.Runner = { run, check, supported, byRules, warmup };
 })();

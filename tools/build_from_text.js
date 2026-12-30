@@ -4,15 +4,16 @@
 //
 // Source format of one lesson (every marker stands alone on its line):
 //   @@LESSON html-1-2      theory (markdown-lite) follows
-//   @@TASK                 statement follows; optional "@@LANG x" line right after (default: html)
+//   @@TASK                 statement follows; optional "@@LANG x" line right after (default: html; docker course: bash)
 //   @@STARTER / @@SOLUTION / @@METHOD
-//   @@TESTS                one per line:  label :: JS check        (html tasks only)
+//   @@TESTS                one per line:  label :: JS check        (html, bash, dockerfile, yaml, text)
 //   @@NOCHECK              task without auto-check
 //   @@QUIZ                 blocks separated by a blank line: "? question", "+ right", "- wrong" x3, "! explanation"
 const fs = require("fs");
 const [course, out, ...srcs] = process.argv.slice(2);
 const lessons = [];
 let seed = 7;
+const DEFAULT_LANG = course === "docker" ? "bash" : "html";
 const rnd = (n) => (seed = (seed * 1103515245 + 12345) % 2147483648) % 997 % n;
 for (const f of srcs) {
   let l = null, task = null, key = null, buf = [];
@@ -41,7 +42,7 @@ for (const f of srcs) {
     if (m[1] === "NOCHECK") { flush(); key = null; task.check = false; continue; }
     flush(); key = m[1];
     if (key === "LESSON") { l = { id: m[2], body: "", tasks: [], quiz: [] }; lessons.push(l); }
-    if (key === "TASK") { task = { q: "", lang: "html", starter: "" }; l.tasks.push(task); }
+    if (key === "TASK") { task = { q: "", lang: DEFAULT_LANG, starter: "" }; l.tasks.push(task); }
   }
   flush();
 }

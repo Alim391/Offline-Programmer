@@ -327,7 +327,7 @@
       return `<div class="card task ${solved ? "solved" : ""}" data-task="${i}">
         <h4>🧩 <span data-i18n="task"></span> ${i + 1} ${auto ? (solved ? `<span class="badge ok">✓ <span data-i18n="solved"></span></span>` : `<span class="badge" data-i18n="autoCheck"></span>`) : ""}</h4>
         <p class="q">${esc(L(tk.q)).replace(/\n/g, "<br>")}</p>
-        ${auto && lang !== "html" ? `<div class="examples">${tk.tests.map((x, k) => `<div class="ex"><b>${esc(t("example", { n: k + 1 }))}</b>${lang === "sql" ? "" : `<div><small data-i18n="inputLbl"></small><pre>${esc(x.input || "—")}</pre></div>`}<div><small data-i18n="expectedLbl"></small><pre>${esc(x.expected)}</pre></div></div>`).join("")}</div>` : ""}
+        ${auto && !Runner.byRules(lang) ? `<div class="examples">${tk.tests.map((x, k) => `<div class="ex"><b>${esc(t("example", { n: k + 1 }))}</b>${lang === "sql" ? "" : `<div><small data-i18n="inputLbl"></small><pre>${esc(x.input || "—")}</pre></div>`}<div><small data-i18n="expectedLbl"></small><pre>${esc(x.expected)}</pre></div></div>`).join("")}</div>` : ""}
         <div class="row task-actions">
           ${auto ? `<button class="btn btn-sm solve-btn" data-i="${i}">✍️ <span data-i18n="solve"></span></button>` : ""}
           <button class="btn btn-ghost btn-sm show-sol ${shown ? "hidden" : ""}" data-i="${i}">👁 <span data-i18n="showSolution"></span></button>
@@ -456,7 +456,7 @@
       const okCount = res.filter((r) => r.pass).length;
       const all = okCount === tk.tests.length;
       st.innerHTML = all ? `<b class="ok-text">✓ ${esc(t("allTestsPassed"))}</b>` : `<b class="bad-text">${esc(t("testsFailed", { a: okCount, b: tk.tests.length }))}</b>`;
-      out.innerHTML = res.map((r, k) => lang === "html"
+      out.innerHTML = res.map((r, k) => Runner.byRules(lang)
         ? `<div class="test ${r.pass ? "pass" : "fail"}"><b>${r.pass ? "✓" : "✗"} ${esc(t("example", { n: k + 1 }))}:</b> ${esc(r.label)}${r.error ? `<pre>${esc(r.error)}</pre>` : ""}</div>`
         : `<div class="test ${r.pass ? "pass" : "fail"}"><b>${r.pass ? "✓" : "✗"} ${esc(t("example", { n: k + 1 }))}</b>
             <div class="tgrid">${lang === "sql" ? "" : `<div><small data-i18n="inputLbl"></small><pre>${esc(r.input || "—")}</pre></div>`}

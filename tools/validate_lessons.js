@@ -17,6 +17,12 @@ ctx.addLessons = ctx.window.addLessons;
 ctx.registerCourse = ctx.window.registerCourse;
 load(path.join(ROOT, "content/catalog.js"));
 
+ctx.window.TEXTCHECK_DEBUG = true;
+load(path.join(ROOT, "vendor/jsyaml/js-yaml.min.js"));
+if (!ctx.window.jsyaml) ctx.window.jsyaml = ctx.jsyaml;
+load(path.join(ROOT, "js/textcheck.js"));
+const TC = ctx.window.TextCheck;
+
 let files = process.argv.slice(2);
 if (!files.length) files = fs.readdirSync(path.join(ROOT, "content/lessons")).filter((f) => f.endsWith(".js")).map((f) => path.join("content/lessons", f));
 for (const f of files) load(path.resolve(ROOT, f));
@@ -77,12 +83,19 @@ for (const [id, l] of Object.entries(ctx.window.LESSONS)) {
       continue;
     }
     const lang = t.lang;
-    const need = lang === "sql" ? ["Таблицы:", "Выходные данные:"] : lang === "html" ? ["Что должно быть на странице:"] : ["Входные данные:", "Выходные данные:"];
+    const need = lang === "sql" ? ["Таблицы:", "Выходные данные:"] : TC.langs.includes(lang) ? ["Что нужно написать:"] : lang === "html" ? ["Что должно быть на странице:"] : ["Входные данные:", "Выходные данные:"];
     const lacking = need.filter((w) => !qt.includes(w));
     if (lacking.length) err(tag, `statement standard: q must contain ${lacking.map((w) => "«" + w + "»").join(" and ")} (see docs/LESSON_FORMAT.md)`);
-    if (!["python", "javascript", "sql", "html"].includes(lang)) { err(tag, `auto-check task needs lang python|javascript|sql|html (or check:false), got ${lang}`); continue; }
+    if (!["python", "javascript", "sql", "html", ...TC.langs].includes(lang)) { err(tag, `auto-check task needs lang python|javascript|sql|html (or check:false), got ${lang}`); continue; }
     if (!Array.isArray(t.tests) || t.tests.length !== 3) { err(tag, "needs exactly 3 tests"); continue; }
     if (lang === "html") { t.tests.forEach((x, k) => { if (typeof x.check !== "string") err(tag, `test ${k + 1}: html test needs check`); }); continue; }
+    if (TC.langs.includes(lang)) {
+      const run = (code) => TC.check(lang, code, t.tests);
+      run(t.solution).forEach((r, k) => { checked++; if (!r.pass) err(tag, `test ${k + 1}: solution fails «${r.label}» ${r.error}`); });
+      if (run(t.starter || "").every((r) => r.pass)) err(tag, "starter code already passes");
+      run(t.starter || "").forEach((r, k) => { if (r.pass && process.env.VERBOSE) console.log(`  note ${tag}: starter passes test ${k + 1}`); });
+      continue;
+    }
     for (const [k, x] of t.tests.entries()) {
       checked++;
       if (typeof x.expected !== "string") { err(tag, `test ${k + 1}: expected must be a string`); continue; }
