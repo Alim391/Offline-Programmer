@@ -552,7 +552,7 @@
     render(`
       <div class="crumbs"><a href="#/" data-i18n="courses"></a> › <a href="#/course/${c.id}">${esc(c.title)}</a> › <span data-i18n="certificate"></span></div>
       <div class="cert-wrap">
-        <canvas id="cert-canvas" width="1600" height="1130"></canvas>
+        <canvas id="cert-canvas" width="3200" height="2260"></canvas>
         <div class="actions"><button class="btn" id="dl">⬇ ${esc(t("download"))}</button><button class="btn btn-ghost" id="pr">🖨 ${esc(t("print"))}</button></div>
       </div>`, "home");
     drawCert($("#cert-canvas"), c, cert);
@@ -564,7 +564,9 @@
   }
 
   function drawCert(cv, c, cert) {
-    const x = cv.getContext("2d"), W = cv.width, H = cv.height;
+    // Drawn on a 1600x1130 grid at double resolution, so that small text stays sharp in print.
+    const K = 2, x = cv.getContext("2d"), W = cv.width / K, H = cv.height / K;
+    x.scale(K, K);
     const g = x.createLinearGradient(0, 0, W, H);
     g.addColorStop(0, "#03241a"); g.addColorStop(.5, "#0a3a28"); g.addColorStop(1, "#021a12");
     x.fillStyle = g; x.fillRect(0, 0, W, H);
@@ -583,32 +585,97 @@
     [[62, 62], [W - 62, 62], [62, H - 62], [W - 62, H - 62]].forEach(([px, py]) => { x.beginPath(); x.arc(px, py, 10, 0, Math.PI * 2); x.fill(); });
     x.textAlign = "center"; x.direction = document.documentElement.dir;
     const F = '"Segoe UI", system-ui, "Noto Sans", sans-serif';
-    x.fillStyle = "#2ee88f"; x.font = `700 34px ${F}`; x.fillText("OFFLINE PROGRAMMER", W / 2, 170);
-    x.fillStyle = "#e8d28a"; x.font = `800 74px ${F}`; x.fillText(t("certTitle"), W / 2, 280);
-    x.fillStyle = "#cfeedd"; x.font = `400 34px ${F}`; x.fillText(t("certThis"), W / 2, 380);
+    // Draws centered text, reducing the font size until it fits into maxW.
+    const fit = (text, cx, y, weight, size, maxW) => {
+      do { x.font = `${weight} ${size}px ${F}`; size -= 2; } while (x.measureText(text).width > maxW && size > 18);
+      x.fillText(text, cx, y);
+    };
+    x.fillStyle = "#2ee88f"; x.font = `700 30px ${F}`; x.fillText("OFFLINE PROGRAMMER", W / 2, 130);
+    x.fillStyle = "#e8d28a"; fit(t("certTitle"), W / 2, 215, 800, 66, 1300);
+    x.fillStyle = "#cfeedd"; x.font = `400 30px ${F}`; x.fillText(t("certThis"), W / 2, 280);
     // name
-    x.fillStyle = "#ffffff"; x.font = `800 96px ${F}`;
-    x.shadowColor = "rgba(46,232,143,.6)"; x.shadowBlur = 30; x.fillText(cert.name || profile.name, W / 2, 510); x.shadowBlur = 0;
-    x.strokeStyle = "rgba(232,210,138,.6)"; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - 420, 545); x.lineTo(W / 2 + 420, 545); x.stroke();
-    x.fillStyle = "#cfeedd"; x.font = `400 34px ${F}`; x.fillText(t("certCompleted"), W / 2, 620);
-    x.fillStyle = c.color; x.font = `800 80px ${F}`; x.fillText(c.title, W / 2, 725);
-    x.fillStyle = "#8fbfa6"; x.font = `400 28px ${F}`;
-    x.fillText(`${t("lessons")}: ${c.plan.length} · 100%`, W / 2, 785);
+    x.fillStyle = "#ffffff"; x.shadowColor = "rgba(46,232,143,.6)"; x.shadowBlur = 30 * K;
+    fit(cert.name || profile.name, W / 2, 378, 800, 84, 1300); x.shadowBlur = 0;
+    x.strokeStyle = "rgba(232,210,138,.6)"; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - 420, 410); x.lineTo(W / 2 + 420, 410); x.stroke();
+    x.fillStyle = "#cfeedd"; x.font = `400 30px ${F}`; x.fillText(t("certCompleted"), W / 2, 466);
+    // course: badge + title, centered together
+    const rtl = document.documentElement.dir === "rtl", B = 132, GAP = 34, midY = 560;
+    let size = 72;
+    do { x.font = `800 ${size}px ${F}`; size -= 2; } while (x.measureText(c.title).width > 1300 - B - GAP && size > 24);
+    const tw = x.measureText(c.title).width, left = (W - tw - B - GAP) / 2;
+    x.fillStyle = c.color; x.fillText(c.title, (rtl ? left : left + B + GAP) + tw / 2, midY + 10);
+    const tcx = (rtl ? left : left + B + GAP) + tw / 2;
+    x.fillStyle = "#8fbfa6"; x.font = `400 26px ${F}`; x.fillText(`${t("lessons")}: ${c.plan.length} · 100%`, tcx, midY + 54);
+    drawCertBadge(x, c, rtl ? left + tw + GAP : left, midY - B / 2, B);
+    // topics
+    x.fillStyle = "#e8d28a"; x.font = `700 26px ${F}`;
+    x.fillText(window.CERT_TOPICS_LABEL[I18N.lang] || window.CERT_TOPICS_LABEL.en, W / 2, 684);
+    drawCertTopics(x, window.certTopics(c, I18N.lang), W / 2, 704, 1320, 158, F, rtl);
     // footer
-    x.font = `400 26px ${F}`; x.fillStyle = "#8fbfa6";
-    x.textAlign = "left"; x.fillText(t("certDate"), 160, 930);
-    x.fillStyle = "#e6fff2"; x.font = `700 32px ${F}`; x.fillText(fmtDate(cert.date), 160, 975);
-    x.textAlign = "right"; x.fillStyle = "#8fbfa6"; x.font = `400 26px ${F}`; x.fillText(t("certId"), W - 160, 930);
-    x.fillStyle = "#e6fff2"; x.font = `700 32px Consolas, monospace`; x.fillText(cert.id, W - 160, 975);
+    x.textAlign = "left"; x.fillStyle = "#8fbfa6"; x.font = `400 26px ${F}`; x.fillText(t("certDate"), 130, 965);
+    x.fillStyle = "#e6fff2"; x.font = `700 32px ${F}`; x.fillText(fmtDate(cert.date), 130, 1010);
+    x.textAlign = "right"; x.fillStyle = "#8fbfa6"; x.font = `400 26px ${F}`; x.fillText(t("certId"), W - 130, 965);
+    x.fillStyle = "#e6fff2"; x.font = "700 32px Consolas, monospace"; x.fillText(cert.id, W - 130, 1010);
     // seal
-    x.textAlign = "center";
-    const sx = W / 2, sy = 935;
-    const sg = x.createRadialGradient(sx, sy, 10, sx, sy, 95);
+    x.textAlign = "center"; x.direction = "ltr";
+    const sx = W / 2, sy = 965;
+    const sg = x.createRadialGradient(sx, sy, 8, sx, sy, 78);
     sg.addColorStop(0, "#f5e3a3"); sg.addColorStop(1, "#b8932f");
     x.fillStyle = sg; x.beginPath();
-    for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2, r = i % 2 ? 88 : 98; x.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r); }
+    for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2, r = i % 2 ? 70 : 78; x.lineTo(sx + Math.cos(a) * r, sy + Math.sin(a) * r); }
     x.closePath(); x.fill();
-    x.fillStyle = "#06281c"; x.font = `900 54px ${F}`; x.fillText("</>", sx, sy + 18);
+    x.fillStyle = "#06281c"; x.font = `900 44px ${F}`; x.fillText("</>", sx, sy + 15);
+  }
+
+  // The logo of the course on a light tile.
+  function drawCertBadge(x, c, bx, by, B) {
+    const parts = window.CERT_ICONS[c.id];
+    x.save();
+    x.beginPath(); x.roundRect(bx, by, B, B, 28); x.fillStyle = "#f6fffa"; x.fill();
+    x.strokeStyle = "#e8d28a"; x.lineWidth = 5; x.stroke();
+    if (parts) {
+      const s = (B * 0.68) / 24;
+      x.translate(bx + (B - 24 * s) / 2, by + (B - 24 * s) / 2); x.scale(s, s);
+      x.lineWidth = 2; x.lineCap = x.lineJoin = "round";
+      parts.forEach((p) => {
+        const path = new Path2D(p.d);
+        if (p.line) { x.strokeStyle = p.c; x.stroke(path); } else { x.fillStyle = p.c; x.fill(path); }
+      });
+    } else {
+      x.fillStyle = "#06281c"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "800 48px system-ui, sans-serif"; x.fillText(c.icon, bx + B / 2, by + B / 2);
+    }
+    x.restore();
+    if (c.id === "python-pro") {
+      x.save(); x.direction = "ltr"; x.textAlign = "center";
+      x.beginPath(); x.roundRect(bx + B - 58, by + B - 24, 74, 36, 18); x.fillStyle = "#e8d28a"; x.fill();
+      x.fillStyle = "#06281c"; x.font = "800 22px system-ui, sans-serif"; x.fillText("PRO", bx + B - 21, by + B + 2);
+      x.restore();
+    }
+  }
+
+  // Topic names in centered rows separated by dots; the largest font at which every row fits the box.
+  function drawCertTopics(x, items, cx, top, maxW, maxH, F, rtl) {
+    let size = 28, rows, sep, lh;
+    for (; ; size -= 1) {
+      x.font = `500 ${size}px ${F}`; sep = size * 1.5; lh = size * 1.5; rows = [];
+      let row = null;
+      for (const s of items) {
+        const w = x.measureText(s).width;
+        if (row && row.w + sep + w <= maxW) { row.items.push({ s, w }); row.w += sep + w; }
+        else rows.push(row = { items: [{ s, w }], w });
+      }
+      if (size <= 14 || (rows.length * lh <= maxH && rows.every((r) => r.w <= maxW))) break;
+    }
+    const y0 = top + (maxH - rows.length * lh) / 2 + lh * 0.72;
+    rows.forEach((r, i) => {
+      let pos = rtl ? cx + r.w / 2 : cx - r.w / 2;
+      const y = y0 + i * lh, dir = rtl ? -1 : 1;
+      r.items.forEach((it, k) => {
+        if (k) { x.fillStyle = "#e8d28a"; x.beginPath(); x.arc(pos + dir * sep / 2, y - size * 0.33, size * 0.13, 0, Math.PI * 2); x.fill(); pos += dir * sep; }
+        x.fillStyle = "#e6fff2"; x.fillText(it.s, pos + dir * it.w / 2, y);
+        pos += dir * it.w;
+      });
+    });
   }
 
   // ---------- Profile ----------
