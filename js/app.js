@@ -797,7 +797,10 @@
       const r = await Updater.check();
       if (r.status === "offline" || r.status === "error") st.textContent = t("offlineNoCheck");
       else if (r.status === "latest") st.textContent = "✓ " + t("upToDate");
-      else { st.innerHTML = `${esc(t("updateAvailable"))}: <b>${esc(r.version)}</b> <button class="btn btn-sm" id="do-upd">${esc(t("updateNow"))}</button>`; $("#do-upd").onclick = () => Updater.apply(); }
+      else { st.innerHTML = `${esc(t("updateAvailable"))}: <b>${esc(r.version)}</b> <button class="btn btn-sm" id="do-upd">${esc(t("updateNow"))}</button>`; $("#do-upd").onclick = async () => {
+        st.textContent = t("updateLoading");
+        if (!(await Updater.apply())) st.textContent = t("updateFailed");
+      }; }
     });
     $("#install").addEventListener("click", async () => {
       if (!installPrompt) return;

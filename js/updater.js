@@ -25,14 +25,26 @@
     return registration;
   }
 
+  // The local server (launcher.py) checks and downloads new versions from the internet.
+  // Resolves to null when the app is served by something else, such as a website.
+  async function launcher(action) {
+    if (location.hostname !== "localhost") return null;
+    const res = await fetch("/__op/" + action, { method: "POST", headers: { "X-Offline-Programmer": "1" } });
+    if (res.status === 404 || res.status === 405 || res.status === 501) return null;
+    if (!res.ok) throw new Error("update: " + res.status);
+    return res.json();
+  }
+
   // Returns { status: "offline" | "latest" | "available" | "error", version? }
   async function check() {
     if (!navigator.onLine) return { status: "offline" };
     try {
-      const res = await fetch(window.APP_CONFIG.UPDATE_URL + "?t=" + Date.now(), { cache: "no-store" });
-      const info = await res.json();
+      const info = await launcher("check-update") ||
+        await (await fetch(window.APP_CONFIG.UPDATE_URL + "?t=" + Date.now(), { cache: "no-store" })).json();
+      // The service worker answers {} when the server is unreachable: that is not "latest".
+      if (!info.version) return { status: "error" };
       await DB.setSetting("lastUpdateCheck", Date.now());
-      if (info.version && newer(info.version, window.APP_CONFIG.APP_VERSION)) {
+      if (newer(info.version, window.APP_CONFIG.APP_VERSION)) {
         pending = info;
         return { status: "available", version: info.version, notes: info.notes };
       }
@@ -42,8 +54,32 @@
     }
   }
 
+  // Downloads and starts the new version; the page reloads by itself. Returns false when it failed.
   async function apply() {
+    if (Updater._applying) return true;
     Updater._applying = true;
+    toast(t("updateLoading"));
+    try {
+      const done = await launcher("install-update");
+      if (done) {
+        // GitHub can publish version.json a little earlier than the archive: without this check
+        // the page would reload and download the same version again and again.
+        if (!newer(done.version, window.APP_CONFIG.APP_VERSION)) throw new Error("not published yet");
+        // The new files are on this computer now; the new service worker starts at once and reloads the page.
+        if (registration) await registration.update();
+        const sw = registration && (registration.installing || registration.waiting);
+        if (!sw) location.reload();
+        else sw.addEventListener("statechange", () => { if (sw.state === "redundant") failed(); });
+        return true;
+      }
+    } catch (e) { failed(); return false; }
+    await applyFromSite();
+    return true;
+  }
+
+  function failed() { Updater._applying = false; toast(t("updateFailed")); }
+
+  async function applyFromSite() {
     if (!registration) { location.reload(); return; }
     // 1) re-download all files into the cache
     const ctrl = navigator.serviceWorker.controller;
@@ -71,7 +107,7 @@
     if (mode === "never") return;
     const r = await check();
     if (r.status !== "available") return;
-    if (mode === "auto") { toast(t("updateAvailable") + " " + r.version + " …"); apply(); }
+    if (mode === "auto") { apply(); }
     else showBanner();
   }
 
