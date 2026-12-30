@@ -479,7 +479,7 @@ addLessons("docker", [
     "starter": "",
     "check": false,
     "solution": "docker compose up -d\necho \"DB_PASSWORD=s3cret\" > .env\ndocker compose up -d\ndocker compose ps\ndocker compose down -v",
-    "method": "В выводе видно состояние Waiting, затем Healthy у db. Только после этого создаётся api."
+    "method": "В выводе видно состояние Waiting, затем Healthy у db. Только после этого запускается api."
    },
    {
     "q": "Сломайте проверку здоровья и разберитесь, что произошло.\n\nЧто сделать:\n1. В проекте из прошлой задачи замените в проверке pg_isready на pg_nosuch.\n2. Выполните docker compose up -d и дождитесь ошибки.\n3. Посмотрите журнал проверок: docker inspect -f \"{{json .State.Health}}\" имя_контейнера_db.\n4. Верните правильную команду и запустите снова.\n\nРезультат:\nCompose сообщает, что зависимость unhealthy, а в журнале проверок видно «pg_nosuch: not found».",
