@@ -8,6 +8,7 @@ import io
 import json
 import os
 import plistlib
+import socket
 import subprocess
 import sys
 import tempfile
@@ -80,6 +81,14 @@ step("shortcut created: %s" % link)
 launcher.stop_server()
 assert launcher.call("ping") is None
 step("server stops")
+
+# A slow name lookup (seen on macOS) must not delay the start.
+real_getfqdn, socket.getfqdn = socket.getfqdn, lambda *a: time.sleep(20) or "slow"
+threading.Thread(target=launcher.serve, daemon=True).start()
+assert launcher.wait_for(True, 5)
+socket.getfqdn = real_getfqdn
+launcher.stop_server()
+step("slow name lookup does not delay the start")
 
 open_shortcut(link)
 assert launcher.wait_for(True, 60)

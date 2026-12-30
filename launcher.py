@@ -18,6 +18,7 @@ import http.server
 import json
 import os
 import shutil
+import socketserver
 import subprocess
 import sys
 import threading
@@ -371,6 +372,11 @@ class Server(http.server.ThreadingHTTPServer):
     # On Windows this flag would let two servers share the port.
     allow_reuse_address = sys.platform != "win32"
     last_seen = 0.0
+
+    def server_bind(self):
+        # The standard version also looks up the computer's name, which on macOS can take half a minute.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
 
 def serve():
