@@ -1,6 +1,6 @@
 // Service worker: keeps the whole app in a local cache so it works fully offline.
 // Bump CACHE_VERSION together with APP_VERSION (js/config.js) and version.json on every release.
-const CACHE_VERSION = "0.11.0";
+const CACHE_VERSION = "0.11.1";
 const CACHE = "op-cache-" + CACHE_VERSION;
 const ASSETS = [
   "./",
@@ -253,16 +253,29 @@ const ASSETS = [
   "icons/icon-512.png"
 ];
 
+// On the learner's own computer new files appear only after they updated the app themselves
+// (git pull or a new archive), so the new version starts at once. Without this the browser keeps
+// the old version until every app tab is closed. On a website the update settings decide.
+const LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
+
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" }))))
+      .then(() => { if (LOCAL) self.skipWaiting(); })
+  );
 });
 
 self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("op-cache-") && k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil((async () => {
+    const old = (await caches.keys()).filter((k) => k.startsWith("op-cache-") && k !== CACHE);
+    await Promise.all(old.map((k) => caches.delete(k)));
+    await self.clients.claim();
+    if (!LOCAL || !old.length) return;
+    // Reload open pages: they still run the old code. Not awaited, because a page load
+    // waits for this event to finish.
+    for (const page of await self.clients.matchAll({ type: "window" })) page.navigate(page.url).catch(() => {});
+  })());
 });
 
 self.addEventListener("message", async (e) => {
