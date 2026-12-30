@@ -13,6 +13,7 @@ const ASSETS = [
   "js/effects.js",
   "js/updater.js",
   "js/app.js",
+  "js/cert-data.js",
   "js/i18n-extra.js",
   "js/i18n-activity.js",
   "js/editor.js",
