@@ -1,5 +1,5 @@
 // Certificate artwork: the badge of every course and the list of topics it shows.
-// Brand logos: Simple Icons (CC0). Other symbols: Lucide (ISC License, (c) Lucide Icons and Contributors).
+// Brand logos: Simple Icons (CC0). Other symbols: Lucide (ISC License, (c) Lucide Icons and Contributors), see docs/licenses/lucide.txt.
 // All paths use a 24x24 grid. "line" means the path is stroked, otherwise it is filled.
 window.CERT_ICONS = {
  "python": [
