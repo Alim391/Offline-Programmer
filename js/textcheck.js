@@ -71,7 +71,7 @@
     "docker exec": { d: "detach", i: "interactive", t: "tty", e: "env", u: "user", w: "workdir" },
     "docker build": { t: "tag", f: "file", o: "output", q: "quiet" }, "docker logs": { f: "follow", t: "timestamps", n: "tail" },
     "docker ps": { a: "all", q: "quiet", f: "filter", n: "last", l: "latest", s: "size" }, "docker images": { a: "all", q: "quiet", f: "filter" },
-    "docker rm": { f: "force", v: "volumes" }, "docker rmi": { f: "force" }, "docker stop": { t: "time", s: "signal" }, "docker restart": { t: "time", s: "signal" }, "docker kill": { s: "signal" }, "docker inspect": { f: "format", s: "size" },
+    "docker rm": { f: "force", v: "volumes" }, "docker rmi": { f: "force" }, "docker stop": { t: "time", s: "signal" }, "docker restart": { t: "time", s: "signal" }, "docker kill": { s: "signal" }, "docker inspect": { f: "format", s: "size" }, "docker system df": { v: "verbose" },
     "docker save": { o: "output" }, "docker load": { i: "input" }, "docker login": { u: "username", p: "password" }, "docker update": { m: "memory" }, "docker commit": { a: "author", m: "message", c: "change" },
     "docker network create": { d: "driver", o: "opt" }, "docker volume create": { d: "driver", o: "opt" }, "docker volume rm": { f: "force" },
     "docker compose up": { d: "detach", w: "watch", t: "timeout" }, "docker compose down": { v: "volumes", t: "timeout" }, "docker compose logs": { f: "follow", t: "timestamps", n: "tail" }, "docker compose exec": { d: "detach", T: "no-tty", u: "user", e: "env", w: "workdir" },
@@ -231,6 +231,12 @@
   }
 
   // ---------- YAML ----------
+  // Compose merge tags (!override, !reset): the value is read as if the tag were not there.
+  function loadYaml(code) {
+    const Y = root.jsyaml, pass = (d) => d;
+    const types = ["!override", "!reset"].flatMap((tag) => ["mapping", "sequence", "scalar"].map((kind) => new Y.Type(tag, { kind, construct: kind === "scalar" ? (d) => (d === "null" || d === "~" || d === "" ? null : d) : pass })));
+    return Y.loadAll(code, null, { schema: Y.DEFAULT_SCHEMA.extend(types) });
+  }
   function service(y, name) {
     const s = (y && y.services && y.services[name]) || null, r = s || {};
     const list = (v) => (v == null ? [] : Array.isArray(v) ? v : typeof v === "object" ? Object.keys(v) : [v]);
@@ -271,7 +277,7 @@
     if (lang === "dockerfile") S.D = dockerfile(code);
     if (lang === "yaml") {
       if (/^\s*\t/m.test(code)) throw new Error("В YAML нельзя делать отступы табуляцией, нужны пробелы");
-      S.docs = root.jsyaml.loadAll(code).filter((d) => d != null); S.y = S.docs[0] || {};
+      S.docs = loadYaml(code).filter((d) => d != null); S.y = S.docs[0] || {};
       if (typeof S.y !== "object") throw new Error("Это пока не YAML-структура вида «ключ: значение»");
       S.svc = (n) => service(S.y, n);
       S.kind = (k, n) => S.docs.find((d) => d.kind === k && (!n || (d.metadata || {}).name === n)) || {};
