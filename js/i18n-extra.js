@@ -2,6 +2,7 @@
 (function () {
   const X = {};
   X.en = {
+    updateLoading: "Downloading the new version… The page will reload by itself.", updateFailed: "Could not install the update. Check the internet connection and try again.",
     lockedNeed: "First pass lesson {n}: “{title}”. Lessons open one after another.",
     lockedSoon: "Lesson {n} “{title}” is still being prepared. Lessons open one after another.",
     goToLesson: "Go to the lesson", solve: "Solve", checkSolution: "Check solution", resetCode: "Reset code",
@@ -18,6 +19,7 @@
     act_quiz: "Passed the quiz", act_check: "Checked a solution", act_endday: "Finished for today"
   };
   X.ru = {
+    updateLoading: "Скачиваю новую версию… Страница перезагрузится сама.", updateFailed: "Не удалось установить обновление. Проверьте интернет и попробуйте ещё раз.",
     lockedNeed: "Сначала пройдите урок {n}: «{title}». Уроки открываются по порядку.",
     lockedSoon: "Урок {n} «{title}» ещё готовится. Уроки открываются по порядку.",
     goToLesson: "Перейти к уроку", solve: "Решить", checkSolution: "Проверить решение", resetCode: "Сбросить код",
@@ -34,6 +36,7 @@
     act_quiz: "Сдан тест", act_check: "Проверено решение", act_endday: "Завершено на сегодня"
   };
   X.zh = {
+    updateLoading: "正在下载新版本…页面会自动重新加载。", updateFailed: "无法安装更新。请检查网络连接后重试。",
     lockedNeed: "请先通过第 {n} 课：“{title}”。课程按顺序依次解锁。",
     lockedSoon: "第 {n} 课“{title}”仍在准备中。课程按顺序依次解锁。",
     goToLesson: "前往该课", solve: "解题", checkSolution: "检查答案", resetCode: "重置代码",
@@ -50,6 +53,7 @@
     act_quiz: "通过测验", act_check: "检查答案", act_endday: "结束今日学习"
   };
   X.hi = {
+    updateLoading: "नया संस्करण डाउनलोड हो रहा है… पेज अपने आप फिर से खुलेगा।", updateFailed: "अपडेट इंस्टॉल नहीं हो सका। इंटरनेट जाँचें और फिर कोशिश करें।",
     lockedNeed: "पहले पाठ {n} पास करें: “{title}”। पाठ एक-एक करके खुलते हैं।",
     lockedSoon: "पाठ {n} “{title}” अभी तैयार किया जा रहा है। पाठ एक-एक करके खुलते हैं।",
     goToLesson: "पाठ पर जाएँ", solve: "हल करें", checkSolution: "हल जाँचें", resetCode: "कोड रीसेट करें",
@@ -66,6 +70,7 @@
     act_quiz: "क्विज़ पास किया", act_check: "हल जाँचा", act_endday: "आज के लिए समाप्त किया"
   };
   X.es = {
+    updateLoading: "Descargando la nueva versión… La página se recargará sola.", updateFailed: "No se pudo instalar la actualización. Comprueba tu conexión e inténtalo de nuevo.",
     lockedNeed: "Primero aprueba la lección {n}: «{title}». Las lecciones se desbloquean en orden.",
     lockedSoon: "La lección {n} «{title}» aún se está preparando. Las lecciones se desbloquean en orden.",
     goToLesson: "Ir a la lección", solve: "Resolver", checkSolution: "Comprobar solución", resetCode: "Restablecer código",
@@ -82,6 +87,7 @@
     act_quiz: "Test aprobado", act_check: "Solución comprobada", act_endday: "Sesión terminada por hoy"
   };
   X.fr = {
+    updateLoading: "Téléchargement de la nouvelle version… La page se rechargera toute seule.", updateFailed: "Impossible d’installer la mise à jour. Vérifiez votre connexion et réessayez.",
     lockedNeed: "Réussissez d’abord la leçon {n} : « {title} ». Les leçons se débloquent l’une après l’autre.",
     lockedSoon: "La leçon {n} « {title} » est encore en préparation. Les leçons se débloquent l’une après l’autre.",
     goToLesson: "Aller à la leçon", solve: "Résoudre", checkSolution: "Vérifier la solution", resetCode: "Réinitialiser le code",
@@ -98,6 +104,7 @@
     act_quiz: "Quiz réussi", act_check: "Solution vérifiée", act_endday: "Séance terminée pour aujourd’hui"
   };
   X.ar = {
+    updateLoading: "جارٍ تنزيل الإصدار الجديد… ستُعاد تحميل الصفحة تلقائياً.", updateFailed: "تعذّر تثبيت التحديث. تحقق من الإنترنت وحاول مرة أخرى.",
     lockedNeed: "اجتز الدرس {n} أولاً: «{title}». تُفتح الدروس بالترتيب.",
     lockedSoon: "الدرس {n} «{title}» قيد الإعداد. تُفتح الدروس بالترتيب.",
     goToLesson: "الانتقال إلى الدرس", solve: "حلّ", checkSolution: "تحقق من الحل", resetCode: "إعادة ضبط الكود",
@@ -114,6 +121,7 @@
     act_quiz: "اجتاز الاختبار", act_check: "تحقق من حل", act_endday: "أنهى التعلّم لهذا اليوم"
   };
   X.bn = {
+    updateLoading: "নতুন সংস্করণ ডাউনলোড হচ্ছে… পেজটি নিজেই আবার লোড হবে।", updateFailed: "আপডেট ইনস্টল করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।",
     lockedNeed: "আগে পাঠ {n} পাস করুন: “{title}”। পাঠগুলো একটির পর একটি খোলে।",
     lockedSoon: "পাঠ {n} “{title}” এখনও প্রস্তুত হচ্ছে। পাঠগুলো একটির পর একটি খোলে।",
     goToLesson: "পাঠে যান", solve: "সমাধান করুন", checkSolution: "সমাধান যাচাই করুন", resetCode: "কোড রিসেট করুন",
@@ -130,6 +138,7 @@
     act_quiz: "কুইজ পাস", act_check: "সমাধান যাচাই", act_endday: "আজকের মতো শেষ"
   };
   X.pt = {
+    updateLoading: "Baixando a nova versão… A página será recarregada sozinha.", updateFailed: "Não foi possível instalar a atualização. Verifique a internet e tente de novo.",
     lockedNeed: "Primeiro conclua a lição {n}: “{title}”. As lições são liberadas uma após a outra.",
     lockedSoon: "A lição {n} “{title}” ainda está sendo preparada. As lições são liberadas uma após a outra.",
     goToLesson: "Ir para a lição", solve: "Resolver", checkSolution: "Verificar solução", resetCode: "Redefinir código",
@@ -146,6 +155,7 @@
     act_quiz: "Teste aprovado", act_check: "Solução verificada", act_endday: "Estudos encerrados por hoje"
   };
   X.ur = {
+    updateLoading: "نیا ورژن ڈاؤن لوڈ ہو رہا ہے… صفحہ خود دوبارہ لوڈ ہو جائے گا۔", updateFailed: "اپ ڈیٹ انسٹال نہیں ہو سکی۔ انٹرنیٹ چیک کریں اور دوبارہ کوشش کریں۔",
     lockedNeed: "پہلے سبق {n} پاس کریں: “{title}”۔ اسباق ایک کے بعد ایک کھلتے ہیں۔",
     lockedSoon: "سبق {n} “{title}” ابھی تیار ہو رہا ہے۔ اسباق ایک کے بعد ایک کھلتے ہیں۔",
     goToLesson: "سبق پر جائیں", solve: "حل کریں", checkSolution: "حل چیک کریں", resetCode: "کوڈ ری سیٹ کریں",
@@ -162,6 +172,7 @@
     act_quiz: "کوئز پاس کیا", act_check: "حل چیک کیا", act_endday: "آج کے لیے ختم کیا"
   };
   X.tg = {
+    updateLoading: "Версияи нав бор карда мешавад… Саҳифа худаш аз нав кушода мешавад.", updateFailed: "Навсозӣ насб нашуд. Интернетро санҷед ва бори дигар кӯшиш кунед.",
     lockedNeed: "Аввал дарси {n}-ро гузаред: «{title}». Дарсҳо пай дар пай кушода мешаванд.",
     lockedSoon: "Дарси {n} «{title}» ҳоло омода мешавад. Дарсҳо пай дар пай кушода мешаванд.",
     goToLesson: "Ба дарс гузаштан", solve: "Ҳал кардан", checkSolution: "Санҷидани ҳал", resetCode: "Барқарор кардани код",
@@ -178,6 +189,7 @@
     act_quiz: "Тест супорида шуд", act_check: "Ҳал санҷида шуд", act_endday: "Барои имрӯз анҷом ёфт"
   };
   X.uz = {
+    updateLoading: "Yangi versiya yuklanmoqda… Sahifa o‘zi qayta ochiladi.", updateFailed: "Yangilanishni o‘rnatib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.",
     lockedNeed: "Avval {n}-darsni o‘ting: “{title}”. Darslar ketma-ket ochiladi.",
     lockedSoon: "{n}-dars “{title}” hali tayyorlanmoqda. Darslar ketma-ket ochiladi.",
     goToLesson: "Darsga o‘tish", solve: "Yechish", checkSolution: "Yechimni tekshirish", resetCode: "Kodni tiklash",
@@ -194,6 +206,7 @@
     act_quiz: "Testdan o‘tildi", act_check: "Yechim tekshirildi", act_endday: "Bugungi mashg‘ulot yakunlandi"
   };
   X.kk = {
+    updateLoading: "Жаңа нұсқа жүктелуде… Бет өзі қайта ашылады.", updateFailed: "Жаңартуды орнату мүмкін болмады. Интернетті тексеріп, қайталап көріңіз.",
     lockedNeed: "Алдымен {n}-сабақты өтіңіз: «{title}». Сабақтар ретімен ашылады.",
     lockedSoon: "{n}-сабақ «{title}» әлі дайындалуда. Сабақтар ретімен ашылады.",
     goToLesson: "Сабаққа өту", solve: "Шешу", checkSolution: "Шешімді тексеру", resetCode: "Кодты қалпына келтіру",

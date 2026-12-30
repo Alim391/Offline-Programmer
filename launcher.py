@@ -7,6 +7,8 @@ What a normal launch does:
   3. starts the local server in the background and opens the browser;
   4. exits. The server stops by itself when no app page has been open for IDLE_SECONDS.
 
+The running server also downloads new versions from GitHub when the app page asks for it.
+
 Options:  --shortcut  create the desktop shortcut again
           --stop      stop the background server
 Only the Python standard library is used (Python 3.7+).
@@ -20,7 +22,10 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 import webbrowser
+import zipfile
 from pathlib import Path
 
 NAME = "Offline Programmer"
@@ -31,6 +36,10 @@ URL = "http://localhost:%d/" % PORT
 IDLE_SECONDS = 300
 API = "/__op/"
 HEADER = "X-Offline-Programmer"
+
+# New versions for people who installed the app from an archive: whatever is in the main branch.
+UPDATE_INFO = "https://raw.githubusercontent.com/alim391/offline-programmer/main/version.json"
+UPDATE_ZIP = "https://codeload.github.com/alim391/offline-programmer/zip/refs/heads/main"
 
 SRC = Path(__file__).resolve().parent
 HOME = Path.home() / ".offline-programmer"
@@ -104,9 +113,8 @@ def install():
         return
     print("Offline Programmer: копирую файлы приложения / copying app files...")
     stop_server()  # Windows cannot replace files of a running server
-    new, old = HOME / "app.new", HOME / "app.old"
-    for d in (new, old):
-        shutil.rmtree(d, ignore_errors=True)
+    new = HOME / "app.new"
+    shutil.rmtree(new, ignore_errors=True)
     new.mkdir(parents=True)
     for item in APP_ITEMS:
         # copyfile copies only the data, without the macOS "downloaded from the internet" mark
@@ -114,12 +122,96 @@ def install():
             shutil.copytree(SRC / item, new / item, copy_function=shutil.copyfile)
         else:
             shutil.copyfile(SRC / item, new / item)
-    if APP.exists():
-        APP.rename(old)
-    new.rename(APP)
-    shutil.rmtree(old, ignore_errors=True)
+    replace_app(new)
     state["source"] = mark
     write_state(state)
+
+
+def rename(a, b):
+    """On Windows a file that is being read blocks the rename for a moment, so try again."""
+    for attempt in range(20):
+        try:
+            return a.rename(b)
+        except PermissionError:
+            if attempt == 19:
+                raise
+            time.sleep(0.25)
+
+
+def replace_app(new):
+    """Put the complete folder `new` in place of the installed app; on failure keep the old one."""
+    old = HOME / "app.old"
+    shutil.rmtree(old, ignore_errors=True)
+    if APP.exists():
+        rename(APP, old)
+    try:
+        rename(new, APP)
+    except OSError:
+        if old.exists():
+            rename(old, APP)
+        raise
+    shutil.rmtree(old, ignore_errors=True)
+
+
+# ---------- updates from the internet ----------
+
+def download(url, target, seconds):
+    """Save url to the file target. Raises OSError when it does not work."""
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r, open(target, "wb") as f:
+            shutil.copyfileobj(r, f)
+        return
+    except urllib.error.HTTPError:
+        raise
+    except (OSError, http.client.HTTPException) as e:
+        # Python from python.org on macOS often has no root certificates; the system curl does.
+        curl = shutil.which("curl")
+        if not curl:
+            raise OSError(str(e))
+    options = {"creationflags": 0x08000000} if sys.platform == "win32" else {}  # CREATE_NO_WINDOW
+    code = subprocess.run([curl, "-fsSL", "--connect-timeout", "15", "--max-time", str(seconds), "-o", str(target), url],
+                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **options).returncode
+    if code:
+        raise OSError("curl: %d" % code)
+
+
+def check_update():
+    """Contents of the published version.json."""
+    target = HOME / "update.json"
+    try:
+        download(UPDATE_INFO, target, 30)
+        info = json.loads(target.read_text(encoding="utf-8"))
+        return {"version": str(info["version"]), "notes": str(info.get("notes", ""))}
+    finally:
+        if target.exists():
+            target.unlink()
+
+
+update_lock = threading.Lock()
+
+
+def install_update():
+    """Download the published version and install it. The running app changes only after everything is unpacked."""
+    with update_lock:
+        archive, folder, new = HOME / "update.zip", HOME / "update", HOME / "app.new"
+        try:
+            for d in (folder, new):
+                shutil.rmtree(d, ignore_errors=True)
+            download(UPDATE_ZIP, archive, 1800)
+            with zipfile.ZipFile(archive) as z:
+                z.extractall(folder)  # also checks the checksum of every file
+            root = next(d for d in folder.iterdir() if d.is_dir())  # GitHub puts everything into one folder
+            if version(root) > version(APP):  # another tab may have installed it already
+                new.mkdir()
+                for item in APP_ITEMS:
+                    rename(root / item, new / item)
+                replace_app(new)
+            return {"version": ".".join(map(str, version(APP)))}
+        finally:
+            for d in (folder, new):
+                shutil.rmtree(d, ignore_errors=True)
+            if archive.exists():
+                archive.unlink()
 
 
 # ---------- desktop shortcut ----------
@@ -255,10 +347,18 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if not self.path.startswith(API) or not self.headers.get(HEADER):
             self.send_error(404)
             return
-        self.send_response(200)
-        self.send_header("Content-Length", "2")
+        code, body = 200, b"ok"
+        action = {"check-update": check_update, "install-update": install_update}.get(self.path[len(API):])
+        if action:
+            try:
+                body = json.dumps(action()).encode("ascii")
+            except Exception as e:  # no internet, a broken download, no disk space
+                code, body = 502, json.dumps({"error": str(e)}).encode("ascii")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json" if action else "text/plain")
+        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(b"ok")
+        self.wfile.write(body)
         if self.path == API + "stop":
             threading.Thread(target=self.server.shutdown, daemon=True).start()
 

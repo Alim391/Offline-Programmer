@@ -2,13 +2,19 @@
 
     python3 tools/test_launcher.py
 """
+import http.client
+import http.server
+import io
+import json
 import os
 import plistlib
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.request
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,6 +93,65 @@ if sys.platform == "win32":
     run_start("--shortcut")
     assert link.exists()
     step("--shortcut restores it")
+launcher.stop_server()
+
+# Updates: a local copy of GitHub publishes a newer version, then a broken archive.
+def github(info, archive):
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            body = info if self.path == "/info" else archive
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+    s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=s.serve_forever, daemon=True).start()
+    launcher.UPDATE_INFO = "http://127.0.0.1:%d/info" % s.server_port
+    launcher.UPDATE_ZIP = "http://127.0.0.1:%d/zip" % s.server_port
+
+
+def ask(action):
+    c = http.client.HTTPConnection("localhost", launcher.PORT, timeout=60)
+    c.request("POST", launcher.API + action, headers={launcher.HEADER: "1"})
+    r = c.getresponse()
+    return r.status, json.loads(r.read())
+
+
+buf = io.BytesIO()
+with zipfile.ZipFile(buf, "w") as z:
+    for item in launcher.APP_ITEMS:
+        for f in ([p for p in (ROOT / item).rglob("*") if p.is_file()] if (ROOT / item).is_dir() else [ROOT / item]):
+            z.write(f, "repo-main/" + f.relative_to(ROOT).as_posix())
+info = json.dumps({"version": "99.0.0", "notes": "новое"}).encode("utf-8")
+good = io.BytesIO()
+with zipfile.ZipFile(buf) as a, zipfile.ZipFile(good, "w") as b:
+    for n in a.namelist():
+        b.writestr(n, info if n == "repo-main/version.json" else a.read(n))
+
+threading.Thread(target=launcher.serve, daemon=True).start()
+assert launcher.wait_for(True)
+before = launcher.version(launcher.APP)
+github(info, good.getvalue()[:-5000])
+assert ask("check-update") == (200, {"version": "99.0.0", "notes": "новое"})
+assert ask("install-update")[0] == 502
+assert launcher.version(launcher.APP) == before and (launcher.APP / "index.html").is_file()
+step("broken download leaves the old version")
+github(info, good.getvalue())
+assert ask("install-update") == (200, {"version": "99.0.0"})
+with urllib.request.urlopen(launcher.URL + "version.json") as r:
+    assert json.loads(r.read().decode("utf-8"))["version"] == "99.0.0"
+assert sorted(p.name for p in launcher.APP.iterdir()) == sorted(launcher.APP_ITEMS)
+assert not [p for p in launcher.HOME.iterdir() if p.name.startswith(("update", "app."))]
+step("update is downloaded and installed")
+launcher.install()
+assert launcher.version(launcher.APP) == (99, 0, 0)
+step("an older downloaded folder does not undo the update")
+launcher.UPDATE_INFO = "https://raw.githubusercontent.com/alim391/offline-programmer/main/version.json"
+assert ask("check-update")[0] == 200
+step("the real update address answers")
 launcher.stop_server()
 
 # The server must stop by itself when nobody uses it.

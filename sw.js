@@ -1,6 +1,6 @@
 // Service worker: keeps the whole app in a local cache so it works fully offline.
 // Bump CACHE_VERSION together with APP_VERSION (js/config.js) and version.json on every release.
-const CACHE_VERSION = "0.11.1";
+const CACHE_VERSION = "0.12.0";
 const CACHE = "op-cache-" + CACHE_VERSION;
 const ASSETS = [
   "./",
