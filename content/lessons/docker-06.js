@@ -141,8 +141,8 @@ addLessons("docker", [
       "label": "web видит только front, db — только back"
      },
      {
-      "check": "svc(\"api\").nets.slice().sort().join() === \"back,front\"",
-      "label": "api состоит в обеих сетях"
+      "check": "svc(\"web\").image === \"nginx:1.27-alpine\" && svc(\"api\").image === \"myapi:1.0\" && svc(\"db\").image === \"postgres:16-alpine\" && svc(\"api\").nets.slice().sort().join() === \"back,front\"",
+      "label": "api состоит в обеих сетях, образы указаны верно"
      },
      {
       "check": "\"front\" in y.networks && y.networks.back.internal === true",
@@ -397,15 +397,15 @@ addLessons("docker", [
     "method": "Условие service_completed_successfully ждёт, пока контейнер закончит работу с кодом 0. Если миграция упала, api не запустится.",
     "tests": [
      {
-      "check": "!!svc(\"db\").health && /pg_isready/.test(svc(\"db\").health.text)",
+      "check": "svc(\"db\").image === \"postgres:16-alpine\" && !!svc(\"db\").health && /pg_isready/.test(svc(\"db\").health.text)",
       "label": "db проверяет готовность через pg_isready"
      },
      {
-      "check": "/python3? migrate\\.py/.test(svc(\"migrate\").command) && svc(\"migrate\").dep(\"db\") === \"service_healthy\"",
+      "check": "!!svc(\"migrate\").build && /python3? migrate\\.py/.test(svc(\"migrate\").command) && svc(\"migrate\").dep(\"db\") === \"service_healthy\"",
       "label": "migrate выполняет миграцию после готовности базы"
      },
      {
-      "check": "svc(\"api\").dep(\"migrate\") === \"service_completed_successfully\"",
+      "check": "!!svc(\"api\").build && svc(\"api\").dep(\"migrate\") === \"service_completed_successfully\"",
       "label": "api ждёт успешного завершения migrate"
      }
     ]

@@ -401,11 +401,11 @@ addLessons("docker", [
       "label": "Этап base ставит библиотеки"
      },
      {
-      "check": "D.from.some(f => f.as === \"test\" && f.image === \"base\") && D.stage(\"test\").has(\"RUN\", /pytest/)",
+      "check": "D.from.some(f => f.as === \"test\" && f.image === \"base\") && D.stage(\"test\").copy(\".\", \".\") >= 0 && D.stage(\"test\").has(\"RUN\", /pytest/)",
       "label": "Этап test продолжает base и запускает pytest при сборке"
      },
      {
-      "check": "D.from[D.from.length - 1].as === \"prod\" && D.from[D.from.length - 1].image === \"base\" && /python3? app\\.py$/.test(D.last.words(\"CMD\"))",
+      "check": "D.from[D.from.length - 1].as === \"prod\" && D.from[D.from.length - 1].image === \"base\" && D.last.copy(\".\", \".\") >= 0 && /python3? app\\.py$/.test(D.last.words(\"CMD\"))",
       "label": "Последний этап prod продолжает base и запускает программу"
      }
     ]

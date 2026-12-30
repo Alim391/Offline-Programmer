@@ -932,19 +932,103 @@ addCatalogTranslations("en", {
   },
   "docker": {
     "title": "Docker",
-    "description": "Containers: package and run applications the same way on any computer."
+    "description": "Complete Docker course from zero to professional: containers, Dockerfile, Compose, networks, security, CI/CD, Kubernetes and a finished project on a server."
   },
   "dk-1": {
     "title": "What Docker and Containers Are"
   },
+  "dk-1-2": {
+    "title": "Installing and Setting Up Docker on Windows, macOS and Linux"
+  },
   "dk-2": {
     "title": "Images and Containers: Core Commands"
   },
+  "dk-2-2": {
+    "title": "docker run in Depth: Processes, Exit Codes, Restarts"
+  },
+  "dk-2-3": {
+    "title": "Debugging Containers: logs, exec, inspect, stats"
+  },
+  "dk-3-1": {
+    "title": "Your First Dockerfile: Building Your Own Image"
+  },
+  "dk-3-2": {
+    "title": "All Dockerfile Instructions"
+  },
+  "dk-3-3": {
+    "title": "CMD and ENTRYPOINT: How a Container Starts"
+  },
+  "dk-3-4": {
+    "title": "Layers, Build Cache and .dockerignore"
+  },
+  "dk-3-5": {
+    "title": "Multi-Stage Builds"
+  },
+  "dk-3-6": {
+    "title": "Base Images and Reducing Image Size"
+  },
+  "dk-4-1": {
+    "title": "Data: Volumes, Bind Mounts and tmpfs"
+  },
+  "dk-4-2": {
+    "title": "Databases in Containers, Permissions and Backups"
+  },
+  "dk-5-1": {
+    "title": "Docker Networks: How Containers Communicate"
+  },
+  "dk-5-2": {
+    "title": "Networks in Depth: host, none, macvlan, Diagnostics"
+  },
   "docker-142-1": {
-    "title": "Docker — Part 1"
+    "title": "Review: Images, Containers, Dockerfile and Volumes"
+  },
+  "dk-6-1": {
+    "title": "Docker Compose: Several Containers in One File"
+  },
+  "dk-6-2": {
+    "title": "Compose: Variables, Startup Order, Health Checks"
+  },
+  "dk-6-3": {
+    "title": "Compose for Development and for the Server"
+  },
+  "dk-7-1": {
+    "title": "Registries: Docker Hub, GHCR and Your Own Registry"
+  },
+  "dk-7-2": {
+    "title": "BuildKit and buildx: Fast Builds for Any Processor"
+  },
+  "dk-8-1": {
+    "title": "Packaging Applications: FastAPI, Node.js, React, Django"
+  },
+  "dk-8-2": {
+    "title": "Nginx and HTTPS: Several Sites on One Server"
+  },
+  "dk-9-1": {
+    "title": "Container Security"
+  },
+  "dk-9-2": {
+    "title": "Resources, Logs and Monitoring"
   },
   "docker-142-2": {
-    "title": "Docker — Part 2"
+    "title": "Review: Networks, Compose, Registries, Security, Optimization"
+  },
+  "dk-10-1": {
+    "title": "CI/CD: Building and Testing Images Automatically"
+  },
+  "dk-10-2": {
+    "title": "Deploying to a Server: Updates, Rollbacks, Backups"
+  },
+  "dk-10-3": {
+    "title": "Orchestration: Docker Swarm and Kubernetes"
+  },
+  "dk-10-4": {
+    "title": "How Docker Works Inside"
+  },
+  "dk-10-5": {
+    "title": "Troubleshooting Hard Problems and Interview Questions"
+  },
+  "dk-10-6": {
+    "title": "Final Project: A Notes Service from Dockerfile to Server"
   },
   "devops": {
     "title": "DevOps and Deployment",

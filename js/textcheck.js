@@ -168,7 +168,7 @@
         line += (L[i] || "").trim();
       }
       const here = line.match(/<<-?\s*["']?(\w+)["']?/); let body = "";
-      if (here) { i++; while (i < L.length && L[i].trim() !== here[1]) body += L[i++] + "\n"; }
+      if (here) { i++; while (i < L.length && L[i].trim() !== here[1]) body += L[i++] + "\n"; if (i >= L.length) throw new Error("Нет завершающей строки " + here[1]); }
       const m = line.trim().match(/^([A-Za-z]+)(?:\s+([\s\S]*))?$/);
       if (!m) throw new Error("Непонятная строка: " + line.trim());
       const op = m[1].toUpperCase(); let arg = (m[2] || "").replace(/\s+/g, " ").trim(); const flags = [];
@@ -224,10 +224,29 @@
     steps.forEach((s) => { if (s.op === "FROM") { cur = []; stages.push(cur); } if (cur) cur.push(s); });
     D.from = stages.map((l) => { const s = l[0], p = s.arg.split(" "); return { image: p[0], as: /^as$/i.test(p[1] || "") ? p[2] : undefined, platform: s.flag("platform") }; });
     if (!D.from.length) throw new Error("Нет инструкции FROM");
+    lintStages(stages, D.from);
     D.stages = stages.map(view);
     D.stage = (n) => D.stages[typeof n === "number" ? n : D.from.findIndex((f) => f.as === n)] || view([]);
     D.last = D.stages[D.stages.length - 1];
     return D;
+  }
+
+  // Mistakes with which a real build (or start) fails, whatever the task asks for.
+  function lintStages(stages, from) {
+    const SYSTEM_USERS = /^(\d+|root|nobody|node|nginx|nonroot|postgres|redis|www-data|daemon|caddy|\$.*)$/;
+    stages.forEach((list, n) => {
+      const own = from[n].as, parent = from.slice(0, n).some((f) => f.as && f.as === from[n].image);
+      let copied = parent, user = parent;
+      list.forEach((s) => {
+        const src = s.flag("from");
+        if ((s.op === "COPY" || s.op === "ADD") && src !== undefined && own && src === own) throw new Error("Этап " + own + " копирует файлы сам у себя: не хватает нового FROM");
+        if (s.op === "COPY" || s.op === "ADD") copied = true;
+        if (s.op !== "RUN") { if (s.op === "USER" && !user && !SYSTEM_USERS.test(s.arg.split(":")[0])) throw new Error("Пользователь " + s.arg + " не создан: нужна команда useradd или adduser"); return; }
+        const text = [s.arg, s.flag("mount") || "", s.raw || ""].join(" ");
+        if (/useradd|adduser|\/etc\/passwd/.test(text)) user = true;
+        if (!copied && !/type=bind/.test(text) && /pip3? install[^&|;]*(-r|--requirement)|\bnpm (ci|run build)\b|\bgo build\b/.test(text)) throw new Error("Файлы для этой команды ещё не скопированы в этап: " + s.arg);
+      });
+    });
   }
 
   // ---------- YAML ----------
@@ -275,10 +294,19 @@
       S.order = (...i) => i.every((x, k) => x >= 0 && (!k || x > i[k - 1]));
     }
     if (lang === "dockerfile") S.D = dockerfile(code);
+    if (lang === "text" && /^\s*(server|location|http|upstream)\b[^\n]*\{/m.test(code)) {
+      const n = (re) => (lines.join("\n").match(re) || []).length;
+      if (n(/\{/g) !== n(/\}/g)) throw new Error("Число открывающих и закрывающих фигурных скобок не совпадает");
+    }
     if (lang === "yaml") {
       if (/^\s*\t/m.test(code)) throw new Error("В YAML нельзя делать отступы табуляцией, нужны пробелы");
       S.docs = loadYaml(code).filter((d) => d != null); S.y = S.docs[0] || {};
       if (typeof S.y !== "object") throw new Error("Это пока не YAML-структура вида «ключ: значение»");
+      S.docs.forEach((d) => { if (d.kind && d.metadata && !d.apiVersion) throw new Error("У объекта " + d.kind + " не указан apiVersion"); });
+      if (S.y.jobs) {
+        if (!("on" in S.y)) throw new Error("Не указано, когда запускать: нет ключа on");
+        Object.entries(S.y.jobs || {}).forEach(([k, j]) => { if (!j || (!j["runs-on"] && !j.uses)) throw new Error("У задачи " + k + " нет runs-on"); });
+      }
       S.svc = (n) => service(S.y, n);
       S.kind = (k, n) => S.docs.find((d) => d.kind === k && (!n || (d.metadata || {}).name === n)) || {};
     }

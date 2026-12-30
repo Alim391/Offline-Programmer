@@ -917,11 +917,11 @@ addLessons("docker", [
     "method": "Библиотеки ставятся в отдельном этапе и копируются готовой папкой. Код копируется последним, чтобы его изменение не сбрасывало кеш.",
     "tests": [
      {
-      "check": "/AS\\s+build/i.test(code) && has(/venv\\/bin\\/pip\\d?\\s+install[^\\n]*requirements\\.txt/)",
+      "check": "has(/-m\\s+venv\\s+\\/venv/) && /AS\\s+build/i.test(code) && has(/venv\\/bin\\/pip\\d?\\s+install[^\\n]*requirements\\.txt/)",
       "label": "Библиотеки ставятся в этапе build"
      },
      {
-      "check": "has(/COPY\\s+(--\\S+\\s+)*--from=build\\s+(--\\S+\\s+)*\\/venv\\/?\\s+\\/venv\\/?/i) && [\"app\", \"10001\"].includes(D.last.user) && has(/useradd|adduser/)",
+      "check": "has(/COPY\\s+(--\\S+\\s+)*--from=build\\s+(--\\S+\\s+)*\\/venv\\/?\\s+\\/venv\\/?/i) && [\"app\", \"10001\"].includes(D.last.user) && D.last.at(\"COPY\", /app\\/main\\.py/) >= 0",
       "label": "Итоговый этап берёт готовую папку /venv и работает не от root"
      },
      {
@@ -988,8 +988,8 @@ addLessons("docker", [
       "label": "Секрет объявлен и подключён"
      },
      {
-      "check": "svc(\"db\").vol(\"pgdata\", \"/var/lib/postgresql/data\") && \"pgdata\" in y.volumes",
-      "label": "Данные лежат в томе pgdata"
+      "check": "svc(\"db\").image === \"postgres:16-alpine\" && svc(\"db\").env(\"POSTGRES_USER\") === \"notes\" && svc(\"db\").vol(\"pgdata\", \"/var/lib/postgresql/data\") && \"pgdata\" in y.volumes",
+      "label": "Данные лежат в томе pgdata, образ и пользователь верные"
      }
     ]
    },

@@ -74,7 +74,7 @@ addLessons("docker", [
     "method": "nginx читает все файлы из conf.d, а default.conf заменяет стандартную настройку. Файл nginx.conf берётся с компьютера, сайт — из первого этапа.",
     "tests": [
      {
-      "check": "D.from[0].as === \"build\" && D.from[0].image === \"node:22-alpine\" && D.stage(\"build\").has(\"RUN\", /npm run build/)",
+      "check": "D.from[0].as === \"build\" && D.from[0].image === \"node:22-alpine\" && D.stage(\"build\").has(\"RUN\", /npm ci/) && D.stage(\"build\").has(\"RUN\", /npm run build/)",
       "label": "Сайт собирается в этапе build"
      },
      {

@@ -932,19 +932,103 @@ addCatalogTranslations("zh", {
   },
   "docker": {
     "title": "Docker",
-    "description": "容器：打包应用，让它在任何电脑上都以相同方式运行。"
+    "description": "从零到专业的完整 Docker 课程：容器、Dockerfile、Compose、网络、安全、CI/CD、Kubernetes，以及部署在服务器上的完整项目。"
   },
   "dk-1": {
     "title": "什么是 Docker 与容器"
   },
+  "dk-1-2": {
+    "title": "在 Windows、macOS 和 Linux 上安装与配置 Docker"
+  },
   "dk-2": {
     "title": "镜像与容器：基本命令"
   },
+  "dk-2-2": {
+    "title": "深入 docker run：进程、退出码、重启"
+  },
+  "dk-2-3": {
+    "title": "调试容器：logs、exec、inspect、stats"
+  },
+  "dk-3-1": {
+    "title": "第一个 Dockerfile：构建自己的镜像"
+  },
+  "dk-3-2": {
+    "title": "Dockerfile 的全部指令"
+  },
+  "dk-3-3": {
+    "title": "CMD 与 ENTRYPOINT：容器如何启动"
+  },
+  "dk-3-4": {
+    "title": "镜像层、构建缓存与 .dockerignore"
+  },
+  "dk-3-5": {
+    "title": "多阶段构建（multi-stage）"
+  },
+  "dk-3-6": {
+    "title": "基础镜像与减小体积"
+  },
+  "dk-4-1": {
+    "title": "数据：卷、bind mount 与 tmpfs"
+  },
+  "dk-4-2": {
+    "title": "容器中的数据库、权限与备份"
+  },
+  "dk-5-1": {
+    "title": "Docker 网络：容器之间如何通信"
+  },
+  "dk-5-2": {
+    "title": "深入网络：host、none、macvlan、诊断"
+  },
   "docker-142-1": {
-    "title": "Docker（第 1 部分）"
+    "title": "复习：镜像、容器、Dockerfile 与卷"
+  },
+  "dk-6-1": {
+    "title": "Docker Compose：用一个文件管理多个容器"
+  },
+  "dk-6-2": {
+    "title": "Compose：变量、启动顺序、健康检查"
+  },
+  "dk-6-3": {
+    "title": "用于开发和服务器的 Compose"
+  },
+  "dk-7-1": {
+    "title": "镜像仓库：Docker Hub、GHCR 与自建仓库"
+  },
+  "dk-7-2": {
+    "title": "BuildKit 与 buildx：为任何处理器快速构建"
+  },
+  "dk-8-1": {
+    "title": "打包应用：FastAPI、Node.js、React、Django"
+  },
+  "dk-8-2": {
+    "title": "Nginx 与 HTTPS：一台服务器上的多个网站"
+  },
+  "dk-9-1": {
+    "title": "容器安全"
+  },
+  "dk-9-2": {
+    "title": "资源、日志与监控"
   },
   "docker-142-2": {
-    "title": "Docker（第 2 部分）"
+    "title": "复习：网络、Compose、镜像仓库、安全、优化"
+  },
+  "dk-10-1": {
+    "title": "CI/CD：自动构建和检查镜像"
+  },
+  "dk-10-2": {
+    "title": "部署到服务器：更新、回滚、备份"
+  },
+  "dk-10-3": {
+    "title": "编排：Docker Swarm 与 Kubernetes"
+  },
+  "dk-10-4": {
+    "title": "Docker 的内部原理"
+  },
+  "dk-10-5": {
+    "title": "疑难问题诊断与面试题"
+  },
+  "dk-10-6": {
+    "title": "最终项目：笔记服务，从 Dockerfile 到服务器"
   },
   "devops": {
     "title": "DevOps 与部署",
