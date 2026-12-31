@@ -1,0 +1,126 @@
+# Форматы данных: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## fm-1-1 | Зачем нужны форматы данных: текст, байты, кодировки
+- Текстовые и двоичные форматы
+- Кодировки UTF-8
+- BOM
+- Перевод строки
+- Сериализация и десериализация
+- Как выбрать формат
+## fm-2-1 | JSON: синтаксис и чтение
+- JSON Syntax
+- Типы JSON и Python
+- `json.loads()`
+- `json.load()`
+- JSON Decoding
+- Ошибки разбора
+- Вложенные JSON-объекты
+## fm-2-2 | JSON: запись и красивый вывод
+- `json.dumps()`
+- `json.dump()`
+- JSON Encoding
+- `ensure_ascii`, `indent`, `sort_keys`
+- JSON Serialization
+- Даты и свои классы
+- Точность чисел
+## fm-2-3 | JSON: обработка сложных данных
+- Обход вложенных структур
+- Поиск и изменение
+- Объединение документов
+- JSON Deserialization в dataclass
+- Обработка JSON
+- JSON Pointer
+## fm-2-4 | JSON Schema и большие файлы
+- JSON Schema
+- Проверка типов и обязательных полей
+- Работа с большими JSON-файлами
+- JSON Lines
+- Потоковое чтение
+## fm-3-1 | CSV: чтение
+- CSV Syntax
+- `csv.reader()`
+- `csv.DictReader()`
+- Headers
+- Delimiters
+- Quoting
+- CSV Encoding
+!intermediate
+## fm-3-2 | CSV: запись, проверка и большие файлы
+- `csv.writer()`
+- `csv.DictWriter()`
+- CSV Validation
+- Обработка больших CSV
+- Диалекты
+- CSV и Excel
+- CSV-инъекция
+## fm-4-1 | XML: структура и чтение
+- XML Structure
+- XML Elements
+- XML Attributes
+- XML Parsing
+- `xml.etree.ElementTree`
+- Поиск элементов
+## fm-4-2 | XML: запись, пространства имён, XPath
+- XML Serialization
+- XML Namespaces
+- XPath
+- XSLT
+- Создание и изменение документа
+## fm-4-3 | XML: dom, sax и безопасность
+- `xml.dom`
+- `xml.sax`
+- `iterparse`
+- Большие XML
+- Опасности внешних сущностей
+## fm-5-1 | YAML
+- YAML Syntax
+- YAML Parsing
+- YAML Serialization
+- `safe_load()`
+- `safe_dump()`
+- YAML Validation
+- Ловушки YAML
+- Якоря
+## fm-5-2 | Конфигурации: TOML, INI, .env
+- TOML
+- `tomllib`
+- INI
+- `configparser`
+- Файлы .env
+- Работа с конфигурациями
+- Порядок источников настроек
+!advanced
+## fm-6-1 | HTML и Markdown как данные
+- HTML
+- `html.parser`
+- Экранирование
+- Markdown
+- Преобразование Markdown в HTML
+## fm-6-2 | Двоичные данные: байты, struct, Base64
+- `bytes` и `bytearray`
+- Порядок байтов
+- `struct`
+- Base64
+- Контрольная сумма
+- Сжатие gzip
+## fm-6-3 | Двоичные форматы: Protocol Buffers, MessagePack, BSON, Avro
+- Protocol Buffers
+- Varint
+- MessagePack
+- BSON
+- Avro
+- Схемы и совместимость
+## fm-6-4 | Форматы для аналитики: Parquet и ORC
+- Строки и столбцы
+- Parquet
+- ORC
+- Кодирование словарём и повторами
+- Партиции
+- Сравнение форматов
+## fm-7-1 | Итоговый проект: конвертер форматов
+- Единая модель данных
+- Чтение CSV, JSON, XML
+- Проверка
+- Запись
+- Обработка ошибок
+- Отчёт

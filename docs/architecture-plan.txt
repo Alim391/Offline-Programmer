@@ -1,0 +1,187 @@
+# Архитектура и System Design: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## ar-1-1 | Что такое архитектура и требования
+- Software Architecture
+- Requirements Analysis
+- Functional Requirements
+- Non-Functional Requirements
+- Компромиссы
+- Запись решений ADR
+## ar-1-2 | Модули, связность и зацепление
+- Module Design
+- Component Design
+- Interface Design
+- Dependency Management
+- Cohesion и Coupling
+- SOLID
+## ar-1-3 | Внедрение зависимостей
+- Dependency Injection
+- Inversion of Control
+- Протоколы
+- Точка сборки
+- Тестируемость
+## ar-1-4 | Слои и поток данных
+- Layered Architecture
+- Data Flow
+- Error Handling Strategy
+- Configuration Management
+- Maintainability
+- Extensibility
+!intermediate
+## ar-2-1 | Порождающие паттерны
+- Singleton
+- Factory
+- Abstract Factory
+- Builder
+- Prototype
+## ar-2-2 | Структурные паттерны
+- Adapter
+- Bridge
+- Composite
+- Decorator
+- Facade
+- Flyweight
+- Proxy
+## ar-2-3 | Поведенческие паттерны: часть 1
+- Chain of Responsibility
+- Command
+- Interpreter
+- Iterator
+- Mediator
+- Memento
+## ar-2-4 | Поведенческие паттерны: часть 2
+- Observer
+- State
+- Strategy
+- Template Method
+- Visitor
+## ar-2-5 | Repository, Unit of Work и сервисный слой
+- Repository
+- Unit of Work
+- Сервисный слой
+- DTO
+- Транзакционная граница
+## ar-3-1 | Монолит, модульный монолит, микросервисы
+- Architectural Patterns
+- Monolithic Architecture
+- Modular Monolith
+- Microservices
+- Service-Oriented Architecture
+- Serverless Architecture
+## ar-3-2 | Гексагональная, чистая и луковая архитектура
+- Hexagonal Architecture
+- Clean Architecture
+- Onion Architecture
+- Ports and Adapters
+- Правило зависимостей
+## ar-3-3 | Предметно-ориентированное проектирование
+- Domain-Driven Design
+- Единый язык
+- Сущности и объекты-значения
+- Агрегаты
+- Ограниченный контекст
+!advanced
+## ar-3-4 | События, CQRS и Event Sourcing
+- Event-Driven Architecture
+- CQRS
+- Event Sourcing
+- Проекции
+- Outbox
+## ar-4-1 | Кэширование: основы
+- Caching Fundamentals
+- In-Memory Caching
+- Application Caching
+- Database Caching
+- HTTP Caching
+- `functools.lru_cache`
+- `functools.cache`
+- TTL
+- Cache Expiration
+## ar-4-2 | Кэширование: стратегии и сброс
+- LRU Cache
+- LFU Cache
+- Cache Invalidation
+- Cache-Aside
+- Read-Through
+- Write-Through
+- Write-Behind
+- Redis
+- Memcached
+- Лавина запросов
+## ar-4-3 | Очереди сообщений
+- Message Queues
+- Producers
+- Consumers
+- Brokers
+- Message Acknowledgment
+- Message Persistence
+- Dead Letter Queues
+- RabbitMQ
+## ar-4-4 | Потоки событий: Kafka и другие
+- Event Streaming
+- Apache Kafka
+- Redis Streams
+- Apache Pulsar
+- MQTT
+- NATS
+- Партиции и группы
+## ar-4-5 | Фоновые задачи
+- Task Queues
+- Background Jobs
+- Celery
+- Celery Workers
+- Celery Beat
+- Dramatiq
+- RQ
+- RQ Workers
+- APScheduler
+- Task Scheduling
+- Periodic Tasks
+- Scheduled Tasks
+- Job Retries
+- Job Monitoring
+- Task Results
+- Task States
+## ar-5-1 | Масштабирование: балансировка, реплики, шарды
+- System Design
+- Scalability
+- Horizontal Scaling
+- Vertical Scaling
+- Load Balancing
+- Reverse Proxy
+- Database Replication
+- Database Sharding
+- Согласованное хеширование
+## ar-5-2 | Распределённые системы и CAP
+- Distributed Systems
+- CAP Theorem
+- Consistency
+- Availability
+- Partition Tolerance
+- Distributed Transactions
+- Сага
+- Idempotency
+## ar-5-3 | Надёжность: повторы, предохранитель, изоляция
+- Reliability
+- Fault Tolerance
+- High Availability
+- Disaster Recovery
+- Rate Limiting
+- Circuit Breaker
+- Retry Pattern
+- Bulkhead Pattern
+## ar-5-4 | System Design на собеседовании: сервис коротких ссылок
+- Уточнение требований
+- Оценка нагрузки
+- Схема
+- Хранение
+- Узкие места
+- Развитие
+## ar-6-1 | Итоговый проект: архитектура доставки еды
+- Контексты
+- Модули
+- События
+- Данные
+- Сбои
+- Решения ADR
+- План роста

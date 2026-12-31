@@ -7,13 +7,43 @@
 //   @@TASK                 statement follows; optional "@@LANG x" line right after (default: html; docker course: bash)
 //   @@STARTER / @@SOLUTION / @@METHOD
 //   @@TESTS                one per line:  label :: JS check        (html, bash, dockerfile, yaml, text)
+//   @@CASES                python / javascript / sql: three inputs (for sql: setup scripts) separated by a line "---".
+//                          The expected output is computed by running @@SOLUTION. Write it by hand after a line "=>"
+//                          to have it compared with the real output. "(пусто)" means no input.
 //   @@NOCHECK              task without auto-check
 //   @@QUIZ                 blocks separated by a blank line: "? question", "+ right", "- wrong" x3, "! explanation"
 const fs = require("fs");
+const { spawnSync } = require("child_process");
 const [course, out, ...srcs] = process.argv.slice(2);
 const lessons = [];
 let seed = 7;
-const DEFAULT_LANG = course === "docker" ? "bash" : "html";
+const DEFAULT_LANG = { docker: "bash", html: "html", git: "bash", mysql: "sql", postgresql: "sql", databases: "sql", javascript: "javascript" }[course] || "python";
+const PY = "import builtins,sys\ndef _i(p=''):\n    l=sys.stdin.readline()\n    if l=='': raise EOFError('EOF')\n    return l.rstrip('\\n')\nbuiltins.input=_i\n";
+const SQL = "import sqlite3,sys,json\nd=json.load(sys.stdin)\nc=sqlite3.connect(':memory:')\nc.executescript(d['s'])\nrows=None\nb=''\nfor ch in d['q']+'\\n;':\n    b+=ch\n    if ch==';' and sqlite3.complete_statement(b):\n        q,b=b,''\n        if not q.strip(' \\n;'): continue\n        cur=c.execute(q)\n        r=cur.fetchall() if cur.description else None\n        if r: rows=r\nprint('\\n'.join('|'.join('NULL' if v is None else str(v) for v in r) for r in rows or []))\n";
+const JS = "const L=require('fs').readFileSync(0,'utf8'),a=L.split('\\n');let p=0;const o=console.log.bind(console),f=v=>typeof v==='string'?v:JSON.stringify(v);const c={log:(...x)=>o(x.map(f).join(' '))};c.error=c.warn=c.info=c.log;new Function('console','prompt','input','\"use strict\";return(async()=>{\\n'+process.argv[1]+'\\n})()')(c,()=>p<a.length?a[p++]:null,L)";
+function runCase(lang, code, input) {
+  const r = lang === "sql" ? spawnSync("python3", ["-I", "-c", SQL], { input: JSON.stringify({ s: input, q: code }), encoding: "utf8", timeout: 10000 })
+    : lang === "javascript" ? spawnSync("node", ["-e", JS, code], { input, encoding: "utf8", timeout: 10000 })
+    : spawnSync("python3", ["-I", "-c", PY + "exec(compile(" + "sys.argv[1]" + ",'<exec>','exec'),{'__name__':'__main__'})", code], { input, encoding: "utf8", timeout: 10000, cwd: require("os").tmpdir() });
+  if (r.status !== 0) throw new Error((r.stderr || String(r.error)).trim().split("\n").slice(-3).join("\n"));
+  return r.stdout.replace(/\s+$/, "");
+}
+let problems = 0;
+function cases(id, n, task) {
+  const seen = new Set();
+  task.tests = task.cases.split(/\n---\n/).map((c) => {
+    let [input, want] = c.split(/\n=>\n/); input = input.replace(/^\n+|\s+$/g, ""); if (input === "(пусто)") input = "";
+    let expected = "";
+    try { expected = runCase(task.lang, task.solution, input); } catch (e) { problems++; console.log(`✗ ${id} task ${n}: ${e.message}`); }
+    if (want !== undefined && want.trim() !== expected.trim()) { problems++; console.log(`✗ ${id} task ${n}: по условию ${JSON.stringify(want)}, решение вывело ${JSON.stringify(expected)}`); }
+    if (process.env.SHOW) console.log(`${id} #${n} ${JSON.stringify(input).slice(0, 200)} => ${JSON.stringify(expected)}`);
+    seen.add(expected);
+    return task.lang === "sql" ? { setup: input, expected } : { input, expected };
+  });
+  if (task.tests.length !== 3) { problems++; console.log(`✗ ${id} task ${n}: нужно 3 примера, есть ${task.tests.length}`); }
+  if (seen.size === 1) { problems++; console.log(`✗ ${id} task ${n}: все три ответа одинаковые`); }
+  delete task.cases;
+}
 const rnd = (n) => (seed = (seed * 1103515245 + 12345) % 2147483648) % 997 % n;
 for (const f of srcs) {
   let l = null, task = null, key = null, buf = [];
@@ -46,5 +76,7 @@ for (const f of srcs) {
   }
   flush();
 }
+lessons.forEach((l) => l.tasks.forEach((t, i) => { if (t.cases !== undefined) cases(l.id, i + 1, t); }));
 fs.writeFileSync(out, `addLessons(${JSON.stringify(course)}, ${JSON.stringify(lessons, null, 1)});\n`);
 console.log(`${out}: ${lessons.map((l) => `${l.id} (${l.body.length})`).join(", ")}`);
+if (problems) process.exit(1);

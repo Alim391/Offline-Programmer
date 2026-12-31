@@ -1,0 +1,112 @@
+# Flask: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## fl-1-1 | Установка Flask и первое приложение
+- Установка Flask
+- Виртуальное окружение
+- Flask Application
+- Режим отладки
+- Структура проекта
+- Как Flask обрабатывает запрос
+## fl-1-2 | Маршруты и URL
+- Flask Routes
+- URL Routing
+- Переменные в пути
+- Конвертеры
+- `url_for`
+- Ошибка 404
+## fl-1-3 | Запрос и ответ
+- HTTP Methods
+- Request
+- Response
+- Параметры запроса
+- JSON
+- `redirect` и `abort`
+- Заголовки
+## fl-1-4 | Шаблоны Jinja2
+- Templates
+- Jinja2
+- Переменные и фильтры
+- Условия и циклы
+- Наследование
+- Экранирование
+## fl-1-5 | Статические файлы и формы
+- Static Files
+- Forms
+- Form Validation
+- POST — redirect — GET
+- Flash-сообщения
+- Загрузка файлов
+!intermediate
+## fl-2-1 | Flask-WTF и защита форм
+- Flask-WTF
+- Валидаторы
+- CSRF
+- Свой валидатор
+- Вывод ошибок
+## fl-2-2 | Cookies и сессии
+- Cookies
+- Sessions
+- Секретный ключ
+- Срок жизни
+- Безопасные cookie
+## fl-2-3 | База данных: Flask-SQLAlchemy
+- Flask Extensions
+- Flask SQLAlchemy
+- Модели
+- CRUD
+- Связи
+- Запросы
+- Проблема N+1
+## fl-2-4 | Миграции и структура: Blueprints, фабрика, конфигурация
+- Flask-Migrate
+- Flask Blueprints
+- Фабрика приложения
+- Flask Configuration
+- Контекст приложения
+## fl-2-5 | Вход пользователей: Flask-Login
+- Flask Login
+- Хеширование пароля
+- `login_required`
+- Роли
+- Восстановление пароля
+!advanced
+## fl-3-1 | REST API на Flask
+- Flask REST API
+- Ресурсы
+- Проверка JSON
+- Ошибки в JSON
+- Пагинация
+- Токены
+## fl-3-2 | Middleware, обработчики ошибок, журнал
+- `before_request` и `after_request`
+- `errorhandler`
+- Logging
+- WSGI изнутри
+- Свой декоратор
+## fl-3-3 | Тестирование Flask
+- Flask Testing
+- Тестовый клиент
+- Фикстуры
+- Тестовая база
+- Тест входа
+## fl-3-4 | Кеш, фоновые задачи, безопасность
+- Flask-Caching
+- Celery
+- Ограничение запросов
+- Заголовки безопасности
+- Частые уязвимости
+## fl-3-5 | Развёртывание Flask
+- Flask Deployment
+- Gunicorn
+- Nginx
+- Docker
+- Переменные окружения
+- Проверка здоровья
+## fl-4-1 | Итоговый проект: сервис коротких ссылок
+- Требования
+- Модель
+- Генерация кода
+- API
+- Статистика
+- Тесты
+- Запуск

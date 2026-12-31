@@ -1,0 +1,207 @@
+# DevOps и развёртывание: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## do-1-1 | Linux: устройство, файлы, навигация
+- Linux Architecture
+- Linux Distributions
+- Ubuntu
+- Debian
+- Filesystem
+- Directories
+- Команды навигации
+- Справка
+## do-1-2 | Файлы и текст в терминале
+- Shell
+- `cat`, `less`, `head`, `tail`
+- `grep`
+- `sed` и `awk`
+- `find`
+- Конвейер
+- Перенаправление
+## do-1-3 | Пользователи, группы и права
+- Users
+- Groups
+- File Permissions
+- `chmod`
+- `chown`
+- `sudo`
+- umask
+## do-1-4 | Процессы, службы и systemd
+- Processes
+- Сигналы
+- Services
+- Systemd
+- Файл службы
+- `journalctl`
+- Logs
+## do-1-5 | Bash-скрипты и переменные окружения
+- Bash
+- Environment Variables
+- Условия и циклы
+- Функции
+- Коды выхода
+- `set -euo pipefail`
+- Cron
+## do-1-6 | Пакеты, SSH и передача файлов
+- Package Managers
+- APT
+- DNF
+- YUM
+- SSH
+- SSH-ключи
+- SCP
+- SFTP
+- rsync
+!intermediate
+## do-2-1 | Сервер с нуля: от VPS до защиты
+- VPS
+- Dedicated Servers
+- Cloud Servers
+- SSH Access
+- Server Configuration
+- Firewall
+- UFW
+- Обновления
+## do-2-2 | Nginx и Apache
+- Nginx
+- Apache
+- Reverse Proxy
+- Виртуальные хосты
+- Static Files
+- Балансировка
+- Проверка конфигурации
+## do-2-3 | Домены, DNS и HTTPS
+- Domain Configuration
+- DNS Records
+- A Records
+- AAAA Records
+- CNAME
+- MX Records
+- TXT Records
+- SSL Certificates
+- Let's Encrypt
+- SSL/TLS
+## do-3-1 | Logging в Python: основы
+- Logging Basics
+- Logger
+- Log Levels
+- DEBUG
+- INFO
+- WARNING
+- ERROR
+- CRITICAL
+- `basicConfig()`
+- `getLogger()`
+- Exception Logging
+## do-3-2 | Logging: обработчики, формат, JSON
+- Handler
+- Formatter
+- Filter
+- `StreamHandler`
+- `FileHandler`
+- `RotatingFileHandler`
+- `TimedRotatingFileHandler`
+- Logging Configuration
+- Structured Logging
+- JSON Logging
+- Centralized Logging
+## do-3-3 | Мониторинг и метрики
+- Application Monitoring
+- Performance Monitoring
+- Metrics
+- Prometheus
+- Grafana
+- PromQL
+- Health Checks
+- Uptime Monitoring
+- Alerting
+- SLI и SLO
+## do-3-4 | Ошибки и трассировка
+- Error Tracking
+- Sentry
+- Tracing
+- Distributed Tracing
+- OpenTelemetry
+- Разбор инцидента
+!advanced
+## do-4-1 | Развёртывание Python-приложения
+- Application Deployment
+- Production Environment
+- Development Environment
+- Staging Environment
+- Secrets Management
+- WSGI
+- ASGI
+- Gunicorn
+- Uvicorn
+- Hypercorn
+- Process Management
+- Systemd Services
+## do-4-2 | База, миграции, копии, обновление без простоя
+- Database Deployment
+- Database Migrations
+- Backups
+- Zero-Downtime Deployment
+- Docker Deployment
+- Восстановление
+## do-4-3 | CI/CD: сборка и тесты
+- Continuous Integration
+- Build Pipelines
+- Test Pipelines
+- Automated Testing
+- GitHub Actions
+- GitLab CI/CD
+- Jenkins
+## do-4-4 | CI/CD: доставка и стратегии выпуска
+- Continuous Delivery
+- Continuous Deployment
+- Deployment Pipelines
+- Automated Deployment
+- Release Management
+- Rollbacks
+- Deployment Strategies
+- Blue-Green Deployment
+- Canary Deployment
+## do-5-1 | Облака: основы и AWS
+- Cloud Computing
+- AWS
+- Google Cloud
+- Microsoft Azure
+- DigitalOcean
+- Hetzner
+- Cloudflare
+- AWS EC2
+- AWS S3
+- Cloud Storage
+- AWS RDS
+- Стоимость
+## do-5-2 | Serverless, очереди и контейнеры в облаке
+- Serverless
+- AWS Lambda
+- Cloud Functions
+- AWS SQS
+- AWS SNS
+- AWS ECS
+- AWS EKS
+## do-5-3 | Инфраструктура как код: Terraform и Ansible
+- Infrastructure as Code
+- Terraform
+- План и состояние
+- Модули
+- Ansible
+- Идемпотентность
+## do-5-4 | Kubernetes на практике
+- Kubernetes
+- Pod, Deployment, Service
+- Ingress
+- ConfigMap и Secret
+- Пробы
+- Масштабирование
+- Helm
+## do-6-1 | Итоговый проект: приложение в продакшене
+- Сервер
+- Служба
+- Nginx и HTTPS
+- CI/CD
+- Мониторинг
+- Копии
+- План аварии

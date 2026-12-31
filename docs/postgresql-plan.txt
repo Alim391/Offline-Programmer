@@ -1,0 +1,128 @@
+# PostgreSQL: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## pg-1 | Знакомство с PostgreSQL и psql
+## pg-2 | Типы данных PostgreSQL
+## pg-2-1 | Создание таблиц и ограничения
+- `CREATE TABLE`
+- `IDENTITY`
+- `NOT NULL`, `UNIQUE`, `CHECK`
+- Первичный и внешний ключ
+- `ALTER TABLE`
+- Схемы
+## pg-2-2 | Выборка: SELECT, WHERE, ORDER BY
+- Фильтры и операторы
+- `LIKE` и `ILIKE`
+- `NULL`
+- Сортировка и `NULLS LAST`
+- `LIMIT` и `OFFSET`
+- `DISTINCT` и `DISTINCT ON`
+## pg-2-3 | Изменение данных: INSERT, UPDATE, DELETE, RETURNING
+- Вставка нескольких строк
+- `RETURNING`
+- `ON CONFLICT`
+- `UPDATE ... FROM`
+- `DELETE` и `TRUNCATE`
+- `COPY`
+## pg-3-1 | Функции, даты и выражения
+- Строковые функции
+- Числа
+- Даты и интервалы
+- Часовые пояса
+- `CASE` и `COALESCE`
+- Приведение типов
+!intermediate
+## pg-3-2 | Группировка и агрегаты
+- `COUNT`, `SUM`, `AVG`
+- `GROUP BY` и `HAVING`
+- `FILTER`
+- `string_agg` и `array_agg`
+- `ROLLUP` и `GROUPING SETS`
+## pg-3-3 | JOIN и подзапросы
+- `INNER`, `LEFT`, `FULL`, `CROSS`
+- Соединение нескольких таблиц
+- `EXISTS`
+- `LATERAL`
+- Частые ошибки
+## pg-3-4 | CTE, рекурсия и оконные функции
+- `WITH`
+- Рекурсивный запрос
+- `ROW_NUMBER` и `RANK`
+- `LAG` и `LEAD`
+- Рамка окна
+- Накопительные итоги
+## postgresql-88-1 | PostgreSQL из Python: psycopg, транзакции, индексы, JSONB
+- PostgreSQL
+- psycopg
+- Подключение
+- CRUD
+- Transactions
+- Connection Pooling
+- Indexes
+- JSONB
+## postgresql-88-2 | Массивы, представления, поиск, EXPLAIN, миграции
+- PostgreSQL Arrays
+- Views
+- Materialized Views
+- Full-Text Search
+- Query Optimization
+- EXPLAIN ANALYZE
+- PostgreSQL Migrations
+- Backup and Restore
+## pg-4-1 | JSONB подробно
+- `->` и `->>`
+- `@>` и `?`
+- Изменение JSONB
+- Индекс GIN
+- jsonpath
+- Когда JSONB, а когда столбцы
+!advanced
+## pg-4-2 | Индексы подробно: B-tree, GIN, GiST, BRIN
+- Как работает B-tree
+- Составные индексы
+- Частичные индексы
+- Индексы по выражению
+- GIN, GiST, BRIN
+- `CREATE INDEX CONCURRENTLY`
+## pg-4-3 | Планировщик и медленные запросы
+- Чтение плана
+- Seq Scan и Index Scan
+- Виды соединений
+- Статистика и `ANALYZE`
+- `pg_stat_statements`
+- Настройки памяти
+## pg-5-1 | Транзакции, MVCC, блокировки и VACUUM
+- MVCC
+- Уровни изоляции
+- Блокировки
+- Deadlock
+- `SKIP LOCKED`
+- VACUUM и раздувание таблиц
+## pg-5-2 | Функции, процедуры и триггеры PL/pgSQL
+- Функции на SQL
+- PL/pgSQL
+- Условия и циклы
+- Исключения
+- Триггеры
+- Журнал изменений
+## pg-5-3 | Роли, права и безопасность на уровне строк
+- Роли
+- `GRANT`
+- Права по умолчанию
+- Row Level Security
+- `pg_hba.conf`
+- Шифрование соединения
+## pg-5-4 | Администрирование: копии, репликация, партиции, расширения
+- `pg_dump` и `pg_restore`
+- WAL и PITR
+- Репликация
+- Партиционирование
+- PgBouncer
+- Расширения: PostGIS, pgvector, pg_trgm
+## pg-6-1 | Итоговый проект: база сервиса бронирования
+- Требования
+- Схема
+- Защита от двойной брони
+- Отчёты
+- Индексы
+- Права
+- Чек-лист

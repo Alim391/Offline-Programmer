@@ -1,0 +1,126 @@
+# Безопасность: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## se-1-1 | Основы информационной безопасности
+- Cybersecurity
+- Confidentiality
+- Integrity
+- Availability
+- Угроза, уязвимость, риск
+- Законность и этика
+## se-1-2 | Аутентификация, авторизация и принципы защиты
+- Authentication
+- Authorization
+- Least Privilege
+- Defense in Depth
+- Application Security
+- Secure Coding
+- Нулевое доверие
+## se-1-3 | Моделирование угроз
+- Threat Modeling
+- Граница доверия
+- STRIDE
+- Оценка риска
+- Меры защиты
+## se-2-1 | Хеширование и целостность
+- Hashing
+- SHA-256
+- SHA-512
+- `hashlib`
+- HMAC
+- `hmac`
+- Сравнение за постоянное время
+## se-2-2 | Хранение паролей
+- Password Security
+- Соль и перец
+- PBKDF2
+- bcrypt
+- Argon2
+- `secrets`
+- Политика паролей
+!intermediate
+## se-2-3 | Симметричное шифрование
+- Encryption
+- Decryption
+- Symmetric Encryption
+- AES
+- Режим GCM
+- Fernet
+- Одноразовые числа
+## se-2-4 | Асимметричное шифрование и подписи
+- Asymmetric Encryption
+- Public Key
+- Private Key
+- RSA
+- Ed25519
+- Digital Signatures
+- Обмен ключами
+## se-2-5 | Сертификаты, TLS и управление секретами
+- Certificates
+- TLS
+- `ssl`
+- Key Management
+- Secrets Management
+- Ротация ключей
+- Библиотека `cryptography`
+## se-3-1 | Инъекции: SQL и команды
+- SQL Injection
+- Параметризованные запросы
+- Command Injection
+- Безопасный `subprocess`
+- Input Validation
+## se-3-2 | XSS и защита вывода
+- Cross-Site Scripting
+- XSS
+- Output Encoding
+- Content Security Policy
+- Очистка HTML
+## se-3-3 | CSRF, clickjacking и заголовки
+- CSRF
+- SameSite
+- Clickjacking
+- Security Headers
+- CORS Misconfiguration
+- Open Redirects
+!advanced
+## se-3-4 | Доступ, сессии и вход
+- Broken Authentication
+- Broken Access Control
+- Session Hijacking
+- Secure Cookies
+- Brute Force Protection
+- Rate Limiting
+- MFA
+## se-3-5 | Файлы, SSRF и десериализация
+- Path Traversal
+- Directory Traversal
+- SSRF
+- Insecure Deserialization
+- Загрузка файлов
+## se-4-1 | Инструменты: статический анализ и зависимости
+- Static Security Analysis
+- Bandit
+- Semgrep
+- Dependency Scanning
+- Safety
+- pip-audit
+- SBOM
+## se-4-2 | Безопасность сервера и контейнеров
+- Обновления
+- Фаервол
+- SSH
+- Права в контейнере
+- Секреты в CI
+- Резервные копии
+## se-4-3 | Журналы, обнаружение и реакция на инцидент
+- Журнал безопасности
+- Признаки атаки
+- План реагирования
+- Разбор инцидента
+- Ответственное раскрытие
+## se-5-1 | Итоговый проект: аудит и защита приложения
+- Карта угроз
+- Проверка входа
+- Проверка доступа
+- Исправления
+- Чек-лист OWASP
+- Отчёт

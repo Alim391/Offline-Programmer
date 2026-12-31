@@ -1,0 +1,143 @@
+# FastAPI: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## fa-1 | Что такое API и FastAPI. Первое приложение
+## fa-2 | Параметры пути и запроса
+## fa-2-1 | Установка, запуск, структура, async и await
+- FastAPI Installation
+- Uvicorn и `fastapi dev`
+- Аннотации типов
+- `async` и `await`
+- `APIRouter`
+- Структура проекта
+## fa-2-2 | Pydantic: модели и проверка данных
+- `BaseModel`
+- `Field`
+- Валидаторы
+- Вложенные модели
+- `model_dump`
+- Необязательные поля
+- Настройки
+## fastapi-113-1 | Тело запроса, заголовки, файлы, модели ответа
+- FastAPI Installation
+- Application
+- Path Operations
+- Routes
+- Path Parameters
+- Query Parameters
+- Request Body
+- Headers
+- Cookies
+- Forms
+- File Uploads
+- Response Models
+## fastapi-113-2 | Проверка, зависимости, middleware, OAuth2
+- Status Codes
+- Pydantic
+- Request Validation
+- Response Validation
+- Dependencies
+- Dependency Injection
+- Dependency Overrides
+- Background Tasks
+- Middleware
+- Exception Handlers
+- Authentication
+- OAuth2
+!intermediate
+## fa-3-1 | CRUD: первый полноценный API
+- Ресурсы и пути
+- POST, GET, PUT, PATCH, DELETE
+- Коды ответов
+- Частичное обновление
+- Пагинация
+- Фильтры
+## fa-3-2 | Ошибки и единый формат ответа
+- `HTTPException`
+- Обработчики исключений
+- Ошибка 422
+- Свои исключения
+- Формат Problem Details
+## fa-3-3 | Зависимости подробно
+- `Depends`
+- Зависимости-классы
+- `yield`
+- Цепочки
+- Зависимости роутера
+- Подмена в тестах
+## fa-3-4 | База данных: SQLAlchemy и миграции
+- Database Integration
+- Сессия
+- Модели и схемы
+- Асинхронный движок
+- Alembic
+- Репозиторий
+## fa-3-5 | Пароли, OAuth2 и JWT
+- JWT
+- Хеширование паролей
+- OAuth2 Password Flow
+- Access и refresh
+- Роли и scopes
+- API Security
+!advanced
+## fastapi-113-3 | CORS, WebSockets, OpenAPI, lifespan: обзор
+- JWT
+- API Security
+- CORS
+- WebSockets
+- Async Endpoints
+- OpenAPI
+- Swagger UI
+- ReDoc
+- Testing
+- Lifespan Events
+- Database Integration
+- Deployment
+## fa-4-1 | Асинхронность и производительность
+- Async Endpoints
+- Блокирующий код
+- Пул потоков
+- `asyncio.gather`
+- Кеш Redis
+- Профилирование
+## fa-4-2 | WebSockets и потоковые ответы
+- WebSockets
+- Менеджер соединений
+- Комнаты
+- Авторизация
+- `StreamingResponse`
+- Server-Sent Events
+## fa-4-3 | Фоновые задачи и очереди
+- `BackgroundTasks`
+- Celery и ARQ
+- Состояния задач
+- Повторы
+- Планировщик
+## fa-4-4 | Тестирование FastAPI
+- `TestClient`
+- Асинхронные тесты
+- Подмена зависимостей
+- Тестовая база
+- Проверка схемы
+## fa-4-5 | Безопасность, журнал, мониторинг
+- CORS
+- Ограничение запросов
+- Заголовки
+- Структурный журнал
+- Метрики
+- Идентификатор запроса
+## fa-4-6 | Развёртывание FastAPI
+- Deployment
+- Workers
+- Docker
+- Nginx
+- Переменные окружения
+- Проверка здоровья
+- CI/CD
+## fa-5-1 | Итоговый проект: API менеджера задач
+- Требования
+- Схемы
+- База
+- Авторизация
+- Тесты
+- Документация
+- Запуск

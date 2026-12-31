@@ -1,0 +1,151 @@
+# Тестирование: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## ts-1-1 | Зачем тестировать: виды и уровни тестов
+- Software Testing
+- Manual Testing
+- Automated Testing
+- Unit Testing
+- Integration Testing
+- System Testing
+- End-to-End Testing
+- Пирамида тестов
+## ts-1-2 | Проектирование тестов
+- Test Cases
+- Test Scenarios
+- Functional Testing
+- Regression Testing
+- Smoke Testing
+- Acceptance Testing
+- Black Box Testing
+- White Box Testing
+- Классы эквивалентности и границы
+## ts-1-3 | Первый тест: assert и структура AAA
+- `assert`
+- Arrange, Act, Assert
+- Именование
+- Независимость тестов
+- Тестируемый код
+## ts-2-1 | unittest: первые тесты
+- TestCase
+- Test Discovery
+- Assertions
+- assertEqual()
+- assertNotEqual()
+- assertTrue()
+- assertFalse()
+- assertIs()
+- assertIsNone()
+- assertIn()
+## ts-2-2 | unittest: исключения, подготовка, subTest
+- assertRaises()
+- assertAlmostEqual()
+- assertGreater()
+- assertLess()
+- setUp()
+- tearDown()
+- setUpClass()
+- tearDownClass()
+- subTest()
+- Test Fixtures
+!intermediate
+## ts-3-1 | pytest: установка и первые тесты
+- Установка pytest
+- Тестовые функции
+- Именование тестов
+- Тестовые файлы
+- Test Discovery
+- `pytest.raises()`
+- `approx`
+- Запуск части тестов
+## ts-3-2 | pytest: параметризация и маркеры
+- `pytest.mark.parametrize`
+- Parametric Testing
+- Markers
+- Skip
+- Xfail
+- Custom Markers
+- Идентификаторы
+## ts-3-3 | pytest: фикстуры
+- Fixtures
+- Yield Fixtures
+- Fixture Dependencies
+- Fixture Scope
+- Function Scope
+- Class Scope
+- Module Scope
+- Session Scope
+- Autouse Fixtures
+- Conftest.py
+## ts-3-4 | pytest: встроенные инструменты и плагины
+- `tmp_path`
+- `capsys`
+- Monkeypatch
+- Plugins
+- pytest-mock
+- Parallel Testing
+- pytest-xdist
+- Failure Analysis
+- Test Reports
+## ts-4-1 | Mock-объекты
+- Mock Objects
+- `Mock`
+- `MagicMock`
+- `return_value`
+- `side_effect`
+- `assert_called_once()`
+- `assert_called_with()`
+- spec
+## ts-4-2 | patch и подмена зависимостей
+- `patch()`
+- `patch.object()`
+- `patch.dict()`
+- Где подменять
+- Dependency Mocking
+- Время и случайность
+## ts-4-3 | Дублёры: fake, stub, spy
+- Fake Objects
+- Stubs
+- Spies
+- API Mocking
+- Database Mocking
+- Когда mock вредит
+!advanced
+## ts-5-1 | Покрытие и качество тестов
+- Test Coverage
+- Coverage
+- pytest-cov
+- Покрытие ветвей
+- Mutation Testing
+- Хрупкие тесты
+## ts-5-2 | Разработка через тестирование
+- TDD
+- Красный, зелёный, рефакторинг
+- BDD
+- Тесты для старого кода
+## ts-5-3 | Проверка свойств и Hypothesis
+- Property-Based Testing
+- Hypothesis
+- Свойства
+- Сжатие примера
+- Своя мини-реализация
+## ts-5-4 | Интеграционные тесты: база, API, асинхронный код
+- Тестовая база
+- Async Testing
+- Contract Testing
+- Snapshot Testing
+- Тест HTTP API
+## ts-5-5 | Нагрузка, скорость и автоматизация
+- Load Testing
+- Stress Testing
+- Locust
+- Benchmarking
+- Процентили
+- Test Automation
+- Тесты в CI
+## ts-6-1 | Итоговый проект: тесты для сервиса заказов
+- Тест-план
+- Модульные тесты
+- Подмена оплаты
+- Параметризация
+- Покрытие
+- Отчёт

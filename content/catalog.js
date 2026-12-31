@@ -11,7 +11,7 @@ window.CATALOG = [
    {
     "id": "basics-1-1",
     "title": "Введение в программирование — часть 1",
-    "section": "1",
+    "section": "1-1",
     "level": "beginner",
     "topics": [
      "Понятие программирования",
@@ -27,7 +27,7 @@ window.CATALOG = [
    {
     "id": "basics-1-2",
     "title": "Введение в программирование — часть 2",
-    "section": "1",
+    "section": "1-2",
     "level": "beginner",
     "topics": [
      "Переменные",
@@ -38,6 +38,248 @@ window.CATALOG = [
      "Структуры данных",
      "Логика программирования",
      "Процесс выполнения программы"
+    ]
+   },
+   {
+    "id": "basics-2-1",
+    "title": "Как устроен компьютер: процессор, память, диск, система",
+    "section": "2-1",
+    "level": "beginner",
+    "topics": [
+     "Процессор и такты",
+     "Оперативная память и диск",
+     "Устройства ввода и вывода",
+     "Операционная система",
+     "Программа и процесс",
+     "Файлы, папки и пути",
+     "Единицы измерения данных"
+    ]
+   },
+   {
+    "id": "basics-2-2",
+    "title": "Системы счисления: двоичная и шестнадцатеричная",
+    "section": "2-2",
+    "level": "beginner",
+    "topics": [
+     "Биты и байты",
+     "Двоичная система",
+     "Перевод в десятичную и обратно",
+     "Шестнадцатеричная система",
+     "Диапазон значений",
+     "Почему 0.1 + 0.2 не равно 0.3"
+    ]
+   },
+   {
+    "id": "basics-2-3",
+    "title": "Как компьютер хранит текст, картинки и звук",
+    "section": "2-3",
+    "level": "beginner",
+    "topics": [
+     "Коды символов",
+     "ASCII, Unicode и UTF-8",
+     "Пиксели и цвет RGB",
+     "Звук и частота дискретизации",
+     "Сжатие данных",
+     "Размер файла"
+    ]
+   },
+   {
+    "id": "basics-3-1",
+    "title": "Алгоритмы: от задачи к шагам",
+    "section": "3-1",
+    "level": "beginner",
+    "topics": [
+     "Свойства алгоритма",
+     "Псевдокод",
+     "Разбиение задачи на части",
+     "Граничные случаи",
+     "Трассировка",
+     "Инвариант простыми словами"
+    ]
+   },
+   {
+    "id": "basics-3-2",
+    "title": "Логика: таблицы истинности и сложные условия",
+    "section": "3-2",
+    "level": "beginner",
+    "topics": [
+     "Высказывания",
+     "Таблицы истинности",
+     "Приоритет операций",
+     "Законы де Моргана",
+     "Короткое вычисление",
+     "Упрощение условий"
+    ]
+   },
+   {
+    "id": "basics-3-3",
+    "title": "Циклы подробно: счётчик, накопитель, флаг, вложенные циклы",
+    "section": "3-3",
+    "level": "beginner",
+    "topics": [
+     "`for` и `while`",
+     "Счётчик и накопитель",
+     "Флаг и поиск",
+     "`break` и `continue`",
+     "Вложенные циклы",
+     "Бесконечный цикл",
+     "Ошибка на единицу"
+    ]
+   },
+   {
+    "id": "basics-4-1",
+    "title": "Функции: делим программу на части",
+    "section": "4-1",
+    "level": "intermediate",
+    "topics": [
+     "Зачем нужны функции",
+     "Параметры и аргументы",
+     "`return` и `print`",
+     "Значения по умолчанию",
+     "Локальные переменные",
+     "Одна функция — одно дело"
+    ]
+   },
+   {
+    "id": "basics-4-2",
+    "title": "Списки: хранение и обработка наборов данных",
+    "section": "4-2",
+    "level": "intermediate",
+    "topics": [
+     "Индексы и срезы",
+     "Добавление и удаление",
+     "Фильтрация и преобразование",
+     "Подсчёт и поиск",
+     "Таблица как список списков",
+     "Копия и ссылка"
+    ]
+   },
+   {
+    "id": "basics-4-3",
+    "title": "Строки: обработка текста",
+    "section": "4-3",
+    "level": "intermediate",
+    "topics": [
+     "Строка как последовательность",
+     "Поиск и замена",
+     "Разделение и склейка",
+     "Проверка символов",
+     "Палиндромы",
+     "Разбор простых форматов"
+    ]
+   },
+   {
+    "id": "basics-4-4",
+    "title": "Словари, множества, стек и очередь",
+    "section": "4-4",
+    "level": "intermediate",
+    "topics": [
+     "Словарь",
+     "Подсчёт повторов",
+     "Множество",
+     "Стек",
+     "Очередь",
+     "Как выбрать структуру данных"
+    ]
+   },
+   {
+    "id": "basics-5-1",
+    "title": "Поиск, сортировка и скорость алгоритмов",
+    "section": "5-1",
+    "level": "intermediate",
+    "topics": [
+     "Линейный поиск",
+     "Двоичный поиск",
+     "Сортировка выбором",
+     "Сортировка пузырьком",
+     "Подсчёт шагов",
+     "Big O простыми словами"
+    ]
+   },
+   {
+    "id": "basics-5-2",
+    "title": "Рекурсия: функция вызывает сама себя",
+    "section": "5-2",
+    "level": "intermediate",
+    "topics": [
+     "Что такое рекурсия",
+     "Базовый случай",
+     "Стек вызовов",
+     "Факториал и Фибоначчи",
+     "Рекурсия и цикл",
+     "Ошибка бесконечной рекурсии"
+    ]
+   },
+   {
+    "id": "basics-6-1",
+    "title": "Ошибки, отладка и тесты",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
+     "Виды ошибок",
+     "Чтение traceback",
+     "Отладочный вывод",
+     "Отладчик",
+     "`try` и `except`",
+     "Проверка через `assert`",
+     "Набор тестов"
+    ]
+   },
+   {
+    "id": "basics-6-2",
+    "title": "Чистый код и работа с проектом",
+    "section": "6-2",
+    "level": "advanced",
+    "topics": [
+     "Понятные имена",
+     "Магические числа",
+     "Повторы и DRY",
+     "Комментарии",
+     "Рефакторинг",
+     "Контроль версий"
+    ]
+   },
+   {
+    "id": "basics-6-3",
+    "title": "Терминал, файлы и интернет простыми словами",
+    "section": "6-3",
+    "level": "advanced",
+    "topics": [
+     "Терминал и команды",
+     "Чтение и запись файла",
+     "Клиент и сервер",
+     "IP, DNS и HTTP",
+     "Адрес сайта по частям",
+     "Как открывается страница"
+    ]
+   },
+   {
+    "id": "basics-6-4",
+    "title": "Профессия программиста: направления, инструменты, этапы проекта",
+    "section": "6-4",
+    "level": "advanced",
+    "topics": [
+     "Frontend, backend, mobile, данные",
+     "Какой язык выбрать",
+     "Этапы разработки",
+     "Команда и роли",
+     "Оценка задач",
+     "Как учиться дальше"
+    ]
+   },
+   {
+    "id": "basics-7-1",
+    "title": "Итоговый проект: учёт расходов от идеи до готовой программы",
+    "section": "7-1",
+    "level": "advanced",
+    "topics": [
+     "Требования",
+     "Структура данных",
+     "Функции проекта",
+     "Разбор команд",
+     "Проверка ввода",
+     "Отчёт",
+     "Тестирование"
     ]
    }
   ]
@@ -1590,8 +1832,8 @@ window.CATALOG = [
    {
     "id": "git-126-1",
     "title": "Git — часть 1",
-    "section": "126",
-    "level": "advanced",
+    "section": "126-1",
+    "level": "beginner",
     "topics": [
      "Version Control",
      "Git Installation",
@@ -1609,8 +1851,8 @@ window.CATALOG = [
    {
     "id": "git-126-2",
     "title": "Git — часть 2",
-    "section": "126",
-    "level": "advanced",
+    "section": "126-2",
+    "level": "beginner",
     "topics": [
      "`git show`",
      "`git branch`",
@@ -1628,8 +1870,8 @@ window.CATALOG = [
    {
     "id": "git-126-3",
     "title": "Git — часть 3",
-    "section": "126",
-    "level": "advanced",
+    "section": "126-3",
+    "level": "beginner",
     "topics": [
      "`git pull`",
      "`git push`",
@@ -1647,8 +1889,8 @@ window.CATALOG = [
    {
     "id": "git-127-1",
     "title": "GitHub — часть 1",
-    "section": "127",
-    "level": "advanced",
+    "section": "127-1",
+    "level": "beginner",
     "topics": [
      "GitHub Repositories",
      "Public Repositories",
@@ -1664,8 +1906,8 @@ window.CATALOG = [
    {
     "id": "git-127-2",
     "title": "GitHub — часть 2",
-    "section": "127",
-    "level": "advanced",
+    "section": "127-2",
+    "level": "beginner",
     "topics": [
      "Tags",
      "Branch Protection",
@@ -1675,6 +1917,220 @@ window.CATALOG = [
      "GitHub Packages",
      "GitHub Codespaces",
      "GitHub Security"
+    ]
+   },
+   {
+    "id": "git-2-1",
+    "title": "Терминал и настройка Git с нуля",
+    "section": "2-1",
+    "level": "beginner",
+    "topics": [
+     "Терминал: `pwd`, `ls`, `cd`",
+     "Установка на Windows, macOS, Linux",
+     "`git config` и уровни настроек",
+     "`.gitconfig` и псевдонимы",
+     "Окончания строк CRLF и LF",
+     "Справка `git help`"
+    ]
+   },
+   {
+    "id": "git-2-2",
+    "title": "Три зоны Git: рабочая папка, индекс, репозиторий",
+    "section": "2-2",
+    "level": "beginner",
+    "topics": [
+     "Состояния файла",
+     "`git status -s`",
+     "`git add -p`",
+     "`git restore`",
+     "`git rm` и `git mv`",
+     "`git commit --amend`",
+     "Хорошее сообщение коммита"
+    ]
+   },
+   {
+    "id": "git-2-3",
+    "title": "История: log, show, diff, blame подробно",
+    "section": "2-3",
+    "level": "beginner",
+    "topics": [
+     "Формат `git log`",
+     "Фильтры по автору, дате, файлу",
+     "`git diff` между чем угодно",
+     "HEAD~ и HEAD^",
+     "`git blame`",
+     "`git grep` и поиск `-S`"
+    ]
+   },
+   {
+    "id": "git-3-1",
+    "title": "Ветки подробно: указатели, HEAD и слияние",
+    "section": "3-1",
+    "level": "intermediate",
+    "topics": [
+     "Ветка как указатель",
+     "HEAD и detached HEAD",
+     "Fast-forward и merge commit",
+     "`--no-ff` и `--squash`",
+     "`git branch -d`",
+     "Имена веток"
+    ]
+   },
+   {
+    "id": "git-3-2",
+    "title": "Конфликты слияния: разбираем и предотвращаем",
+    "section": "3-2",
+    "level": "intermediate",
+    "topics": [
+     "Маркеры конфликта",
+     "Стиль diff3",
+     "`--ours` и `--theirs`",
+     "`git merge --abort`",
+     "Инструменты слияния",
+     "`git rerere`"
+    ]
+   },
+   {
+    "id": "git-3-3",
+    "title": "Rebase и интерактивный rebase",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
+     "Зачем нужен rebase",
+     "Конфликты при rebase",
+     "`rebase -i`: squash, fixup, reword, drop",
+     "`--autosquash`",
+     "`rebase --onto`",
+     "Золотое правило rebase"
+    ]
+   },
+   {
+    "id": "git-3-4",
+    "title": "Отмена и спасение: reset, revert, reflog, stash",
+    "section": "3-4",
+    "level": "intermediate",
+    "topics": [
+     "`reset` soft, mixed, hard",
+     "`git revert`",
+     "`git reflog`",
+     "Восстановление ветки",
+     "`git stash` подробно",
+     "`git clean`",
+     "Таблица «что случилось — что делать»"
+    ]
+   },
+   {
+    "id": "git-4-1",
+    "title": "Удалённые репозитории и SSH-ключи",
+    "section": "4-1",
+    "level": "intermediate",
+    "topics": [
+     "`origin` и upstream",
+     "SSH-ключи и токены",
+     "`fetch`, `pull`, `pull --rebase`",
+     "Отслеживаемые ветки",
+     "`--force-with-lease`",
+     "Удаление веток на сервере"
+    ]
+   },
+   {
+    "id": "git-4-2",
+    "title": "Командная работа: форки, Pull Request и код-ревью",
+    "section": "4-2",
+    "level": "intermediate",
+    "topics": [
+     "Форк и upstream",
+     "Маленький PR",
+     "Описание PR",
+     "Как делать ревью",
+     "Ответы на замечания",
+     "Conventional Commits",
+     "CODEOWNERS и шаблоны"
+    ]
+   },
+   {
+    "id": "git-5-1",
+    "title": "Git изнутри: объекты, хеши и ссылки",
+    "section": "5-1",
+    "level": "advanced",
+    "topics": [
+     "Папка `.git`",
+     "blob, tree, commit, tag",
+     "Хеш SHA",
+     "`git cat-file`",
+     "Ссылки refs",
+     "Упаковка и `git gc`"
+    ]
+   },
+   {
+    "id": "git-5-2",
+    "title": "Поиск ошибок и сложные случаи: bisect, worktree, submodule",
+    "section": "5-2",
+    "level": "advanced",
+    "topics": [
+     "`git bisect`",
+     "`git worktree`",
+     "Подмодули",
+     "subtree",
+     "Частичное и мелкое клонирование",
+     "`git cherry-pick` диапазона"
+    ]
+   },
+   {
+    "id": "git-5-3",
+    "title": "Хуки, атрибуты, LFS и большие репозитории",
+    "section": "5-3",
+    "level": "advanced",
+    "topics": [
+     "Хуки `pre-commit` и `commit-msg`",
+     "pre-commit framework",
+     "`.gitattributes`",
+     "Git LFS",
+     "`sparse-checkout`",
+     "Очистка истории `git filter-repo`"
+    ]
+   },
+   {
+    "id": "git-5-4",
+    "title": "GitHub Actions: CI/CD подробно",
+    "section": "5-4",
+    "level": "advanced",
+    "topics": [
+     "Структура workflow",
+     "События и фильтры",
+     "Матрица",
+     "Кеш и артефакты",
+     "Секреты и окружения",
+     "Права `GITHUB_TOKEN`",
+     "Переиспользуемые workflow"
+    ]
+   },
+   {
+    "id": "git-5-5",
+    "title": "Безопасность: подпись коммитов, секреты, защита репозитория",
+    "section": "5-5",
+    "level": "advanced",
+    "topics": [
+     "Подпись GPG и SSH",
+     "Утёкший секрет: что делать",
+     "Secret scanning",
+     "Dependabot",
+     "Правила веток",
+     "Доступы и роли"
+    ]
+   },
+   {
+    "id": "git-6-1",
+    "title": "Итоговый проект: выпуск проекта командой",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
+     "Стратегия веток",
+     "Версии SemVer и CHANGELOG",
+     "Релиз",
+     "Hotfix",
+     "Откат",
+     "Чек-лист репозитория"
     ]
    }
   ]
@@ -1892,20 +2348,149 @@ window.CATALOG = [
    {
     "id": "my-1",
     "title": "Базы данных и SQL. Первые таблицы",
+    "section": "1",
     "level": "beginner",
     "topics": []
    },
    {
     "id": "my-2",
     "title": "SELECT: выборка и фильтрация",
+    "section": "2",
     "level": "beginner",
     "topics": []
    },
    {
+    "id": "my-2-1",
+    "title": "Установка MySQL, клиент mysql и Workbench",
+    "section": "2-1",
+    "level": "beginner",
+    "topics": [
+     "Сервер и клиент",
+     "Установка на Windows, macOS, Linux",
+     "Команды клиента",
+     "MySQL Workbench",
+     "Файл my.cnf",
+     "MySQL и MariaDB"
+    ]
+   },
+   {
+    "id": "my-2-2",
+    "title": "Типы данных и создание таблиц",
+    "section": "2-2",
+    "level": "beginner",
+    "topics": [
+     "Целые числа и UNSIGNED",
+     "DECIMAL и FLOAT",
+     "CHAR, VARCHAR, TEXT",
+     "DATE, DATETIME, TIMESTAMP",
+     "ENUM и JSON",
+     "NULL и DEFAULT",
+     "`AUTO_INCREMENT`"
+    ]
+   },
+   {
+    "id": "my-2-3",
+    "title": "INSERT, UPDATE, DELETE: изменение данных",
+    "section": "2-3",
+    "level": "beginner",
+    "topics": [
+     "Вставка нескольких строк",
+     "`UPDATE` с условием",
+     "`DELETE` и `TRUNCATE`",
+     "`INSERT ... ON DUPLICATE KEY UPDATE`",
+     "`REPLACE`",
+     "Безопасное изменение данных"
+    ]
+   },
+   {
+    "id": "my-3-1",
+    "title": "Функции: строки, числа, даты, CASE",
+    "section": "3-1",
+    "level": "beginner",
+    "topics": [
+     "`CONCAT`, `SUBSTRING`, `TRIM`",
+     "`ROUND`, `CEIL`, `MOD`",
+     "Работа с датами",
+     "`IFNULL` и `COALESCE`",
+     "`CASE`",
+     "Преобразование типов"
+    ]
+   },
+   {
+    "id": "my-3-2",
+    "title": "Группировка: COUNT, SUM, GROUP BY, HAVING",
+    "section": "3-2",
+    "level": "beginner",
+    "topics": [
+     "Агрегатные функции",
+     "`GROUP BY`",
+     "`HAVING`",
+     "`COUNT(DISTINCT)`",
+     "`GROUP_CONCAT`",
+     "Режим ONLY_FULL_GROUP_BY"
+    ]
+   },
+   {
+    "id": "my-3-3",
+    "title": "Связи и JOIN",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
+     "Первичный и внешний ключ",
+     "`INNER JOIN`",
+     "`LEFT JOIN`",
+     "Соединение трёх таблиц",
+     "Соединение таблицы с собой",
+     "`ON DELETE`",
+     "Частые ошибки JOIN"
+    ]
+   },
+   {
+    "id": "my-3-4",
+    "title": "Подзапросы, UNION и CTE",
+    "section": "3-4",
+    "level": "intermediate",
+    "topics": [
+     "Подзапрос в WHERE",
+     "`IN` и `EXISTS`",
+     "Подзапрос в FROM",
+     "`UNION` и `UNION ALL`",
+     "`WITH`",
+     "Рекурсивный CTE"
+    ]
+   },
+   {
+    "id": "my-3-5",
+    "title": "Оконные функции",
+    "section": "3-5",
+    "level": "intermediate",
+    "topics": [
+     "`OVER` и `PARTITION BY`",
+     "`ROW_NUMBER`, `RANK`, `DENSE_RANK`",
+     "`LAG` и `LEAD`",
+     "Накопительный итог",
+     "Лучшие N в группе"
+    ]
+   },
+   {
+    "id": "my-4-1",
+    "title": "Проектирование базы и нормализация",
+    "section": "4-1",
+    "level": "intermediate",
+    "topics": [
+     "Сущности и связи",
+     "Один ко многим, многие ко многим",
+     "1НФ, 2НФ, 3НФ",
+     "Ограничения",
+     "Денормализация",
+     "Кодировка utf8mb4"
+    ]
+   },
+   {
     "id": "mysql-89",
-    "title": "MySQL",
+    "title": "MySQL из Python и обзор возможностей",
     "section": "89",
-    "level": "advanced",
+    "level": "intermediate",
     "topics": [
      "MySQL",
      "MySQL Connector",
@@ -1918,6 +2503,94 @@ window.CATALOG = [
      "Stored Procedures",
      "Query Optimization",
      "Connection Pooling"
+    ]
+   },
+   {
+    "id": "my-4-2",
+    "title": "Представления, процедуры, функции, триггеры, события",
+    "section": "4-2",
+    "level": "intermediate",
+    "topics": [
+     "Views",
+     "Хранимые процедуры",
+     "Функции",
+     "Триггеры",
+     "События по расписанию",
+     "Когда логику держать в базе"
+    ]
+   },
+   {
+    "id": "my-5-1",
+    "title": "Транзакции, блокировки и InnoDB",
+    "section": "5-1",
+    "level": "advanced",
+    "topics": [
+     "ACID",
+     "`COMMIT` и `ROLLBACK`",
+     "Уровни изоляции",
+     "Блокировки строк",
+     "`SELECT ... FOR UPDATE`",
+     "Deadlock",
+     "InnoDB и MyISAM"
+    ]
+   },
+   {
+    "id": "my-5-2",
+    "title": "Индексы и EXPLAIN: ускоряем запросы",
+    "section": "5-2",
+    "level": "advanced",
+    "topics": [
+     "B-дерево",
+     "Составной индекс",
+     "Правило левого префикса",
+     "Покрывающий индекс",
+     "`EXPLAIN`",
+     "Журнал медленных запросов",
+     "Пагинация"
+    ]
+   },
+   {
+    "id": "my-5-3",
+    "title": "Пользователи, права и безопасность",
+    "section": "5-3",
+    "level": "advanced",
+    "topics": [
+     "`CREATE USER`",
+     "`GRANT` и `REVOKE`",
+     "Роли",
+     "SQL-инъекции",
+     "TLS",
+     "Принцип наименьших прав"
+    ]
+   },
+   {
+    "id": "my-5-4",
+    "title": "Резервные копии, репликация, масштабирование",
+    "section": "5-4",
+    "level": "advanced",
+    "topics": [
+     "`mysqldump`",
+     "Binary log",
+     "Восстановление на момент времени",
+     "Репликация",
+     "Партиционирование",
+     "Мониторинг",
+     "Обновление версии"
+    ]
+   },
+   {
+    "id": "my-6-1",
+    "title": "Итоговый проект: база интернет-магазина",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
+     "Требования",
+     "Схема",
+     "Наполнение",
+     "Отчёты",
+     "Индексы",
+     "Транзакция заказа",
+     "Чек-лист"
     ]
    }
   ]
@@ -1932,20 +2605,118 @@ window.CATALOG = [
    {
     "id": "pg-1",
     "title": "Знакомство с PostgreSQL и psql",
+    "section": "1",
     "level": "beginner",
     "topics": []
    },
    {
     "id": "pg-2",
     "title": "Типы данных PostgreSQL",
+    "section": "2",
     "level": "beginner",
     "topics": []
    },
    {
+    "id": "pg-2-1",
+    "title": "Создание таблиц и ограничения",
+    "section": "2-1",
+    "level": "beginner",
+    "topics": [
+     "`CREATE TABLE`",
+     "`IDENTITY`",
+     "`NOT NULL`, `UNIQUE`, `CHECK`",
+     "Первичный и внешний ключ",
+     "`ALTER TABLE`",
+     "Схемы"
+    ]
+   },
+   {
+    "id": "pg-2-2",
+    "title": "Выборка: SELECT, WHERE, ORDER BY",
+    "section": "2-2",
+    "level": "beginner",
+    "topics": [
+     "Фильтры и операторы",
+     "`LIKE` и `ILIKE`",
+     "`NULL`",
+     "Сортировка и `NULLS LAST`",
+     "`LIMIT` и `OFFSET`",
+     "`DISTINCT` и `DISTINCT ON`"
+    ]
+   },
+   {
+    "id": "pg-2-3",
+    "title": "Изменение данных: INSERT, UPDATE, DELETE, RETURNING",
+    "section": "2-3",
+    "level": "beginner",
+    "topics": [
+     "Вставка нескольких строк",
+     "`RETURNING`",
+     "`ON CONFLICT`",
+     "`UPDATE ... FROM`",
+     "`DELETE` и `TRUNCATE`",
+     "`COPY`"
+    ]
+   },
+   {
+    "id": "pg-3-1",
+    "title": "Функции, даты и выражения",
+    "section": "3-1",
+    "level": "beginner",
+    "topics": [
+     "Строковые функции",
+     "Числа",
+     "Даты и интервалы",
+     "Часовые пояса",
+     "`CASE` и `COALESCE`",
+     "Приведение типов"
+    ]
+   },
+   {
+    "id": "pg-3-2",
+    "title": "Группировка и агрегаты",
+    "section": "3-2",
+    "level": "intermediate",
+    "topics": [
+     "`COUNT`, `SUM`, `AVG`",
+     "`GROUP BY` и `HAVING`",
+     "`FILTER`",
+     "`string_agg` и `array_agg`",
+     "`ROLLUP` и `GROUPING SETS`"
+    ]
+   },
+   {
+    "id": "pg-3-3",
+    "title": "JOIN и подзапросы",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
+     "`INNER`, `LEFT`, `FULL`, `CROSS`",
+     "Соединение нескольких таблиц",
+     "`EXISTS`",
+     "`LATERAL`",
+     "Частые ошибки"
+    ]
+   },
+   {
+    "id": "pg-3-4",
+    "title": "CTE, рекурсия и оконные функции",
+    "section": "3-4",
+    "level": "intermediate",
+    "topics": [
+     "`WITH`",
+     "Рекурсивный запрос",
+     "`ROW_NUMBER` и `RANK`",
+     "`LAG` и `LEAD`",
+     "Рамка окна",
+     "Накопительные итоги"
+    ]
+   },
+   {
     "id": "postgresql-88-1",
-    "title": "PostgreSQL — часть 1",
-    "section": "88",
-    "level": "advanced",
+    "title": "PostgreSQL из Python: psycopg, транзакции, индексы, JSONB",
+    "section": "88-1",
+    "level": "intermediate",
     "topics": [
      "PostgreSQL",
      "psycopg",
@@ -1959,9 +2730,9 @@ window.CATALOG = [
    },
    {
     "id": "postgresql-88-2",
-    "title": "PostgreSQL — часть 2",
-    "section": "88",
-    "level": "advanced",
+    "title": "Массивы, представления, поиск, EXPLAIN, миграции",
+    "section": "88-2",
+    "level": "intermediate",
     "topics": [
      "PostgreSQL Arrays",
      "Views",
@@ -1971,6 +2742,119 @@ window.CATALOG = [
      "EXPLAIN ANALYZE",
      "PostgreSQL Migrations",
      "Backup and Restore"
+    ]
+   },
+   {
+    "id": "pg-4-1",
+    "title": "JSONB подробно",
+    "section": "4-1",
+    "level": "intermediate",
+    "topics": [
+     "`->` и `->>`",
+     "`@>` и `?`",
+     "Изменение JSONB",
+     "Индекс GIN",
+     "jsonpath",
+     "Когда JSONB, а когда столбцы"
+    ]
+   },
+   {
+    "id": "pg-4-2",
+    "title": "Индексы подробно: B-tree, GIN, GiST, BRIN",
+    "section": "4-2",
+    "level": "advanced",
+    "topics": [
+     "Как работает B-tree",
+     "Составные индексы",
+     "Частичные индексы",
+     "Индексы по выражению",
+     "GIN, GiST, BRIN",
+     "`CREATE INDEX CONCURRENTLY`"
+    ]
+   },
+   {
+    "id": "pg-4-3",
+    "title": "Планировщик и медленные запросы",
+    "section": "4-3",
+    "level": "advanced",
+    "topics": [
+     "Чтение плана",
+     "Seq Scan и Index Scan",
+     "Виды соединений",
+     "Статистика и `ANALYZE`",
+     "`pg_stat_statements`",
+     "Настройки памяти"
+    ]
+   },
+   {
+    "id": "pg-5-1",
+    "title": "Транзакции, MVCC, блокировки и VACUUM",
+    "section": "5-1",
+    "level": "advanced",
+    "topics": [
+     "MVCC",
+     "Уровни изоляции",
+     "Блокировки",
+     "Deadlock",
+     "`SKIP LOCKED`",
+     "VACUUM и раздувание таблиц"
+    ]
+   },
+   {
+    "id": "pg-5-2",
+    "title": "Функции, процедуры и триггеры PL/pgSQL",
+    "section": "5-2",
+    "level": "advanced",
+    "topics": [
+     "Функции на SQL",
+     "PL/pgSQL",
+     "Условия и циклы",
+     "Исключения",
+     "Триггеры",
+     "Журнал изменений"
+    ]
+   },
+   {
+    "id": "pg-5-3",
+    "title": "Роли, права и безопасность на уровне строк",
+    "section": "5-3",
+    "level": "advanced",
+    "topics": [
+     "Роли",
+     "`GRANT`",
+     "Права по умолчанию",
+     "Row Level Security",
+     "`pg_hba.conf`",
+     "Шифрование соединения"
+    ]
+   },
+   {
+    "id": "pg-5-4",
+    "title": "Администрирование: копии, репликация, партиции, расширения",
+    "section": "5-4",
+    "level": "advanced",
+    "topics": [
+     "`pg_dump` и `pg_restore`",
+     "WAL и PITR",
+     "Репликация",
+     "Партиционирование",
+     "PgBouncer",
+     "Расширения: PostGIS, pgvector, pg_trgm"
+    ]
+   },
+   {
+    "id": "pg-6-1",
+    "title": "Итоговый проект: база сервиса бронирования",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
+     "Требования",
+     "Схема",
+     "Защита от двойной брони",
+     "Отчёты",
+     "Индексы",
+     "Права",
+     "Чек-лист"
     ]
    }
   ]
@@ -2833,68 +3717,150 @@ window.CATALOG = [
   "description": "JSON, CSV, XML, YAML, TOML и другие форматы: чтение, запись и обработка в Python.",
   "plan": [
    {
-    "id": "formats-80",
-    "title": "JSON",
-    "section": "80",
-    "level": "intermediate",
+    "id": "fm-1-1",
+    "title": "Зачем нужны форматы данных: текст, байты, кодировки",
+    "section": "1-1",
+    "level": "beginner",
     "topics": [
-     "JSON Syntax",
-     "`json.dumps()`",
-     "`json.dump()`",
-     "`json.loads()`",
-     "`json.load()`",
-     "JSON Encoding",
-     "JSON Decoding",
-     "JSON Serialization",
-     "JSON Deserialization",
-     "Вложенные JSON-объекты",
-     "Обработка JSON",
-     "JSON Schema",
-     "Работа с большими JSON-файлами"
+     "Текстовые и двоичные форматы",
+     "Кодировки UTF-8",
+     "BOM",
+     "Перевод строки",
+     "Сериализация и десериализация",
+     "Как выбрать формат"
     ]
    },
    {
-    "id": "formats-81",
-    "title": "CSV",
-    "section": "81",
-    "level": "intermediate",
+    "id": "fm-2-1",
+    "title": "JSON: синтаксис и чтение",
+    "section": "2-1",
+    "level": "beginner",
+    "topics": [
+     "JSON Syntax",
+     "Типы JSON и Python",
+     "`json.loads()`",
+     "`json.load()`",
+     "JSON Decoding",
+     "Ошибки разбора",
+     "Вложенные JSON-объекты"
+    ]
+   },
+   {
+    "id": "fm-2-2",
+    "title": "JSON: запись и красивый вывод",
+    "section": "2-2",
+    "level": "beginner",
+    "topics": [
+     "`json.dumps()`",
+     "`json.dump()`",
+     "JSON Encoding",
+     "`ensure_ascii`, `indent`, `sort_keys`",
+     "JSON Serialization",
+     "Даты и свои классы",
+     "Точность чисел"
+    ]
+   },
+   {
+    "id": "fm-2-3",
+    "title": "JSON: обработка сложных данных",
+    "section": "2-3",
+    "level": "beginner",
+    "topics": [
+     "Обход вложенных структур",
+     "Поиск и изменение",
+     "Объединение документов",
+     "JSON Deserialization в dataclass",
+     "Обработка JSON",
+     "JSON Pointer"
+    ]
+   },
+   {
+    "id": "fm-2-4",
+    "title": "JSON Schema и большие файлы",
+    "section": "2-4",
+    "level": "beginner",
+    "topics": [
+     "JSON Schema",
+     "Проверка типов и обязательных полей",
+     "Работа с большими JSON-файлами",
+     "JSON Lines",
+     "Потоковое чтение"
+    ]
+   },
+   {
+    "id": "fm-3-1",
+    "title": "CSV: чтение",
+    "section": "3-1",
+    "level": "beginner",
     "topics": [
      "CSV Syntax",
      "`csv.reader()`",
-     "`csv.writer()`",
      "`csv.DictReader()`",
-     "`csv.DictWriter()`",
+     "Headers",
      "Delimiters",
      "Quoting",
-     "Headers",
-     "CSV Encoding",
-     "CSV Validation",
-     "Обработка больших CSV"
+     "CSV Encoding"
     ]
    },
    {
-    "id": "formats-82",
-    "title": "XML",
-    "section": "82",
+    "id": "fm-3-2",
+    "title": "CSV: запись, проверка и большие файлы",
+    "section": "3-2",
+    "level": "intermediate",
+    "topics": [
+     "`csv.writer()`",
+     "`csv.DictWriter()`",
+     "CSV Validation",
+     "Обработка больших CSV",
+     "Диалекты",
+     "CSV и Excel",
+     "CSV-инъекция"
+    ]
+   },
+   {
+    "id": "fm-4-1",
+    "title": "XML: структура и чтение",
+    "section": "4-1",
     "level": "intermediate",
     "topics": [
      "XML Structure",
      "XML Elements",
      "XML Attributes",
-     "XML Namespaces",
      "XML Parsing",
-     "XML Serialization",
      "`xml.etree.ElementTree`",
-     "`xml.dom`",
-     "`xml.sax`",
-     "XPath",
-     "XSLT"
+     "Поиск элементов"
     ]
    },
    {
-    "id": "formats-83",
+    "id": "fm-4-2",
+    "title": "XML: запись, пространства имён, XPath",
+    "section": "4-2",
+    "level": "intermediate",
+    "topics": [
+     "XML Serialization",
+     "XML Namespaces",
+     "XPath",
+     "XSLT",
+     "Создание и изменение документа"
+    ]
+   },
+   {
+    "id": "fm-4-3",
+    "title": "XML: dom, sax и безопасность",
+    "section": "4-3",
+    "level": "intermediate",
+    "topics": [
+     "`xml.dom`",
+     "`xml.sax`",
+     "`iterparse`",
+     "Большие XML",
+     "Опасности внешних сущностей"
+    ]
+   },
+   {
+    "id": "fm-5-1",
     "title": "YAML",
-    "section": "83",
+    "section": "5-1",
     "level": "intermediate",
     "topics": [
      "YAML Syntax",
@@ -2903,25 +3869,92 @@ window.CATALOG = [
      "`safe_load()`",
      "`safe_dump()`",
      "YAML Validation",
-     "Работа с конфигурациями"
+     "Ловушки YAML",
+     "Якоря"
     ]
    },
    {
-    "id": "formats-84",
-    "title": "Другие форматы",
-    "section": "84",
+    "id": "fm-5-2",
+    "title": "Конфигурации: TOML, INI, .env",
+    "section": "5-2",
     "level": "intermediate",
     "topics": [
      "TOML",
+     "`tomllib`",
      "INI",
+     "`configparser`",
+     "Файлы .env",
+     "Работа с конфигурациями",
+     "Порядок источников настроек"
+    ]
+   },
+   {
+    "id": "fm-6-1",
+    "title": "HTML и Markdown как данные",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
      "HTML",
+     "`html.parser`",
+     "Экранирование",
      "Markdown",
+     "Преобразование Markdown в HTML"
+    ]
+   },
+   {
+    "id": "fm-6-2",
+    "title": "Двоичные данные: байты, struct, Base64",
+    "section": "6-2",
+    "level": "advanced",
+    "topics": [
+     "`bytes` и `bytearray`",
+     "Порядок байтов",
+     "`struct`",
+     "Base64",
+     "Контрольная сумма",
+     "Сжатие gzip"
+    ]
+   },
+   {
+    "id": "fm-6-3",
+    "title": "Двоичные форматы: Protocol Buffers, MessagePack, BSON, Avro",
+    "section": "6-3",
+    "level": "advanced",
+    "topics": [
      "Protocol Buffers",
+     "Varint",
      "MessagePack",
      "BSON",
      "Avro",
+     "Схемы и совместимость"
+    ]
+   },
+   {
+    "id": "fm-6-4",
+    "title": "Форматы для аналитики: Parquet и ORC",
+    "section": "6-4",
+    "level": "advanced",
+    "topics": [
+     "Строки и столбцы",
      "Parquet",
-     "ORC"
+     "ORC",
+     "Кодирование словарём и повторами",
+     "Партиции",
+     "Сравнение форматов"
+    ]
+   },
+   {
+    "id": "fm-7-1",
+    "title": "Итоговый проект: конвертер форматов",
+    "section": "7-1",
+    "level": "advanced",
+    "topics": [
+     "Единая модель данных",
+     "Чтение CSV, JSON, XML",
+     "Проверка",
+     "Запись",
+     "Обработка ошибок",
+     "Отчёт"
     ]
    }
   ]
@@ -2934,83 +3967,222 @@ window.CATALOG = [
   "description": "Поиск и обработка текста по шаблонам: модуль re и синтаксис регулярных выражений.",
   "plan": [
    {
-    "id": "regex-78",
-    "title": "Модуль re",
-    "section": "78",
-    "level": "intermediate",
+    "id": "rx-1-1",
+    "title": "Что такое регулярные выражения. Первый поиск",
+    "section": "1-1",
+    "level": "beginner",
     "topics": [
      "Regular Expressions",
-     "`re.compile()`",
-     "`re.match()`",
+     "Обычные символы",
+     "Сырые строки",
      "`re.search()`",
-     "`re.fullmatch()`",
+     "Объект Match",
      "`re.findall()`",
-     "`re.finditer()`",
-     "`re.split()`",
-     "`re.sub()`",
-     "`re.subn()`",
-     "`re.escape()`",
-     "`re.purge()`"
+     "Экранирование"
     ]
    },
    {
-    "id": "regex-79-1",
-    "title": "Синтаксис регулярных выражений — часть 1",
-    "section": "79",
-    "level": "intermediate",
+    "id": "rx-1-2",
+    "title": "Символьные классы",
+    "section": "1-2",
+    "level": "beginner",
     "topics": [
-     "Обычные символы",
-     "Метасимволы",
      "Символьные классы",
      "`[]`",
      "`[^]`",
+     "Диапазоны",
      "`\\d`",
      "`\\D`",
      "`\\s`",
      "`\\S`",
      "`\\w`",
      "`\\W`",
-     "`\\b`"
+     "Буква «ё» и кириллица",
+     "Точка `.`"
     ]
    },
    {
-    "id": "regex-79-2",
-    "title": "Синтаксис регулярных выражений — часть 2",
-    "section": "79",
-    "level": "intermediate",
+    "id": "rx-1-3",
+    "title": "Квантификаторы",
+    "section": "1-3",
+    "level": "beginner",
     "topics": [
-     "`\\B`",
-     "`^`",
-     "`$`",
-     "`.`",
      "`*`",
      "`+`",
      "`?`",
      "`{n}`",
      "`{n,m}`",
-     "Альтернация `|`",
-     "Группы `()`",
-     "Именованные группы"
+     "Квантификатор к группе символов",
+     "Частые ошибки"
     ]
    },
    {
-    "id": "regex-79-3",
-    "title": "Синтаксис регулярных выражений — часть 3",
-    "section": "79",
+    "id": "rx-1-4",
+    "title": "Якоря и границы",
+    "section": "1-4",
+    "level": "beginner",
+    "topics": [
+     "`^`",
+     "`$`",
+     "`\\b`",
+     "`\\B`",
+     "`\\A` и `\\Z`",
+     "`re.match()`",
+     "`re.fullmatch()`",
+     "Проверка целой строки"
+    ]
+   },
+   {
+    "id": "rx-2-1",
+    "title": "Группы и альтернатива",
+    "section": "2-1",
     "level": "intermediate",
     "topics": [
+     "Альтернатива `|`",
+     "Группы `()`",
+     "`group()` и `groups()`",
+     "Группа без захвата",
+     "Вложенные группы",
+     "findall и группы"
+    ]
+   },
+   {
+    "id": "rx-2-2",
+    "title": "Именованные группы и обратные ссылки",
+    "section": "2-2",
+    "level": "intermediate",
+    "topics": [
+     "Именованные группы",
+     "`groupdict()`",
      "Backreferences",
-     "Lookahead",
-     "Negative Lookahead",
-     "Lookbehind",
-     "Negative Lookbehind",
-     "Greedy Matching",
-     "Lazy Matching",
+     "Поиск повторов",
+     "Парные кавычки и теги"
+    ]
+   },
+   {
+    "id": "rx-2-3",
+    "title": "Замена и разделение",
+    "section": "2-3",
+    "level": "intermediate",
+    "topics": [
+     "`re.sub()`",
+     "`re.subn()`",
+     "Ссылки в замене",
+     "Функция замены",
+     "`re.split()`",
+     "`re.escape()`"
+    ]
+   },
+   {
+    "id": "rx-2-4",
+    "title": "finditer, compile и флаги",
+    "section": "2-4",
+    "level": "intermediate",
+    "topics": [
+     "`re.finditer()`",
+     "`re.compile()`",
      "Flags",
      "Multiline",
      "Ignorecase",
      "Dotall",
-     "Verbose"
+     "Verbose",
+     "`re.purge()`"
+    ]
+   },
+   {
+    "id": "rx-3-1",
+    "title": "Жадный и ленивый поиск",
+    "section": "3-1",
+    "level": "advanced",
+    "topics": [
+     "Greedy Matching",
+     "Lazy Matching",
+     "Отрицательный класс вместо ленивости",
+     "Сверхжадные квантификаторы и атомарные группы"
+    ]
+   },
+   {
+    "id": "rx-3-2",
+    "title": "Просмотр вперёд и назад",
+    "section": "3-2",
+    "level": "advanced",
+    "topics": [
+     "Lookahead",
+     "Negative Lookahead",
+     "Lookbehind",
+     "Negative Lookbehind",
+     "Проверка пароля",
+     "Разделение тысяч"
+    ]
+   },
+   {
+    "id": "rx-3-3",
+    "title": "Производительность и безопасность",
+    "section": "3-3",
+    "level": "advanced",
+    "topics": [
+     "Как работает движок",
+     "Возвраты",
+     "Катастрофический перебор",
+     "ReDoS",
+     "Как переписать шаблон",
+     "Когда regex не нужен"
+    ]
+   },
+   {
+    "id": "rx-3-4",
+    "title": "Готовые шаблоны: телефон, почта, дата, URL, логи",
+    "section": "3-4",
+    "level": "advanced",
+    "topics": [
+     "Метасимволы: повторение",
+     "Телефон",
+     "Почта",
+     "Дата",
+     "URL",
+     "IP-адрес",
+     "Журнал веб-сервера"
+    ]
+   },
+   {
+    "id": "rx-3-5",
+    "title": "Токенизатор: разбираем выражения",
+    "section": "3-5",
+    "level": "advanced",
+    "topics": [
+     "Лексический анализ",
+     "Шаблон из именованных групп",
+     "`lastgroup`",
+     "Ошибки разбора",
+     "Простой калькулятор"
+    ]
+   },
+   {
+    "id": "rx-4-1",
+    "title": "Регулярные выражения вне Python",
+    "section": "4-1",
+    "level": "advanced",
+    "topics": [
+     "grep и sed",
+     "JavaScript",
+     "SQL",
+     "Редактор кода",
+     "Различия диалектов",
+     "Тестирование шаблонов"
+    ]
+   },
+   {
+    "id": "rx-5-1",
+    "title": "Итоговый проект: анализатор журналов",
+    "section": "5-1",
+    "level": "advanced",
+    "topics": [
+     "Требования",
+     "Шаблон строки",
+     "Обработка мусора",
+     "Статистика",
+     "Маскировка личных данных",
+     "Отчёт"
     ]
    }
   ]
@@ -3023,69 +4195,107 @@ window.CATALOG = [
   "description": "Сложность алгоритмов, поиск, сортировка, структуры данных, графы и алгоритмические подходы.",
   "plan": [
    {
-    "id": "algorithms-69",
-    "title": "Основы алгоритмов",
-    "section": "69",
-    "level": "intermediate",
+    "id": "al-1-1",
+    "title": "Понятие алгоритма и подсчёт шагов",
+    "section": "1-1",
+    "level": "beginner",
     "topics": [
      "Понятие алгоритма",
-     "Сложность алгоритмов",
-     "Временная сложность",
-     "Пространственная сложность",
-     "Big O Notation",
-     "Big Omega",
-     "Big Theta",
+     "Подсчёт операций",
      "Лучший случай",
      "Средний случай",
      "Худший случай",
-     "Амортизированная сложность",
-     "Анализ сложности",
-     "Оптимизация алгоритмов"
+     "Корректность"
     ]
    },
    {
-    "id": "algorithms-70",
-    "title": "Поиск",
-    "section": "70",
-    "level": "intermediate",
+    "id": "al-1-2",
+    "title": "Сложность: Big O",
+    "section": "1-2",
+    "level": "beginner",
+    "topics": [
+     "Сложность алгоритмов",
+     "Временная сложность",
+     "Big O Notation",
+     "Big Omega",
+     "Big Theta",
+     "Правила вычисления",
+     "Анализ сложности"
+    ]
+   },
+   {
+    "id": "al-1-3",
+    "title": "Память и амортизированная сложность",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
+     "Пространственная сложность",
+     "Амортизированная сложность",
+     "Цена операций list, dict, set",
+     "Оптимизация алгоритмов",
+     "Измерение времени"
+    ]
+   },
+   {
+    "id": "al-2-1",
+    "title": "Линейный и бинарный поиск",
+    "section": "2-1",
+    "level": "beginner",
     "topics": [
      "Линейный поиск",
      "Бинарный поиск",
      "Поиск в отсортированном массиве",
+     "Левая и правая граница",
+     "`bisect`",
      "Поиск минимума",
-     "Поиск максимума",
-     "Поиск дубликатов",
-     "Поиск подстроки",
-     "Поиск в графах",
-     "BFS",
-     "DFS"
+     "Поиск максимума"
     ]
    },
    {
-    "id": "algorithms-71",
-    "title": "Сортировка",
-    "section": "71",
-    "level": "intermediate",
+    "id": "al-2-2",
+    "title": "Простые сортировки",
+    "section": "2-2",
+    "level": "beginner",
     "topics": [
      "Bubble Sort",
      "Selection Sort",
      "Insertion Sort",
+     "Сортировка на месте",
+     "Стабильная сортировка",
+     "Подсчёт обменов"
+    ]
+   },
+   {
+    "id": "al-2-3",
+    "title": "Быстрые сортировки",
+    "section": "2-3",
+    "level": "beginner",
+    "topics": [
      "Merge Sort",
      "Quick Sort",
      "Heap Sort",
+     "Выбор опорного элемента",
+     "Сравнение"
+    ]
+   },
+   {
+    "id": "al-2-4",
+    "title": "Сортировки без сравнений и TimSort",
+    "section": "2-4",
+    "level": "beginner",
+    "topics": [
      "Counting Sort",
      "Radix Sort",
      "Bucket Sort",
      "TimSort",
-     "Стабильная сортировка",
-     "Сортировка на месте",
+     "Ключ `key`",
      "Сортировка по нескольким критериям"
     ]
    },
    {
-    "id": "algorithms-72",
-    "title": "Линейные структуры данных",
-    "section": "72",
+    "id": "al-3-1",
+    "title": "Массивы и связанные списки",
+    "section": "3-1",
     "level": "intermediate",
     "topics": [
      "Массивы",
@@ -3093,38 +4303,41 @@ window.CATALOG = [
      "Связанные списки",
      "Односвязные списки",
      "Двусвязные списки",
-     "Циклические списки",
+     "Циклические списки"
+    ]
+   },
+   {
+    "id": "al-3-2",
+    "title": "Стек, очередь и дек",
+    "section": "3-2",
+    "level": "intermediate",
+    "topics": [
      "Стек",
      "Очередь",
      "Двусторонняя очередь",
-     "Приоритетная очередь",
      "`deque`",
-     "`heapq`"
+     "Скобочная последовательность",
+     "Монотонный стек"
     ]
    },
    {
-    "id": "algorithms-73",
-    "title": "Нелинейные структуры данных",
-    "section": "73",
+    "id": "al-3-3",
+    "title": "Куча и приоритетная очередь",
+    "section": "3-3",
     "level": "intermediate",
     "topics": [
-     "Деревья",
-     "Бинарные деревья",
-     "Бинарные деревья поиска",
-     "AVL Trees",
-     "Red-Black Trees",
-     "B-Trees",
-     "B+ Trees",
      "Heaps",
-     "Trie",
-     "Segment Tree",
-     "Fenwick Tree"
+     "Приоритетная очередь",
+     "`heapq`",
+     "Просеивание",
+     "k наибольших",
+     "Медиана потока"
     ]
    },
    {
-    "id": "algorithms-74",
-    "title": "Хеш-структуры",
-    "section": "74",
+    "id": "al-3-4",
+    "title": "Хеш-таблицы",
+    "section": "3-4",
     "level": "intermediate",
     "topics": [
      "Hash Tables",
@@ -3135,36 +4348,156 @@ window.CATALOG = [
      "Hash Sets",
      "Хеширование объектов",
      "`__hash__()`",
-     "`__eq__()`"
+     "`__eq__()`",
+     "Поиск дубликатов"
     ]
    },
    {
-    "id": "algorithms-75-1",
-    "title": "Графы — часть 1",
-    "section": "75",
+    "id": "al-3-5",
+    "title": "Деревья и деревья поиска",
+    "section": "3-5",
     "level": "intermediate",
+    "topics": [
+     "Деревья",
+     "Бинарные деревья",
+     "Обходы",
+     "Бинарные деревья поиска",
+     "Вставка и удаление",
+     "Высота"
+    ]
+   },
+   {
+    "id": "al-3-6",
+    "title": "Сбалансированные деревья и Trie",
+    "section": "3-6",
+    "level": "intermediate",
+    "topics": [
+     "AVL Trees",
+     "Red-Black Trees",
+     "B-Trees",
+     "B+ Trees",
+     "Trie",
+     "Автодополнение"
+    ]
+   },
+   {
+    "id": "al-3-7",
+    "title": "Дерево отрезков и дерево Фенвика",
+    "section": "3-7",
+    "level": "intermediate",
+    "topics": [
+     "Segment Tree",
+     "Fenwick Tree",
+     "Prefix Sum",
+     "Запросы на отрезке",
+     "Обновление"
+    ]
+   },
+   {
+    "id": "al-4-1",
+    "title": "Приёмы на массивах: два указателя, окно, префиксные суммы",
+    "section": "4-1",
+    "level": "intermediate",
+    "topics": [
+     "Two Pointers",
+     "Sliding Window",
+     "Prefix Sum",
+     "Работа с подмассивами",
+     "Работа с интервалами"
+    ]
+   },
+   {
+    "id": "al-4-2",
+    "title": "Рекурсия и перебор с возвратом",
+    "section": "4-2",
+    "level": "intermediate",
+    "topics": [
+     "Recursion",
+     "Brute Force",
+     "Backtracking",
+     "Branch and Bound",
+     "Перестановки и подмножества",
+     "Ферзи"
+    ]
+   },
+   {
+    "id": "al-4-3",
+    "title": "Разделяй и властвуй, жадные алгоритмы, бинарный поиск по ответу",
+    "section": "4-3",
+    "level": "intermediate",
+    "topics": [
+     "Divide and Conquer",
+     "Greedy Algorithms",
+     "Доказательство жадности",
+     "Binary Search on Answer",
+     "Задачи на оптимизацию"
+    ]
+   },
+   {
+    "id": "al-4-4",
+    "title": "Динамическое программирование: основы",
+    "section": "4-4",
+    "level": "advanced",
+    "topics": [
+     "Dynamic Programming",
+     "Memoization",
+     "Состояние и переход",
+     "Лестница",
+     "Рюкзак",
+     "Размен монет"
+    ]
+   },
+   {
+    "id": "al-4-5",
+    "title": "Динамическое программирование: строки и сетки",
+    "section": "4-5",
+    "level": "advanced",
+    "topics": [
+     "Наибольшая общая подпоследовательность",
+     "Расстояние Левенштейна",
+     "Наибольшая возрастающая подпоследовательность",
+     "Пути в сетке",
+     "Восстановление ответа"
+    ]
+   },
+   {
+    "id": "al-5-1",
+    "title": "Графы: представление, BFS и DFS",
+    "section": "5-1",
+    "level": "advanced",
     "topics": [
      "Представление графов",
      "Списки смежности",
      "Матрицы смежности",
      "Направленные графы",
      "Ненаправленные графы",
-     "Взвешенные графы",
-     "Циклические графы",
-     "Ациклические графы",
-     "BFS"
+     "BFS",
+     "DFS",
+     "Graph Traversal",
+     "Циклические графы"
     ]
    },
    {
-    "id": "algorithms-75-2",
-    "title": "Графы — часть 2",
-    "section": "75",
-    "level": "intermediate",
+    "id": "al-5-2",
+    "title": "Кратчайшие пути",
+    "section": "5-2",
+    "level": "advanced",
     "topics": [
-     "DFS",
+     "Взвешенные графы",
      "Dijkstra",
      "Bellman-Ford",
      "Floyd-Warshall",
+     "Восстановление пути",
+     "Отрицательный цикл"
+    ]
+   },
+   {
+    "id": "al-5-3",
+    "title": "Топологическая сортировка, остовы, Union-Find",
+    "section": "5-3",
+    "level": "advanced",
+    "topics": [
+     "Ациклические графы",
      "Topological Sort",
      "Minimum Spanning Tree",
      "Kruskal",
@@ -3173,56 +4506,45 @@ window.CATALOG = [
     ]
    },
    {
-    "id": "algorithms-76-1",
-    "title": "Алгоритмические подходы — часть 1",
-    "section": "76",
-    "level": "intermediate",
+    "id": "al-6-1",
+    "title": "Строковые алгоритмы",
+    "section": "6-1",
+    "level": "advanced",
     "topics": [
-     "Brute Force",
-     "Divide and Conquer",
-     "Greedy Algorithms",
-     "Dynamic Programming",
-     "Memoization",
-     "Backtracking",
-     "Branch and Bound",
-     "Two Pointers"
+     "Поиск подстроки",
+     "Префикс-функция",
+     "KMP",
+     "Полиномиальный хеш",
+     "Работа с подстроками",
+     "Палиндромы"
     ]
    },
    {
-    "id": "algorithms-76-2",
-    "title": "Алгоритмические подходы — часть 2",
-    "section": "76",
-    "level": "intermediate",
+    "id": "al-6-2",
+    "title": "Числа, биты и случайность",
+    "section": "6-2",
+    "level": "advanced",
     "topics": [
-     "Sliding Window",
-     "Prefix Sum",
-     "Binary Search on Answer",
-     "Recursion",
+     "Работа с числами",
+     "Простые числа и решето",
+     "НОД",
+     "Быстрое возведение в степень",
      "Bit Manipulation",
-     "Graph Traversal",
      "Randomized Algorithms"
     ]
    },
    {
-    "id": "algorithms-77",
-    "title": "Практические алгоритмические задачи",
-    "section": "77",
-    "level": "intermediate",
+    "id": "al-7-1",
+    "title": "Как решать задачи на собеседовании",
+    "section": "7-1",
+    "level": "advanced",
     "topics": [
-     "Работа с массивами",
-     "Работа со строками",
+     "Разбор условия",
      "Работа с матрицами",
-     "Работа с числами",
      "Работа с множествами",
      "Работа со словарями",
-     "Работа с интервалами",
-     "Работа с подстроками",
-     "Работа с подмассивами",
-     "Задачи на рекурсию",
-     "Задачи на динамическое программирование",
-     "Задачи на графы",
-     "Задачи на деревья",
-     "Задачи на оптимизацию"
+     "Выбор подхода по ограничениям",
+     "Объяснение решения"
     ]
    }
   ]
@@ -3235,179 +4557,276 @@ window.CATALOG = [
   "description": "unittest, pytest, моки, покрытие и другие виды тестирования.",
   "plan": [
    {
-    "id": "testing-92-1",
-    "title": "Основы тестирования — часть 1",
-    "section": "92",
-    "level": "advanced",
+    "id": "ts-1-1",
+    "title": "Зачем тестировать: виды и уровни тестов",
+    "section": "1-1",
+    "level": "beginner",
     "topics": [
      "Software Testing",
      "Manual Testing",
      "Automated Testing",
      "Unit Testing",
      "Integration Testing",
-     "Functional Testing",
      "System Testing",
-     "Regression Testing"
+     "End-to-End Testing",
+     "Пирамида тестов"
     ]
    },
    {
-    "id": "testing-92-2",
-    "title": "Основы тестирования — часть 2",
-    "section": "92",
-    "level": "advanced",
+    "id": "ts-1-2",
+    "title": "Проектирование тестов",
+    "section": "1-2",
+    "level": "beginner",
     "topics": [
+     "Test Cases",
+     "Test Scenarios",
+     "Functional Testing",
+     "Regression Testing",
      "Smoke Testing",
-     "End-to-End Testing",
      "Acceptance Testing",
      "Black Box Testing",
      "White Box Testing",
-     "Test Coverage",
-     "Test Cases",
-     "Test Scenarios"
+     "Классы эквивалентности и границы"
     ]
    },
    {
-    "id": "testing-93-1",
-    "title": "Модуль unittest — часть 1",
-    "section": "93",
-    "level": "advanced",
+    "id": "ts-1-3",
+    "title": "Первый тест: assert и структура AAA",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
+     "`assert`",
+     "Arrange, Act, Assert",
+     "Именование",
+     "Независимость тестов",
+     "Тестируемый код"
+    ]
+   },
+   {
+    "id": "ts-2-1",
+    "title": "unittest: первые тесты",
+    "section": "2-1",
+    "level": "beginner",
     "topics": [
      "TestCase",
-     "setUp()",
-     "tearDown()",
-     "setUpClass()",
-     "tearDownClass()",
-     "Test Fixtures",
      "Test Discovery",
      "Assertions",
      "assertEqual()",
      "assertNotEqual()",
-     "assertTrue()"
-    ]
-   },
-   {
-    "id": "testing-93-2",
-    "title": "Модуль unittest — часть 2",
-    "section": "93",
-    "level": "advanced",
-    "topics": [
+     "assertTrue()",
      "assertFalse()",
      "assertIs()",
      "assertIsNone()",
-     "assertIn()",
+     "assertIn()"
+    ]
+   },
+   {
+    "id": "ts-2-2",
+    "title": "unittest: исключения, подготовка, subTest",
+    "section": "2-2",
+    "level": "beginner",
+    "topics": [
      "assertRaises()",
      "assertAlmostEqual()",
      "assertGreater()",
      "assertLess()",
+     "setUp()",
+     "tearDown()",
+     "setUpClass()",
+     "tearDownClass()",
      "subTest()",
-     "mock"
+     "Test Fixtures"
     ]
    },
    {
-    "id": "testing-94-1",
-    "title": "Pytest — часть 1",
-    "section": "94",
-    "level": "advanced",
+    "id": "ts-3-1",
+    "title": "pytest: установка и первые тесты",
+    "section": "3-1",
+    "level": "intermediate",
     "topics": [
      "Установка pytest",
      "Тестовые функции",
      "Именование тестов",
-     "`assert`",
-     "Test Discovery",
      "Тестовые файлы",
+     "Test Discovery",
      "`pytest.raises()`",
-     "`pytest.mark.parametrize`",
-     "Fixtures",
-     "Fixture Scope",
-     "Function Scope"
+     "`approx`",
+     "Запуск части тестов"
     ]
    },
    {
-    "id": "testing-94-2",
-    "title": "Pytest — часть 2",
-    "section": "94",
-    "level": "advanced",
+    "id": "ts-3-2",
+    "title": "pytest: параметризация и маркеры",
+    "section": "3-2",
+    "level": "intermediate",
     "topics": [
+     "`pytest.mark.parametrize`",
+     "Parametric Testing",
+     "Markers",
+     "Skip",
+     "Xfail",
+     "Custom Markers",
+     "Идентификаторы"
+    ]
+   },
+   {
+    "id": "ts-3-3",
+    "title": "pytest: фикстуры",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
+     "Fixtures",
+     "Yield Fixtures",
+     "Fixture Dependencies",
+     "Fixture Scope",
+     "Function Scope",
      "Class Scope",
      "Module Scope",
      "Session Scope",
      "Autouse Fixtures",
-     "Yield Fixtures",
-     "Fixture Dependencies",
-     "Conftest.py",
-     "Markers",
-     "Skip",
-     "Xfail",
-     "Custom Markers"
+     "Conftest.py"
     ]
    },
    {
-    "id": "testing-94-3",
-    "title": "Pytest — часть 3",
-    "section": "94",
-    "level": "advanced",
+    "id": "ts-3-4",
+    "title": "pytest: встроенные инструменты и плагины",
+    "section": "3-4",
+    "level": "intermediate",
     "topics": [
-     "Plugins",
+     "`tmp_path`",
+     "`capsys`",
      "Monkeypatch",
+     "Plugins",
      "pytest-mock",
-     "Coverage",
-     "pytest-cov",
      "Parallel Testing",
      "pytest-xdist",
-     "Async Testing",
      "Failure Analysis",
      "Test Reports"
     ]
    },
    {
-    "id": "testing-95-1",
-    "title": "Mocking — часть 1",
-    "section": "95",
-    "level": "advanced",
+    "id": "ts-4-1",
+    "title": "Mock-объекты",
+    "section": "4-1",
+    "level": "intermediate",
     "topics": [
      "Mock Objects",
      "`Mock`",
      "`MagicMock`",
+     "`return_value`",
+     "`side_effect`",
+     "`assert_called_once()`",
+     "`assert_called_with()`",
+     "spec"
+    ]
+   },
+   {
+    "id": "ts-4-2",
+    "title": "patch и подмена зависимостей",
+    "section": "4-2",
+    "level": "intermediate",
+    "topics": [
      "`patch()`",
      "`patch.object()`",
      "`patch.dict()`",
-     "`side_effect`",
-     "`return_value`"
+     "Где подменять",
+     "Dependency Mocking",
+     "Время и случайность"
     ]
    },
    {
-    "id": "testing-95-2",
-    "title": "Mocking — часть 2",
-    "section": "95",
-    "level": "advanced",
+    "id": "ts-4-3",
+    "title": "Дублёры: fake, stub, spy",
+    "section": "4-3",
+    "level": "intermediate",
     "topics": [
-     "`assert_called_once()`",
-     "`assert_called_with()`",
      "Fake Objects",
      "Stubs",
      "Spies",
-     "Dependency Mocking",
      "API Mocking",
-     "Database Mocking"
+     "Database Mocking",
+     "Когда mock вредит"
     ]
    },
    {
-    "id": "testing-96",
-    "title": "Дополнительное тестирование",
-    "section": "96",
+    "id": "ts-5-1",
+    "title": "Покрытие и качество тестов",
+    "section": "5-1",
     "level": "advanced",
     "topics": [
-     "Hypothesis",
-     "Property-Based Testing",
-     "Parametric Testing",
+     "Test Coverage",
+     "Coverage",
+     "pytest-cov",
+     "Покрытие ветвей",
      "Mutation Testing",
+     "Хрупкие тесты"
+    ]
+   },
+   {
+    "id": "ts-5-2",
+    "title": "Разработка через тестирование",
+    "section": "5-2",
+    "level": "advanced",
+    "topics": [
+     "TDD",
+     "Красный, зелёный, рефакторинг",
+     "BDD",
+     "Тесты для старого кода"
+    ]
+   },
+   {
+    "id": "ts-5-3",
+    "title": "Проверка свойств и Hypothesis",
+    "section": "5-3",
+    "level": "advanced",
+    "topics": [
+     "Property-Based Testing",
+     "Hypothesis",
+     "Свойства",
+     "Сжатие примера",
+     "Своя мини-реализация"
+    ]
+   },
+   {
+    "id": "ts-5-4",
+    "title": "Интеграционные тесты: база, API, асинхронный код",
+    "section": "5-4",
+    "level": "advanced",
+    "topics": [
+     "Тестовая база",
+     "Async Testing",
      "Contract Testing",
      "Snapshot Testing",
+     "Тест HTTP API"
+    ]
+   },
+   {
+    "id": "ts-5-5",
+    "title": "Нагрузка, скорость и автоматизация",
+    "section": "5-5",
+    "level": "advanced",
+    "topics": [
      "Load Testing",
      "Stress Testing",
      "Locust",
      "Benchmarking",
-     "Test Automation"
+     "Процентили",
+     "Test Automation",
+     "Тесты в CI"
+    ]
+   },
+   {
+    "id": "ts-6-1",
+    "title": "Итоговый проект: тесты для сервиса заказов",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
+     "Тест-план",
+     "Модульные тесты",
+     "Подмена оплаты",
+     "Параметризация",
+     "Покрытие",
+     "Отчёт"
     ]
    }
   ]
@@ -3420,155 +4839,271 @@ window.CATALOG = [
   "description": "Как устроены сети и интернет: TCP/IP, HTTP, сокеты и HTTP-библиотеки Python.",
   "plan": [
    {
-    "id": "web-106-1",
-    "title": "Основы сетей — часть 1",
-    "section": "106",
-    "level": "advanced",
+    "id": "wb-1-1",
+    "title": "Интернет и Web: что происходит, когда вы открываете сайт",
+    "section": "1-1",
+    "level": "beginner",
+    "topics": [
+     "Интернет",
+     "World Wide Web",
+     "Client-Server Architecture",
+     "Request-Response",
+     "Frontend",
+     "Backend",
+     "Full Stack",
+     "Web Servers",
+     "Web Applications"
+    ]
+   },
+   {
+    "id": "wb-1-2",
+    "title": "Сети и IP-адреса",
+    "section": "1-2",
+    "level": "beginner",
     "topics": [
      "Computer Networks",
      "IP Address",
      "IPv4",
+     "Маска подсети",
+     "Частные адреса и NAT",
      "IPv6",
      "MAC Address",
-     "DNS",
-     "DHCP",
+     "DHCP"
+    ]
+   },
+   {
+    "id": "wb-1-3",
+    "title": "TCP, UDP и порты",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
      "TCP",
      "UDP",
-     "HTTP",
-     "HTTPS"
-    ]
-   },
-   {
-    "id": "web-106-2",
-    "title": "Основы сетей — часть 2",
-    "section": "106",
-    "level": "advanced",
-    "topics": [
-     "TLS",
-     "SSL",
      "Ports",
-     "Sockets",
-     "Client-Server Architecture",
-     "Request-Response",
-     "REST",
-     "WebSockets",
-     "Proxy",
-     "Reverse Proxy",
-     "Firewall"
+     "Рукопожатие TCP",
+     "Пакеты и потери",
+     "Уровни сети"
     ]
    },
    {
-    "id": "web-107-1",
-    "title": "Работа с HTTP — часть 1",
-    "section": "107",
-    "level": "advanced",
+    "id": "wb-1-4",
+    "title": "DNS, домены и хостинг",
+    "section": "1-4",
+    "level": "beginner",
     "topics": [
+     "DNS",
+     "Domain Names",
+     "Записи DNS",
+     "TTL",
+     "Hosting",
+     "Путь запроса DNS",
+     "Диагностика"
+    ]
+   },
+   {
+    "id": "wb-1-5",
+    "title": "URL и запрос HTTP",
+    "section": "1-5",
+    "level": "beginner",
+    "topics": [
+     "HTTP",
+     "Части URL",
      "HTTP Methods",
      "GET",
      "POST",
-     "PUT",
-     "PATCH",
-     "DELETE",
      "HEAD",
      "OPTIONS",
      "HTTP Headers",
-     "HTTP Status Codes",
      "Request Body",
      "Response Body"
     ]
    },
    {
-    "id": "web-107-2",
-    "title": "Работа с HTTP — часть 2",
-    "section": "107",
-    "level": "advanced",
+    "id": "wb-1-6",
+    "title": "Ответ HTTP: коды состояния и Content-Type",
+    "section": "1-6",
+    "level": "beginner",
+    "topics": [
+     "HTTP Status Codes",
+     "Response",
+     "Content-Type",
+     "Перенаправления",
+     "PUT",
+     "PATCH",
+     "DELETE",
+     "Идемпотентность"
+    ]
+   },
+   {
+    "id": "wb-2-1",
+    "title": "HTTPS, TLS и сертификаты",
+    "section": "2-1",
+    "level": "intermediate",
+    "topics": [
+     "HTTPS",
+     "TLS",
+     "SSL",
+     "Сертификаты",
+     "Рукопожатие TLS",
+     "Смешанный контент",
+     "HSTS"
+    ]
+   },
+   {
+    "id": "wb-2-2",
+    "title": "Параметры, формы и JSON API",
+    "section": "2-2",
+    "level": "intermediate",
     "topics": [
      "Query Parameters",
      "Path Parameters",
+     "Кодирование URL",
+     "Формы",
+     "JSON API",
+     "REST",
+     "REST API"
+    ]
+   },
+   {
+    "id": "wb-2-3",
+    "title": "Cookies, сессии, вход пользователя",
+    "section": "2-3",
+    "level": "intermediate",
+    "topics": [
      "Cookies",
      "Sessions",
      "Authentication",
      "Authorization",
-     "Content-Type",
-     "JSON API",
+     "Токены",
+     "Атрибуты cookie"
+    ]
+   },
+   {
+    "id": "wb-2-4",
+    "title": "Кеширование и CDN",
+    "section": "2-4",
+    "level": "intermediate",
+    "topics": [
      "HTTP Caching",
-     "Rate Limiting",
-     "Retries",
-     "Timeouts"
+     "`Cache-Control`",
+     "ETag",
+     "CDN",
+     "Сброс кеша"
     ]
    },
    {
-    "id": "web-110-1",
-    "title": "Основы Web — часть 1",
-    "section": "110",
-    "level": "advanced",
-    "topics": [
-     "Интернет",
-     "World Wide Web",
-     "Frontend",
-     "Backend",
-     "Full Stack",
-     "Client-Server Architecture",
-     "Web Servers",
-     "Web Applications",
-     "Domain Names",
-     "DNS"
-    ]
-   },
-   {
-    "id": "web-110-2",
-    "title": "Основы Web — часть 2",
-    "section": "110",
-    "level": "advanced",
-    "topics": [
-     "Hosting",
-     "HTTP",
-     "HTTPS",
-     "REST API",
-     "GraphQL",
-     "WebSockets",
-     "Cookies",
-     "Sessions",
-     "Authentication",
-     "Authorization"
-    ]
-   },
-   {
-    "id": "web-108",
-    "title": "HTTP-библиотеки Python",
-    "section": "108",
-    "level": "advanced",
+    "id": "wb-3-1",
+    "title": "urllib и http.client",
+    "section": "3-1",
+    "level": "intermediate",
     "topics": [
      "urllib",
+     "urllib.parse",
+     "urllib.request",
+     "urllib.error",
+     "http.client"
+    ]
+   },
+   {
+    "id": "wb-3-2",
+    "title": "requests, httpx и aiohttp",
+    "section": "3-2",
+    "level": "intermediate",
+    "topics": [
      "requests",
      "httpx",
      "aiohttp",
-     "http.client",
-     "urllib.parse",
-     "urllib.request",
-     "urllib.error"
+     "Сессии",
+     "Обработка ошибок",
+     "Асинхронные запросы"
     ]
    },
    {
-    "id": "web-109",
-    "title": "Socket Programming",
-    "section": "109",
+    "id": "wb-3-3",
+    "title": "Надёжные запросы: таймауты, повторы, лимиты",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
+     "Timeouts",
+     "Retries",
+     "Экспоненциальная пауза",
+     "Rate Limiting",
+     "Идемпотентность повторов"
+    ]
+   },
+   {
+    "id": "wb-4-1",
+    "title": "Сокеты: TCP",
+    "section": "4-1",
     "level": "advanced",
     "topics": [
+     "Sockets",
      "`socket`",
      "TCP Server",
      "TCP Client",
-     "UDP Server",
-     "UDP Client",
      "Bind",
      "Listen",
      "Accept",
      "Connect",
      "Send",
-     "Receive",
+     "Receive"
+    ]
+   },
+   {
+    "id": "wb-4-2",
+    "title": "Сокеты: UDP, таймауты, свой протокол",
+    "section": "4-2",
+    "level": "advanced",
+    "topics": [
+     "UDP Server",
+     "UDP Client",
      "Socket Timeout",
      "Socket Options",
-     "Network Protocols"
+     "Network Protocols",
+     "Границы сообщений",
+     "Много клиентов"
+    ]
+   },
+   {
+    "id": "wb-4-3",
+    "title": "Прокси, балансировка, фаервол",
+    "section": "4-3",
+    "level": "advanced",
+    "topics": [
+     "Proxy",
+     "Reverse Proxy",
+     "Firewall",
+     "Балансировка",
+     "Nginx",
+     "CORS"
+    ]
+   },
+   {
+    "id": "wb-4-4",
+    "title": "WebSockets, SSE, GraphQL, HTTP/2 и HTTP/3",
+    "section": "4-4",
+    "level": "advanced",
+    "topics": [
+     "WebSockets",
+     "Server-Sent Events",
+     "GraphQL",
+     "HTTP/2",
+     "HTTP/3",
+     "Что выбрать"
+    ]
+   },
+   {
+    "id": "wb-5-1",
+    "title": "Итоговый проект: свой веб-сервер",
+    "section": "5-1",
+    "level": "advanced",
+    "topics": [
+     "Разбор запроса",
+     "Маршруты",
+     "Статические файлы",
+     "Коды ответов",
+     "Журнал",
+     "Безопасность путей"
     ]
    }
   ]
@@ -3581,42 +5116,223 @@ window.CATALOG = [
   "description": "Лёгкий веб-фреймворк Python: маршруты, шаблоны, формы и расширения.",
   "plan": [
    {
-    "id": "flask-111-1",
-    "title": "Flask — часть 1",
-    "section": "111",
-    "level": "advanced",
+    "id": "fl-1-1",
+    "title": "Установка Flask и первое приложение",
+    "section": "1-1",
+    "level": "beginner",
     "topics": [
      "Установка Flask",
+     "Виртуальное окружение",
      "Flask Application",
-     "Flask Routes",
-     "URL Routing",
-     "HTTP Methods",
-     "Request",
-     "Response",
-     "Templates",
-     "Jinja2",
-     "Static Files",
-     "Forms",
-     "Form Validation"
+     "Режим отладки",
+     "Структура проекта",
+     "Как Flask обрабатывает запрос"
     ]
    },
    {
-    "id": "flask-111-2",
-    "title": "Flask — часть 2",
-    "section": "111",
-    "level": "advanced",
+    "id": "fl-1-2",
+    "title": "Маршруты и URL",
+    "section": "1-2",
+    "level": "beginner",
+    "topics": [
+     "Flask Routes",
+     "URL Routing",
+     "Переменные в пути",
+     "Конвертеры",
+     "`url_for`",
+     "Ошибка 404"
+    ]
+   },
+   {
+    "id": "fl-1-3",
+    "title": "Запрос и ответ",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
+     "HTTP Methods",
+     "Request",
+     "Response",
+     "Параметры запроса",
+     "JSON",
+     "`redirect` и `abort`",
+     "Заголовки"
+    ]
+   },
+   {
+    "id": "fl-1-4",
+    "title": "Шаблоны Jinja2",
+    "section": "1-4",
+    "level": "beginner",
+    "topics": [
+     "Templates",
+     "Jinja2",
+     "Переменные и фильтры",
+     "Условия и циклы",
+     "Наследование",
+     "Экранирование"
+    ]
+   },
+   {
+    "id": "fl-1-5",
+    "title": "Статические файлы и формы",
+    "section": "1-5",
+    "level": "beginner",
+    "topics": [
+     "Static Files",
+     "Forms",
+     "Form Validation",
+     "POST — redirect — GET",
+     "Flash-сообщения",
+     "Загрузка файлов"
+    ]
+   },
+   {
+    "id": "fl-2-1",
+    "title": "Flask-WTF и защита форм",
+    "section": "2-1",
+    "level": "intermediate",
+    "topics": [
+     "Flask-WTF",
+     "Валидаторы",
+     "CSRF",
+     "Свой валидатор",
+     "Вывод ошибок"
+    ]
+   },
+   {
+    "id": "fl-2-2",
+    "title": "Cookies и сессии",
+    "section": "2-2",
+    "level": "intermediate",
     "topics": [
      "Cookies",
      "Sessions",
-     "Flask Blueprints",
-     "Flask Configuration",
+     "Секретный ключ",
+     "Срок жизни",
+     "Безопасные cookie"
+    ]
+   },
+   {
+    "id": "fl-2-3",
+    "title": "База данных: Flask-SQLAlchemy",
+    "section": "2-3",
+    "level": "intermediate",
+    "topics": [
      "Flask Extensions",
      "Flask SQLAlchemy",
+     "Модели",
+     "CRUD",
+     "Связи",
+     "Запросы",
+     "Проблема N+1"
+    ]
+   },
+   {
+    "id": "fl-2-4",
+    "title": "Миграции и структура: Blueprints, фабрика, конфигурация",
+    "section": "2-4",
+    "level": "intermediate",
+    "topics": [
      "Flask-Migrate",
+     "Flask Blueprints",
+     "Фабрика приложения",
+     "Flask Configuration",
+     "Контекст приложения"
+    ]
+   },
+   {
+    "id": "fl-2-5",
+    "title": "Вход пользователей: Flask-Login",
+    "section": "2-5",
+    "level": "intermediate",
+    "topics": [
      "Flask Login",
+     "Хеширование пароля",
+     "`login_required`",
+     "Роли",
+     "Восстановление пароля"
+    ]
+   },
+   {
+    "id": "fl-3-1",
+    "title": "REST API на Flask",
+    "section": "3-1",
+    "level": "advanced",
+    "topics": [
      "Flask REST API",
+     "Ресурсы",
+     "Проверка JSON",
+     "Ошибки в JSON",
+     "Пагинация",
+     "Токены"
+    ]
+   },
+   {
+    "id": "fl-3-2",
+    "title": "Middleware, обработчики ошибок, журнал",
+    "section": "3-2",
+    "level": "advanced",
+    "topics": [
+     "`before_request` и `after_request`",
+     "`errorhandler`",
+     "Logging",
+     "WSGI изнутри",
+     "Свой декоратор"
+    ]
+   },
+   {
+    "id": "fl-3-3",
+    "title": "Тестирование Flask",
+    "section": "3-3",
+    "level": "advanced",
+    "topics": [
      "Flask Testing",
-     "Flask Deployment"
+     "Тестовый клиент",
+     "Фикстуры",
+     "Тестовая база",
+     "Тест входа"
+    ]
+   },
+   {
+    "id": "fl-3-4",
+    "title": "Кеш, фоновые задачи, безопасность",
+    "section": "3-4",
+    "level": "advanced",
+    "topics": [
+     "Flask-Caching",
+     "Celery",
+     "Ограничение запросов",
+     "Заголовки безопасности",
+     "Частые уязвимости"
+    ]
+   },
+   {
+    "id": "fl-3-5",
+    "title": "Развёртывание Flask",
+    "section": "3-5",
+    "level": "advanced",
+    "topics": [
+     "Flask Deployment",
+     "Gunicorn",
+     "Nginx",
+     "Docker",
+     "Переменные окружения",
+     "Проверка здоровья"
+    ]
+   },
+   {
+    "id": "fl-4-1",
+    "title": "Итоговый проект: сервис коротких ссылок",
+    "section": "4-1",
+    "level": "advanced",
+    "topics": [
+     "Требования",
+     "Модель",
+     "Генерация кода",
+     "API",
+     "Статистика",
+     "Тесты",
+     "Запуск"
     ]
    }
   ]
@@ -3631,20 +5347,51 @@ window.CATALOG = [
    {
     "id": "fa-1",
     "title": "Что такое API и FastAPI. Первое приложение",
+    "section": "1",
     "level": "beginner",
     "topics": []
    },
    {
     "id": "fa-2",
     "title": "Параметры пути и запроса",
+    "section": "2",
     "level": "beginner",
     "topics": []
    },
    {
+    "id": "fa-2-1",
+    "title": "Установка, запуск, структура, async и await",
+    "section": "2-1",
+    "level": "beginner",
+    "topics": [
+     "FastAPI Installation",
+     "Uvicorn и `fastapi dev`",
+     "Аннотации типов",
+     "`async` и `await`",
+     "`APIRouter`",
+     "Структура проекта"
+    ]
+   },
+   {
+    "id": "fa-2-2",
+    "title": "Pydantic: модели и проверка данных",
+    "section": "2-2",
+    "level": "beginner",
+    "topics": [
+     "`BaseModel`",
+     "`Field`",
+     "Валидаторы",
+     "Вложенные модели",
+     "`model_dump`",
+     "Необязательные поля",
+     "Настройки"
+    ]
+   },
+   {
     "id": "fastapi-113-1",
-    "title": "FastAPI — часть 1",
-    "section": "113",
-    "level": "advanced",
+    "title": "Тело запроса, заголовки, файлы, модели ответа",
+    "section": "113-1",
+    "level": "beginner",
     "topics": [
      "FastAPI Installation",
      "Application",
@@ -3662,9 +5409,9 @@ window.CATALOG = [
    },
    {
     "id": "fastapi-113-2",
-    "title": "FastAPI — часть 2",
-    "section": "113",
-    "level": "advanced",
+    "title": "Проверка, зависимости, middleware, OAuth2",
+    "section": "113-2",
+    "level": "beginner",
     "topics": [
      "Status Codes",
      "Pydantic",
@@ -3681,9 +5428,78 @@ window.CATALOG = [
     ]
    },
    {
+    "id": "fa-3-1",
+    "title": "CRUD: первый полноценный API",
+    "section": "3-1",
+    "level": "intermediate",
+    "topics": [
+     "Ресурсы и пути",
+     "POST, GET, PUT, PATCH, DELETE",
+     "Коды ответов",
+     "Частичное обновление",
+     "Пагинация",
+     "Фильтры"
+    ]
+   },
+   {
+    "id": "fa-3-2",
+    "title": "Ошибки и единый формат ответа",
+    "section": "3-2",
+    "level": "intermediate",
+    "topics": [
+     "`HTTPException`",
+     "Обработчики исключений",
+     "Ошибка 422",
+     "Свои исключения",
+     "Формат Problem Details"
+    ]
+   },
+   {
+    "id": "fa-3-3",
+    "title": "Зависимости подробно",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
+     "`Depends`",
+     "Зависимости-классы",
+     "`yield`",
+     "Цепочки",
+     "Зависимости роутера",
+     "Подмена в тестах"
+    ]
+   },
+   {
+    "id": "fa-3-4",
+    "title": "База данных: SQLAlchemy и миграции",
+    "section": "3-4",
+    "level": "intermediate",
+    "topics": [
+     "Database Integration",
+     "Сессия",
+     "Модели и схемы",
+     "Асинхронный движок",
+     "Alembic",
+     "Репозиторий"
+    ]
+   },
+   {
+    "id": "fa-3-5",
+    "title": "Пароли, OAuth2 и JWT",
+    "section": "3-5",
+    "level": "intermediate",
+    "topics": [
+     "JWT",
+     "Хеширование паролей",
+     "OAuth2 Password Flow",
+     "Access и refresh",
+     "Роли и scopes",
+     "API Security"
+    ]
+   },
+   {
     "id": "fastapi-113-3",
-    "title": "FastAPI — часть 3",
-    "section": "113",
+    "title": "CORS, WebSockets, OpenAPI, lifespan: обзор",
+    "section": "113-3",
     "level": "advanced",
     "topics": [
      "JWT",
@@ -3699,6 +5515,104 @@ window.CATALOG = [
      "Database Integration",
      "Deployment"
     ]
+   },
+   {
+    "id": "fa-4-1",
+    "title": "Асинхронность и производительность",
+    "section": "4-1",
+    "level": "advanced",
+    "topics": [
+     "Async Endpoints",
+     "Блокирующий код",
+     "Пул потоков",
+     "`asyncio.gather`",
+     "Кеш Redis",
+     "Профилирование"
+    ]
+   },
+   {
+    "id": "fa-4-2",
+    "title": "WebSockets и потоковые ответы",
+    "section": "4-2",
+    "level": "advanced",
+    "topics": [
+     "WebSockets",
+     "Менеджер соединений",
+     "Комнаты",
+     "Авторизация",
+     "`StreamingResponse`",
+     "Server-Sent Events"
+    ]
+   },
+   {
+    "id": "fa-4-3",
+    "title": "Фоновые задачи и очереди",
+    "section": "4-3",
+    "level": "advanced",
+    "topics": [
+     "`BackgroundTasks`",
+     "Celery и ARQ",
+     "Состояния задач",
+     "Повторы",
+     "Планировщик"
+    ]
+   },
+   {
+    "id": "fa-4-4",
+    "title": "Тестирование FastAPI",
+    "section": "4-4",
+    "level": "advanced",
+    "topics": [
+     "`TestClient`",
+     "Асинхронные тесты",
+     "Подмена зависимостей",
+     "Тестовая база",
+     "Проверка схемы"
+    ]
+   },
+   {
+    "id": "fa-4-5",
+    "title": "Безопасность, журнал, мониторинг",
+    "section": "4-5",
+    "level": "advanced",
+    "topics": [
+     "CORS",
+     "Ограничение запросов",
+     "Заголовки",
+     "Структурный журнал",
+     "Метрики",
+     "Идентификатор запроса"
+    ]
+   },
+   {
+    "id": "fa-4-6",
+    "title": "Развёртывание FastAPI",
+    "section": "4-6",
+    "level": "advanced",
+    "topics": [
+     "Deployment",
+     "Workers",
+     "Docker",
+     "Nginx",
+     "Переменные окружения",
+     "Проверка здоровья",
+     "CI/CD"
+    ]
+   },
+   {
+    "id": "fa-5-1",
+    "title": "Итоговый проект: API менеджера задач",
+    "section": "5-1",
+    "level": "advanced",
+    "topics": [
+     "Требования",
+     "Схемы",
+     "База",
+     "Авторизация",
+     "Тесты",
+     "Документация",
+     "Запуск"
+    ]
    }
   ]
  },
@@ -3710,93 +5624,298 @@ window.CATALOG = [
   "description": "Полноценный веб-фреймворк Django и Django REST Framework.",
   "plan": [
    {
-    "id": "django-112-1",
-    "title": "Django — часть 1",
-    "section": "112",
-    "level": "advanced",
+    "id": "dj-1-1",
+    "title": "Установка Django и первый проект",
+    "section": "1-1",
+    "level": "beginner",
     "topics": [
      "Django Installation",
      "Django Project",
+     "`manage.py`",
+     "Структура файлов",
+     "Сервер разработки",
+     "Django Settings"
+    ]
+   },
+   {
+    "id": "dj-1-2",
+    "title": "Приложения, URL и представления",
+    "section": "1-2",
+    "level": "beginner",
+    "topics": [
      "Django Apps",
-     "Django Settings",
      "Django URL Dispatcher",
      "Views",
      "Function-Based Views",
-     "Class-Based Views",
+     "Параметры пути",
+     "`reverse`"
+    ]
+   },
+   {
+    "id": "dj-1-3",
+    "title": "Шаблоны и статические файлы",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
      "Templates",
      "Template Language",
-     "Static Files"
+     "Наследование",
+     "Фильтры и теги",
+     "Static Files",
+     "Экранирование"
     ]
    },
    {
-    "id": "django-112-2",
-    "title": "Django — часть 2",
-    "section": "112",
-    "level": "advanced",
+    "id": "dj-1-4",
+    "title": "Модели и миграции",
+    "section": "1-4",
+    "level": "beginner",
     "topics": [
      "Models",
+     "Типы полей",
+     "Migrations",
+     "`makemigrations` и `migrate`",
+     "Meta",
+     "`__str__`"
+    ]
+   },
+   {
+    "id": "dj-1-5",
+    "title": "Django ORM: запросы",
+    "section": "1-5",
+    "level": "beginner",
+    "topics": [
      "Django ORM",
      "QuerySets",
-     "Managers",
-     "Migrations",
+     "`filter`, `exclude`, `get`",
+     "Сортировка",
+     "Поиск по полям",
+     "Ленивость"
+    ]
+   },
+   {
+    "id": "dj-1-6",
+    "title": "Админ-панель",
+    "section": "1-6",
+    "level": "beginner",
+    "topics": [
      "Admin Panel",
+     "`ModelAdmin`",
+     "Списки и фильтры",
+     "Поиск",
+     "Действия",
+     "Inline"
+    ]
+   },
+   {
+    "id": "dj-2-1",
+    "title": "Связи моделей и сложные запросы",
+    "section": "2-1",
+    "level": "intermediate",
+    "topics": [
+     "ForeignKey, ManyToMany, OneToOne",
+     "`select_related`",
+     "`prefetch_related`",
+     "`annotate` и `aggregate`",
+     "`Q` и `F`",
+     "Managers"
+    ]
+   },
+   {
+    "id": "dj-2-2",
+    "title": "Формы и ModelForms",
+    "section": "2-2",
+    "level": "intermediate",
+    "topics": [
      "Forms",
      "ModelForms",
-     "Authentication",
-     "Authorization",
-     "Users"
+     "Проверка данных",
+     "`clean`",
+     "CSRF",
+     "Загрузка файлов"
     ]
    },
    {
-    "id": "django-112-3",
-    "title": "Django — часть 3",
-    "section": "112",
-    "level": "advanced",
+    "id": "dj-2-3",
+    "title": "Class-Based Views",
+    "section": "2-3",
+    "level": "intermediate",
     "topics": [
+     "Class-Based Views",
+     "`ListView`",
+     "`DetailView`",
+     "`CreateView`",
+     "Mixins",
+     "Пагинация",
+     "Функция или класс"
+    ]
+   },
+   {
+    "id": "dj-2-4",
+    "title": "Пользователи: вход и регистрация",
+    "section": "2-4",
+    "level": "intermediate",
+    "topics": [
+     "Authentication",
+     "Users",
+     "Своя модель пользователя",
+     "Вход и выход",
+     "Смена пароля",
+     "`login_required`"
+    ]
+   },
+   {
+    "id": "dj-2-5",
+    "title": "Права, группы, сессии",
+    "section": "2-5",
+    "level": "intermediate",
+    "topics": [
+     "Authorization",
      "Groups",
      "Permissions",
+     "Права на объект",
      "Sessions",
-     "Middleware",
-     "Signals",
-     "Django Cache",
-     "Django Security",
-     "Django Testing",
-     "Django REST Framework",
-     "Django Deployment"
+     "Messages"
     ]
    },
    {
-    "id": "django-114-1",
-    "title": "Django REST Framework — часть 1",
-    "section": "114",
+    "id": "dj-3-1",
+    "title": "Middleware, сигналы, команды",
+    "section": "3-1",
+    "level": "intermediate",
+    "topics": [
+     "Middleware",
+     "Signals",
+     "Свои команды `manage.py`",
+     "Контекстные процессоры",
+     "Когда не нужны сигналы"
+    ]
+   },
+   {
+    "id": "dj-3-2",
+    "title": "Кеш, скорость и фоновые задачи",
+    "section": "3-2",
+    "level": "intermediate",
+    "topics": [
+     "Django Cache",
+     "Redis",
+     "Оптимизация запросов",
+     "Индексы",
+     "Celery",
+     "Асинхронные представления"
+    ]
+   },
+   {
+    "id": "dj-3-3",
+    "title": "Тестирование Django",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
+     "Django Testing",
+     "`TestCase`",
+     "Клиент",
+     "Фабрики",
+     "Проверка запросов",
+     "pytest-django"
+    ]
+   },
+   {
+    "id": "dj-4-1",
+    "title": "DRF: сериализаторы",
+    "section": "4-1",
     "level": "advanced",
     "topics": [
+     "Django REST Framework",
      "Serializers",
      "ModelSerializers",
-     "Views",
+     "Проверка",
+     "Nested Serializers",
+     "Вычисляемые поля"
+    ]
+   },
+   {
+    "id": "dj-4-2",
+    "title": "DRF: APIView, Generic Views, ViewSets",
+    "section": "4-2",
+    "level": "advanced",
+    "topics": [
      "APIView",
      "Generic Views",
      "ViewSets",
      "Routers",
-     "Permissions",
-     "Authentication"
+     "Свои действия `@action`"
     ]
    },
    {
-    "id": "django-114-2",
-    "title": "Django REST Framework — часть 2",
-    "section": "114",
+    "id": "dj-4-3",
+    "title": "DRF: доступ и ограничение запросов",
+    "section": "4-3",
+    "level": "advanced",
+    "topics": [
+     "DRF Authentication",
+     "DRF Permissions",
+     "Токены и JWT",
+     "Throttling",
+     "Права на объект"
+    ]
+   },
+   {
+    "id": "dj-4-4",
+    "title": "DRF: пагинация, фильтры, версии, документация",
+    "section": "4-4",
     "level": "advanced",
     "topics": [
      "Pagination",
      "Filtering",
-     "Throttling",
      "Versioning",
      "Parsers",
      "Renderers",
-     "Nested Serializers",
-     "API Testing",
-     "API Documentation"
+     "API Documentation",
+     "API Testing"
+    ]
+   },
+   {
+    "id": "dj-5-1",
+    "title": "Безопасность Django",
+    "section": "5-1",
+    "level": "advanced",
+    "topics": [
+     "Django Security",
+     "`check --deploy`",
+     "Настройки HTTPS",
+     "Инъекции и XSS",
+     "Загрузка файлов",
+     "Секреты"
+    ]
+   },
+   {
+    "id": "dj-5-2",
+    "title": "Развёртывание Django",
+    "section": "5-2",
+    "level": "advanced",
+    "topics": [
+     "Django Deployment",
+     "Gunicorn и ASGI",
+     "Nginx",
+     "`collectstatic`",
+     "PostgreSQL",
+     "Docker",
+     "Миграции без простоя"
+    ]
+   },
+   {
+    "id": "dj-6-1",
+    "title": "Итоговый проект: блог с API",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
+     "Требования",
+     "Модели",
+     "Страницы",
+     "Права",
+     "API",
+     "Тесты",
+     "Запуск"
     ]
    }
   ]
@@ -3809,130 +5928,254 @@ window.CATALOG = [
   "description": "Проектирование REST API, GraphQL, WebSockets и интеграция с внешними сервисами.",
   "plan": [
    {
-    "id": "api-115-1",
-    "title": "REST API Development — часть 1",
-    "section": "115",
-    "level": "advanced",
+    "id": "ap-1-1",
+    "title": "Что такое API: договор между программами",
+    "section": "1-1",
+    "level": "beginner",
+    "topics": [
+     "API Fundamentals",
+     "Клиент и сервер",
+     "JSON APIs",
+     "XML APIs",
+     "Документация",
+     "Первый запрос",
+     "curl и Postman"
+    ]
+   },
+   {
+    "id": "ap-1-2",
+    "title": "REST: принципы и ресурсы",
+    "section": "1-2",
+    "level": "beginner",
     "topics": [
      "REST Architecture",
      "REST Principles",
      "Resource Design",
      "Endpoint Design",
-     "HTTP Status Codes",
      "CRUD APIs",
-     "Request Validation",
-     "Response Serialization",
-     "Pagination",
-     "Filtering",
-     "Sorting",
-     "Searching"
+     "Имена путей"
     ]
    },
    {
-    "id": "api-115-2",
-    "title": "REST API Development — часть 2",
-    "section": "115",
-    "level": "advanced",
+    "id": "ap-1-3",
+    "title": "Методы и коды ответа в API",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
+     "HTTP Status Codes",
+     "Идемпотентные методы",
+     "201 и Location",
+     "204",
+     "400, 401, 403, 404, 409, 422",
+     "PUT и PATCH"
+    ]
+   },
+   {
+    "id": "ap-1-4",
+    "title": "Проверка запроса и ответ",
+    "section": "1-4",
+    "level": "beginner",
+    "topics": [
+     "Request Validation",
+     "Response Serialization",
+     "Error Handling",
+     "Problem Details",
+     "Даты, деньги, перечисления"
+    ]
+   },
+   {
+    "id": "ap-2-1",
+    "title": "Списки: пагинация, фильтры, сортировка, поиск",
+    "section": "2-1",
+    "level": "intermediate",
+    "topics": [
+     "Pagination",
+     "Смещение и курсор",
+     "Filtering",
+     "Sorting",
+     "Searching",
+     "Выбор полей"
+    ]
+   },
+   {
+    "id": "ap-2-2",
+    "title": "Ключи и токены доступа",
+    "section": "2-2",
+    "level": "intermediate",
+    "topics": [
+     "API Authentication",
+     "API Keys",
+     "Basic Authentication",
+     "Bearer Authentication",
+     "Authorization",
+     "Хранение ключей"
+    ]
+   },
+   {
+    "id": "ap-2-3",
+    "title": "JWT и OAuth 2.0",
+    "section": "2-3",
+    "level": "intermediate",
+    "topics": [
+     "JWT",
+     "OAuth 2.0",
+     "Authorization Code и PKCE",
+     "Refresh Tokens",
+     "Scopes",
+     "OpenID Connect"
+    ]
+   },
+   {
+    "id": "ap-2-4",
+    "title": "Версии, лимиты, идемпотентность",
+    "section": "2-4",
+    "level": "intermediate",
     "topics": [
      "API Versioning",
-     "Authentication",
-     "Authorization",
      "Rate Limiting",
+     "Token Bucket",
      "Idempotency",
-     "Error Handling",
+     "Ключ идемпотентности",
+     "Устаревание"
+    ]
+   },
+   {
+    "id": "ap-2-5",
+    "title": "OpenAPI, документация и тесты API",
+    "section": "2-5",
+    "level": "intermediate",
+    "topics": [
      "API Documentation",
      "OpenAPI",
      "Swagger",
-     "API Security",
-     "API Testing"
+     "Контракт",
+     "API Testing",
+     "Mock-сервер"
     ]
    },
    {
-    "id": "api-116",
-    "title": "GraphQL",
-    "section": "116",
+    "id": "ap-3-1",
+    "title": "Клиент чужого API",
+    "section": "3-1",
+    "level": "intermediate",
+    "topics": [
+     "REST API Integration",
+     "Third-Party Integrations",
+     "API Timeouts",
+     "API Retries",
+     "API Rate Limits",
+     "API Error Handling",
+     "API Pagination",
+     "API Filtering"
+    ]
+   },
+   {
+    "id": "ap-3-2",
+    "title": "Вебхуки",
+    "section": "3-2",
+    "level": "intermediate",
+    "topics": [
+     "Webhooks",
+     "Webhook Verification",
+     "Webhook Security",
+     "Подпись HMAC",
+     "Повторная доставка",
+     "Порядок событий"
+    ]
+   },
+   {
+    "id": "ap-4-1",
+    "title": "GraphQL: схема и запросы",
+    "section": "4-1",
     "level": "advanced",
     "topics": [
      "GraphQL Basics",
      "Schema",
      "Types",
      "Queries",
-     "Mutations",
-     "Subscriptions",
-     "Resolvers",
      "Input Types",
-     "GraphQL Validation",
-     "Graphene",
-     "Strawberry",
-     "Ariadne"
+     "Фрагменты и переменные",
+     "GraphQL Validation"
     ]
    },
    {
-    "id": "api-117",
-    "title": "WebSockets",
-    "section": "117",
+    "id": "ap-4-2",
+    "title": "GraphQL: сервер на Python",
+    "section": "4-2",
+    "level": "advanced",
+    "topics": [
+     "Mutations",
+     "Resolvers",
+     "Subscriptions",
+     "Graphene",
+     "Strawberry",
+     "Ariadne",
+     "Проблема N+1",
+     "Ограничение глубины"
+    ]
+   },
+   {
+    "id": "ap-4-3",
+    "title": "WebSockets: протокол и клиент",
+    "section": "4-3",
     "level": "advanced",
     "topics": [
      "WebSocket Protocol",
      "WebSocket Client",
-     "WebSocket Server",
      "Connection Lifecycle",
      "Events",
+     "Reconnection",
+     "Ping и pong"
+    ]
+   },
+   {
+    "id": "ap-4-4",
+    "title": "WebSockets: сервер реального времени",
+    "section": "4-4",
+    "level": "advanced",
+    "topics": [
+     "WebSocket Server",
      "Broadcasting",
      "Rooms",
-     "Authentication",
-     "Reconnection",
+     "WebSocket Authentication",
      "Real-Time Communication",
      "FastAPI WebSockets",
-     "Django Channels"
+     "Django Channels",
+     "Масштабирование"
     ]
    },
    {
-    "id": "api-118-1",
-    "title": "API Integration — часть 1",
-    "section": "118",
+    "id": "ap-4-5",
+    "title": "gRPC и выбор стиля API",
+    "section": "4-5",
     "level": "advanced",
     "topics": [
-     "API Fundamentals",
-     "REST API Integration",
-     "JSON APIs",
-     "XML APIs",
-     "API Authentication",
-     "API Keys",
-     "Basic Authentication",
-     "Bearer Authentication",
-     "OAuth 2.0",
-     "JWT",
-     "Refresh Tokens"
+     "gRPC",
+     "Protocol Buffers",
+     "Потоки",
+     "Сравнение REST, GraphQL, gRPC, WebSocket",
+     "API Gateway"
     ]
    },
    {
-    "id": "api-118-2",
-    "title": "API Integration — часть 2",
-    "section": "118",
-    "level": "advanced",
-    "topics": [
-     "API Pagination",
-     "API Filtering",
-     "API Rate Limits",
-     "API Retries",
-     "API Timeouts",
-     "API Error Handling",
-     "Webhooks",
-     "Webhook Verification",
-     "Webhook Security",
-     "Third-Party Integrations",
-     "API Documentation"
-    ]
-   },
-   {
-    "id": "api-119-1",
-    "title": "Популярные интеграции — часть 1",
-    "section": "119",
+    "id": "ap-5-1",
+    "title": "Telegram, WhatsApp, почта и SMS",
+    "section": "5-1",
     "level": "advanced",
     "topics": [
      "Telegram Bot API",
+     "Long polling и вебхук",
      "WhatsApp Business API",
+     "Email APIs",
+     "SMS APIs"
+    ]
+   },
+   {
+    "id": "ap-5-2",
+    "title": "Google, YouTube, Facebook, Instagram",
+    "section": "5-2",
+    "level": "advanced",
+    "topics": [
      "Google APIs",
      "Google Sheets API",
      "Google Drive API",
@@ -3943,9 +6186,9 @@ window.CATALOG = [
     ]
    },
    {
-    "id": "api-119-2",
-    "title": "Популярные интеграции — часть 2",
-    "section": "119",
+    "id": "ap-5-3",
+    "title": "Платежи, облака, путешествия",
+    "section": "5-3",
     "level": "advanced",
     "topics": [
      "Payment APIs",
@@ -3954,8 +6197,36 @@ window.CATALOG = [
      "Cloudflare API",
      "AWS API",
      "Travel APIs",
-     "Email APIs",
-     "SMS APIs"
+     "Сверка платежей"
+    ]
+   },
+   {
+    "id": "ap-5-4",
+    "title": "Безопасность API",
+    "section": "5-4",
+    "level": "advanced",
+    "topics": [
+     "API Security",
+     "BOLA",
+     "Массовое присваивание",
+     "Утечка данных",
+     "Журнал и аудит",
+     "Чек-лист OWASP API"
+    ]
+   },
+   {
+    "id": "ap-6-1",
+    "title": "Итоговый проект: API магазина с оплатой и вебхуком",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
+     "Контракт",
+     "Ресурсы",
+     "Идемпотентный платёж",
+     "Вебхук",
+     "Ошибки",
+     "Тесты",
+     "Документация"
     ]
    }
   ]
@@ -4448,10 +6719,10 @@ window.CATALOG = [
   "description": "Linux, серверы, логирование, мониторинг, CI/CD, развёртывание и облака.",
   "plan": [
    {
-    "id": "devops-140-1",
-    "title": "Основы Linux — часть 1",
-    "section": "140",
-    "level": "advanced",
+    "id": "do-1-1",
+    "title": "Linux: устройство, файлы, навигация",
+    "section": "1-1",
+    "level": "beginner",
     "topics": [
      "Linux Architecture",
      "Linux Distributions",
@@ -4459,39 +6730,92 @@ window.CATALOG = [
      "Debian",
      "Filesystem",
      "Directories",
-     "File Permissions",
-     "Users",
-     "Groups",
-     "Processes",
-     "Services",
-     "Systemd"
+     "Команды навигации",
+     "Справка"
     ]
    },
    {
-    "id": "devops-140-2",
-    "title": "Основы Linux — часть 2",
-    "section": "140",
-    "level": "advanced",
+    "id": "do-1-2",
+    "title": "Файлы и текст в терминале",
+    "section": "1-2",
+    "level": "beginner",
     "topics": [
-     "Environment Variables",
      "Shell",
+     "`cat`, `less`, `head`, `tail`",
+     "`grep`",
+     "`sed` и `awk`",
+     "`find`",
+     "Конвейер",
+     "Перенаправление"
+    ]
+   },
+   {
+    "id": "do-1-3",
+    "title": "Пользователи, группы и права",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
+     "Users",
+     "Groups",
+     "File Permissions",
+     "`chmod`",
+     "`chown`",
+     "`sudo`",
+     "umask"
+    ]
+   },
+   {
+    "id": "do-1-4",
+    "title": "Процессы, службы и systemd",
+    "section": "1-4",
+    "level": "beginner",
+    "topics": [
+     "Processes",
+     "Сигналы",
+     "Services",
+     "Systemd",
+     "Файл службы",
+     "`journalctl`",
+     "Logs"
+    ]
+   },
+   {
+    "id": "do-1-5",
+    "title": "Bash-скрипты и переменные окружения",
+    "section": "1-5",
+    "level": "beginner",
+    "topics": [
      "Bash",
-     "SSH",
-     "SCP",
-     "SFTP",
-     "Cron",
-     "Logs",
+     "Environment Variables",
+     "Условия и циклы",
+     "Функции",
+     "Коды выхода",
+     "`set -euo pipefail`",
+     "Cron"
+    ]
+   },
+   {
+    "id": "do-1-6",
+    "title": "Пакеты, SSH и передача файлов",
+    "section": "1-6",
+    "level": "beginner",
+    "topics": [
      "Package Managers",
      "APT",
      "DNF",
-     "YUM"
+     "YUM",
+     "SSH",
+     "SSH-ключи",
+     "SCP",
+     "SFTP",
+     "rsync"
     ]
    },
    {
-    "id": "devops-141-1",
-    "title": "Работа с серверами — часть 1",
-    "section": "141",
-    "level": "advanced",
+    "id": "do-2-1",
+    "title": "Сервер с нуля: от VPS до защиты",
+    "section": "2-1",
+    "level": "intermediate",
     "topics": [
      "VPS",
      "Dedicated Servers",
@@ -4500,111 +6824,170 @@ window.CATALOG = [
      "Server Configuration",
      "Firewall",
      "UFW",
-     "Nginx",
-     "Apache",
-     "Reverse Proxy"
+     "Обновления"
     ]
    },
    {
-    "id": "devops-141-2",
-    "title": "Работа с серверами — часть 2",
-    "section": "141",
-    "level": "advanced",
+    "id": "do-2-2",
+    "title": "Nginx и Apache",
+    "section": "2-2",
+    "level": "intermediate",
     "topics": [
-     "SSL Certificates",
-     "Let's Encrypt",
+     "Nginx",
+     "Apache",
+     "Reverse Proxy",
+     "Виртуальные хосты",
+     "Static Files",
+     "Балансировка",
+     "Проверка конфигурации"
+    ]
+   },
+   {
+    "id": "do-2-3",
+    "title": "Домены, DNS и HTTPS",
+    "section": "2-3",
+    "level": "intermediate",
+    "topics": [
      "Domain Configuration",
      "DNS Records",
      "A Records",
      "AAAA Records",
      "CNAME",
      "MX Records",
-     "TXT Records"
+     "TXT Records",
+     "SSL Certificates",
+     "Let's Encrypt",
+     "SSL/TLS"
     ]
    },
    {
-    "id": "devops-124-1",
-    "title": "Logging — часть 1",
-    "section": "124",
-    "level": "advanced",
+    "id": "do-3-1",
+    "title": "Logging в Python: основы",
+    "section": "3-1",
+    "level": "intermediate",
     "topics": [
      "Logging Basics",
      "Logger",
-     "Handler",
-     "Formatter",
-     "Filter",
      "Log Levels",
      "DEBUG",
      "INFO",
      "WARNING",
      "ERROR",
-     "CRITICAL"
+     "CRITICAL",
+     "`basicConfig()`",
+     "`getLogger()`",
+     "Exception Logging"
     ]
    },
    {
-    "id": "devops-124-2",
-    "title": "Logging — часть 2",
-    "section": "124",
-    "level": "advanced",
+    "id": "do-3-2",
+    "title": "Logging: обработчики, формат, JSON",
+    "section": "3-2",
+    "level": "intermediate",
     "topics": [
-     "`basicConfig()`",
-     "`getLogger()`",
+     "Handler",
+     "Formatter",
+     "Filter",
      "`StreamHandler`",
      "`FileHandler`",
      "`RotatingFileHandler`",
      "`TimedRotatingFileHandler`",
+     "Logging Configuration",
      "Structured Logging",
      "JSON Logging",
-     "Logging Configuration",
-     "Exception Logging",
      "Centralized Logging"
     ]
    },
    {
-    "id": "devops-125",
-    "title": "Monitoring",
-    "section": "125",
-    "level": "advanced",
+    "id": "do-3-3",
+    "title": "Мониторинг и метрики",
+    "section": "3-3",
+    "level": "intermediate",
     "topics": [
      "Application Monitoring",
      "Performance Monitoring",
-     "Error Tracking",
      "Metrics",
-     "Tracing",
-     "Distributed Tracing",
      "Prometheus",
      "Grafana",
-     "OpenTelemetry",
-     "Sentry",
+     "PromQL",
      "Health Checks",
      "Uptime Monitoring",
-     "Alerting"
+     "Alerting",
+     "SLI и SLO"
     ]
    },
    {
-    "id": "devops-143-1",
-    "title": "CI/CD — часть 1",
-    "section": "143",
+    "id": "do-3-4",
+    "title": "Ошибки и трассировка",
+    "section": "3-4",
+    "level": "intermediate",
+    "topics": [
+     "Error Tracking",
+     "Sentry",
+     "Tracing",
+     "Distributed Tracing",
+     "OpenTelemetry",
+     "Разбор инцидента"
+    ]
+   },
+   {
+    "id": "do-4-1",
+    "title": "Развёртывание Python-приложения",
+    "section": "4-1",
+    "level": "advanced",
+    "topics": [
+     "Application Deployment",
+     "Production Environment",
+     "Development Environment",
+     "Staging Environment",
+     "Secrets Management",
+     "WSGI",
+     "ASGI",
+     "Gunicorn",
+     "Uvicorn",
+     "Hypercorn",
+     "Process Management",
+     "Systemd Services"
+    ]
+   },
+   {
+    "id": "do-4-2",
+    "title": "База, миграции, копии, обновление без простоя",
+    "section": "4-2",
+    "level": "advanced",
+    "topics": [
+     "Database Deployment",
+     "Database Migrations",
+     "Backups",
+     "Zero-Downtime Deployment",
+     "Docker Deployment",
+     "Восстановление"
+    ]
+   },
+   {
+    "id": "do-4-3",
+    "title": "CI/CD: сборка и тесты",
+    "section": "4-3",
     "level": "advanced",
     "topics": [
      "Continuous Integration",
-     "Continuous Delivery",
-     "Continuous Deployment",
      "Build Pipelines",
      "Test Pipelines",
-     "Deployment Pipelines",
+     "Automated Testing",
      "GitHub Actions",
-     "GitLab CI/CD"
+     "GitLab CI/CD",
+     "Jenkins"
     ]
    },
    {
-    "id": "devops-143-2",
-    "title": "CI/CD — часть 2",
-    "section": "143",
+    "id": "do-4-4",
+    "title": "CI/CD: доставка и стратегии выпуска",
+    "section": "4-4",
     "level": "advanced",
     "topics": [
-     "Jenkins",
-     "Automated Testing",
+     "Continuous Delivery",
+     "Continuous Deployment",
+     "Deployment Pipelines",
      "Automated Deployment",
      "Release Management",
      "Rollbacks",
@@ -4614,49 +6997,9 @@ window.CATALOG = [
     ]
    },
    {
-    "id": "devops-144-1",
-    "title": "Развёртывание Python-приложений — часть 1",
-    "section": "144",
-    "level": "advanced",
-    "topics": [
-     "Application Deployment",
-     "Production Environment",
-     "Development Environment",
-     "Staging Environment",
-     "Environment Variables",
-     "Secrets Management",
-     "WSGI",
-     "ASGI",
-     "Gunicorn",
-     "Uvicorn",
-     "Hypercorn",
-     "Nginx"
-    ]
-   },
-   {
-    "id": "devops-144-2",
-    "title": "Развёртывание Python-приложений — часть 2",
-    "section": "144",
-    "level": "advanced",
-    "topics": [
-     "Reverse Proxy",
-     "SSL/TLS",
-     "Process Management",
-     "Systemd Services",
-     "Docker Deployment",
-     "Database Deployment",
-     "Database Migrations",
-     "Static Files",
-     "Logging",
-     "Monitoring",
-     "Backups",
-     "Zero-Downtime Deployment"
-    ]
-   },
-   {
-    "id": "devops-145-1",
-    "title": "Облачные технологии — часть 1",
-    "section": "145",
+    "id": "do-5-1",
+    "title": "Облака: основы и AWS",
+    "section": "5-1",
     "level": "advanced",
     "topics": [
      "Cloud Computing",
@@ -4668,27 +7011,68 @@ window.CATALOG = [
      "Cloudflare",
      "AWS EC2",
      "AWS S3",
-     "AWS Lambda",
-     "AWS RDS"
+     "Cloud Storage",
+     "AWS RDS",
+     "Стоимость"
     ]
    },
    {
-    "id": "devops-145-2",
-    "title": "Облачные технологии — часть 2",
-    "section": "145",
+    "id": "do-5-2",
+    "title": "Serverless, очереди и контейнеры в облаке",
+    "section": "5-2",
     "level": "advanced",
     "topics": [
-     "AWS ECS",
-     "AWS EKS",
+     "Serverless",
+     "AWS Lambda",
+     "Cloud Functions",
      "AWS SQS",
      "AWS SNS",
-     "Cloud Storage",
-     "Serverless",
-     "Cloud Functions",
+     "AWS ECS",
+     "AWS EKS"
+    ]
+   },
+   {
+    "id": "do-5-3",
+    "title": "Инфраструктура как код: Terraform и Ansible",
+    "section": "5-3",
+    "level": "advanced",
+    "topics": [
      "Infrastructure as Code",
      "Terraform",
+     "План и состояние",
+     "Модули",
      "Ansible",
-     "Kubernetes"
+     "Идемпотентность"
+    ]
+   },
+   {
+    "id": "do-5-4",
+    "title": "Kubernetes на практике",
+    "section": "5-4",
+    "level": "advanced",
+    "topics": [
+     "Kubernetes",
+     "Pod, Deployment, Service",
+     "Ingress",
+     "ConfigMap и Secret",
+     "Пробы",
+     "Масштабирование",
+     "Helm"
+    ]
+   },
+   {
+    "id": "do-6-1",
+    "title": "Итоговый проект: приложение в продакшене",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
+     "Сервер",
+     "Служба",
+     "Nginx и HTTPS",
+     "CI/CD",
+     "Мониторинг",
+     "Копии",
+     "План аварии"
     ]
    }
   ]
@@ -4701,117 +7085,244 @@ window.CATALOG = [
   "description": "Основы информационной безопасности, криптография и защита веб-приложений.",
   "plan": [
    {
-    "id": "security-120",
+    "id": "se-1-1",
     "title": "Основы информационной безопасности",
-    "section": "120",
-    "level": "advanced",
+    "section": "1-1",
+    "level": "beginner",
     "topics": [
      "Cybersecurity",
-     "Application Security",
-     "Secure Coding",
-     "Authentication",
-     "Authorization",
      "Confidentiality",
      "Integrity",
      "Availability",
+     "Угроза, уязвимость, риск",
+     "Законность и этика"
+    ]
+   },
+   {
+    "id": "se-1-2",
+    "title": "Аутентификация, авторизация и принципы защиты",
+    "section": "1-2",
+    "level": "beginner",
+    "topics": [
+     "Authentication",
+     "Authorization",
      "Least Privilege",
      "Defense in Depth",
-     "Threat Modeling"
+     "Application Security",
+     "Secure Coding",
+     "Нулевое доверие"
     ]
    },
    {
-    "id": "security-121-1",
-    "title": "Криптография — часть 1",
-    "section": "121",
-    "level": "advanced",
+    "id": "se-1-3",
+    "title": "Моделирование угроз",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
+     "Threat Modeling",
+     "Граница доверия",
+     "STRIDE",
+     "Оценка риска",
+     "Меры защиты"
+    ]
+   },
+   {
+    "id": "se-2-1",
+    "title": "Хеширование и целостность",
+    "section": "2-1",
+    "level": "beginner",
     "topics": [
      "Hashing",
-     "Encryption",
-     "Decryption",
-     "Symmetric Encryption",
-     "Asymmetric Encryption",
-     "Public Key",
-     "Private Key",
-     "Digital Signatures",
-     "Certificates",
-     "TLS",
-     "HMAC"
+     "SHA-256",
+     "SHA-512",
+     "`hashlib`",
+     "HMAC",
+     "`hmac`",
+     "Сравнение за постоянное время"
     ]
    },
    {
-    "id": "security-121-2",
-    "title": "Криптография — часть 2",
-    "section": "121",
-    "level": "advanced",
+    "id": "se-2-2",
+    "title": "Хранение паролей",
+    "section": "2-2",
+    "level": "beginner",
     "topics": [
-     "SHA-256",
-     "SHA-512",
+     "Password Security",
+     "Соль и перец",
      "PBKDF2",
      "bcrypt",
      "Argon2",
-     "Fernet",
+     "`secrets`",
+     "Политика паролей"
+    ]
+   },
+   {
+    "id": "se-2-3",
+    "title": "Симметричное шифрование",
+    "section": "2-3",
+    "level": "intermediate",
+    "topics": [
+     "Encryption",
+     "Decryption",
+     "Symmetric Encryption",
      "AES",
+     "Режим GCM",
+     "Fernet",
+     "Одноразовые числа"
+    ]
+   },
+   {
+    "id": "se-2-4",
+    "title": "Асимметричное шифрование и подписи",
+    "section": "2-4",
+    "level": "intermediate",
+    "topics": [
+     "Asymmetric Encryption",
+     "Public Key",
+     "Private Key",
      "RSA",
      "Ed25519",
-     "Key Management",
-     "Secrets Management"
+     "Digital Signatures",
+     "Обмен ключами"
     ]
    },
    {
-    "id": "security-122-1",
-    "title": "Web Security — часть 1",
-    "section": "122",
-    "level": "advanced",
+    "id": "se-2-5",
+    "title": "Сертификаты, TLS и управление секретами",
+    "section": "2-5",
+    "level": "intermediate",
+    "topics": [
+     "Certificates",
+     "TLS",
+     "`ssl`",
+     "Key Management",
+     "Secrets Management",
+     "Ротация ключей",
+     "Библиотека `cryptography`"
+    ]
+   },
+   {
+    "id": "se-3-1",
+    "title": "Инъекции: SQL и команды",
+    "section": "3-1",
+    "level": "intermediate",
     "topics": [
      "SQL Injection",
+     "Параметризованные запросы",
+     "Command Injection",
+     "Безопасный `subprocess`",
+     "Input Validation"
+    ]
+   },
+   {
+    "id": "se-3-2",
+    "title": "XSS и защита вывода",
+    "section": "3-2",
+    "level": "intermediate",
+    "topics": [
      "Cross-Site Scripting",
      "XSS",
+     "Output Encoding",
+     "Content Security Policy",
+     "Очистка HTML"
+    ]
+   },
+   {
+    "id": "se-3-3",
+    "title": "CSRF, clickjacking и заголовки",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
      "CSRF",
-     "SSRF",
-     "Command Injection",
+     "SameSite",
+     "Clickjacking",
+     "Security Headers",
+     "CORS Misconfiguration",
+     "Open Redirects"
+    ]
+   },
+   {
+    "id": "se-3-4",
+    "title": "Доступ, сессии и вход",
+    "section": "3-4",
+    "level": "advanced",
+    "topics": [
+     "Broken Authentication",
+     "Broken Access Control",
+     "Session Hijacking",
+     "Secure Cookies",
+     "Brute Force Protection",
+     "Rate Limiting",
+     "MFA"
+    ]
+   },
+   {
+    "id": "se-3-5",
+    "title": "Файлы, SSRF и десериализация",
+    "section": "3-5",
+    "level": "advanced",
+    "topics": [
      "Path Traversal",
      "Directory Traversal",
+     "SSRF",
      "Insecure Deserialization",
-     "Broken Authentication",
-     "Broken Access Control"
+     "Загрузка файлов"
     ]
    },
    {
-    "id": "security-122-2",
-    "title": "Web Security — часть 2",
-    "section": "122",
+    "id": "se-4-1",
+    "title": "Инструменты: статический анализ и зависимости",
+    "section": "4-1",
     "level": "advanced",
     "topics": [
-     "Session Hijacking",
-     "Clickjacking",
-     "CORS Misconfiguration",
-     "Open Redirects",
-     "Rate Limiting",
-     "Brute Force Protection",
-     "Password Security",
-     "Input Validation",
-     "Output Encoding",
-     "Secure Cookies",
-     "Security Headers"
-    ]
-   },
-   {
-    "id": "security-123",
-    "title": "Python Security Tools",
-    "section": "123",
-    "level": "advanced",
-    "topics": [
-     "`secrets`",
-     "`hashlib`",
-     "`hmac`",
-     "`ssl`",
-     "`cryptography`",
+     "Static Security Analysis",
      "Bandit",
-     "Safety",
-     "pip-audit",
      "Semgrep",
      "Dependency Scanning",
-     "Static Security Analysis"
+     "Safety",
+     "pip-audit",
+     "SBOM"
+    ]
+   },
+   {
+    "id": "se-4-2",
+    "title": "Безопасность сервера и контейнеров",
+    "section": "4-2",
+    "level": "advanced",
+    "topics": [
+     "Обновления",
+     "Фаервол",
+     "SSH",
+     "Права в контейнере",
+     "Секреты в CI",
+     "Резервные копии"
+    ]
+   },
+   {
+    "id": "se-4-3",
+    "title": "Журналы, обнаружение и реакция на инцидент",
+    "section": "4-3",
+    "level": "advanced",
+    "topics": [
+     "Журнал безопасности",
+     "Признаки атаки",
+     "План реагирования",
+     "Разбор инцидента",
+     "Ответственное раскрытие"
+    ]
+   },
+   {
+    "id": "se-5-1",
+    "title": "Итоговый проект: аудит и защита приложения",
+    "section": "5-1",
+    "level": "advanced",
+    "topics": [
+     "Карта угроз",
+     "Проверка входа",
+     "Проверка доступа",
+     "Исправления",
+     "Чек-лист OWASP",
+     "Отчёт"
     ]
    }
   ]
@@ -4824,115 +7335,185 @@ window.CATALOG = [
   "description": "Архитектура приложений, паттерны проектирования, system design, кэширование и очереди.",
   "plan": [
    {
-    "id": "architecture-133-1",
-    "title": "Основы архитектуры — часть 1",
-    "section": "133",
-    "level": "advanced",
+    "id": "ar-1-1",
+    "title": "Что такое архитектура и требования",
+    "section": "1-1",
+    "level": "beginner",
     "topics": [
      "Software Architecture",
-     "Architectural Patterns",
-     "Monolithic Architecture",
-     "Modular Monolith",
-     "Microservices",
-     "Service-Oriented Architecture",
-     "Event-Driven Architecture",
-     "Serverless Architecture"
-    ]
-   },
-   {
-    "id": "architecture-133-2",
-    "title": "Основы архитектуры — часть 2",
-    "section": "133",
-    "level": "advanced",
-    "topics": [
-     "Layered Architecture",
-     "Hexagonal Architecture",
-     "Clean Architecture",
-     "Onion Architecture",
-     "Ports and Adapters",
-     "Domain-Driven Design",
-     "CQRS",
-     "Event Sourcing"
-    ]
-   },
-   {
-    "id": "architecture-134-1",
-    "title": "Проектирование приложений — часть 1",
-    "section": "134",
-    "level": "advanced",
-    "topics": [
      "Requirements Analysis",
-     "System Design",
-     "Component Design",
+     "Functional Requirements",
+     "Non-Functional Requirements",
+     "Компромиссы",
+     "Запись решений ADR"
+    ]
+   },
+   {
+    "id": "ar-1-2",
+    "title": "Модули, связность и зацепление",
+    "section": "1-2",
+    "level": "beginner",
+    "topics": [
      "Module Design",
+     "Component Design",
+     "Interface Design",
      "Dependency Management",
+     "Cohesion и Coupling",
+     "SOLID"
+    ]
+   },
+   {
+    "id": "ar-1-3",
+    "title": "Внедрение зависимостей",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
      "Dependency Injection",
      "Inversion of Control",
-     "Interface Design"
+     "Протоколы",
+     "Точка сборки",
+     "Тестируемость"
     ]
    },
    {
-    "id": "architecture-134-2",
-    "title": "Проектирование приложений — часть 2",
-    "section": "134",
-    "level": "advanced",
+    "id": "ar-1-4",
+    "title": "Слои и поток данных",
+    "section": "1-4",
+    "level": "beginner",
     "topics": [
+     "Layered Architecture",
      "Data Flow",
      "Error Handling Strategy",
      "Configuration Management",
-     "Scalability",
      "Maintainability",
-     "Extensibility",
-     "Reliability",
-     "Fault Tolerance"
+     "Extensibility"
     ]
    },
    {
-    "id": "architecture-135-1",
-    "title": "Design Patterns — часть 1",
-    "section": "135",
-    "level": "advanced",
+    "id": "ar-2-1",
+    "title": "Порождающие паттерны",
+    "section": "2-1",
+    "level": "intermediate",
     "topics": [
      "Singleton",
      "Factory",
      "Abstract Factory",
      "Builder",
-     "Prototype",
+     "Prototype"
+    ]
+   },
+   {
+    "id": "ar-2-2",
+    "title": "Структурные паттерны",
+    "section": "2-2",
+    "level": "intermediate",
+    "topics": [
      "Adapter",
      "Bridge",
      "Composite",
      "Decorator",
      "Facade",
      "Flyweight",
-     "Proxy",
-     "Chain of Responsibility"
+     "Proxy"
     ]
    },
    {
-    "id": "architecture-135-2",
-    "title": "Design Patterns — часть 2",
-    "section": "135",
-    "level": "advanced",
+    "id": "ar-2-3",
+    "title": "Поведенческие паттерны: часть 1",
+    "section": "2-3",
+    "level": "intermediate",
     "topics": [
+     "Chain of Responsibility",
      "Command",
      "Interpreter",
      "Iterator",
      "Mediator",
-     "Memento",
+     "Memento"
+    ]
+   },
+   {
+    "id": "ar-2-4",
+    "title": "Поведенческие паттерны: часть 2",
+    "section": "2-4",
+    "level": "intermediate",
+    "topics": [
      "Observer",
      "State",
      "Strategy",
      "Template Method",
-     "Visitor",
-     "Repository",
-     "Unit of Work",
-     "Dependency Injection"
+     "Visitor"
     ]
    },
    {
-    "id": "architecture-137-1",
-    "title": "Кэширование — часть 1",
-    "section": "137",
+    "id": "ar-2-5",
+    "title": "Repository, Unit of Work и сервисный слой",
+    "section": "2-5",
+    "level": "intermediate",
+    "topics": [
+     "Repository",
+     "Unit of Work",
+     "Сервисный слой",
+     "DTO",
+     "Транзакционная граница"
+    ]
+   },
+   {
+    "id": "ar-3-1",
+    "title": "Монолит, модульный монолит, микросервисы",
+    "section": "3-1",
+    "level": "intermediate",
+    "topics": [
+     "Architectural Patterns",
+     "Monolithic Architecture",
+     "Modular Monolith",
+     "Microservices",
+     "Service-Oriented Architecture",
+     "Serverless Architecture"
+    ]
+   },
+   {
+    "id": "ar-3-2",
+    "title": "Гексагональная, чистая и луковая архитектура",
+    "section": "3-2",
+    "level": "intermediate",
+    "topics": [
+     "Hexagonal Architecture",
+     "Clean Architecture",
+     "Onion Architecture",
+     "Ports and Adapters",
+     "Правило зависимостей"
+    ]
+   },
+   {
+    "id": "ar-3-3",
+    "title": "Предметно-ориентированное проектирование",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
+     "Domain-Driven Design",
+     "Единый язык",
+     "Сущности и объекты-значения",
+     "Агрегаты",
+     "Ограниченный контекст"
+    ]
+   },
+   {
+    "id": "ar-3-4",
+    "title": "События, CQRS и Event Sourcing",
+    "section": "3-4",
+    "level": "advanced",
+    "topics": [
+     "Event-Driven Architecture",
+     "CQRS",
+     "Event Sourcing",
+     "Проекции",
+     "Outbox"
+    ]
+   },
+   {
+    "id": "ar-4-1",
+    "title": "Кэширование: основы",
+    "section": "4-1",
     "level": "advanced",
     "topics": [
      "Caching Fundamentals",
@@ -4940,33 +7521,34 @@ window.CATALOG = [
      "Application Caching",
      "Database Caching",
      "HTTP Caching",
-     "Cache Invalidation",
-     "Cache Expiration",
+     "`functools.lru_cache`",
+     "`functools.cache`",
      "TTL",
-     "LRU Cache"
+     "Cache Expiration"
     ]
    },
    {
-    "id": "architecture-137-2",
-    "title": "Кэширование — часть 2",
-    "section": "137",
+    "id": "ar-4-2",
+    "title": "Кэширование: стратегии и сброс",
+    "section": "4-2",
     "level": "advanced",
     "topics": [
+     "LRU Cache",
      "LFU Cache",
+     "Cache Invalidation",
      "Cache-Aside",
      "Read-Through",
      "Write-Through",
      "Write-Behind",
      "Redis",
      "Memcached",
-     "`functools.lru_cache`",
-     "`functools.cache`"
+     "Лавина запросов"
     ]
    },
    {
-    "id": "architecture-138-1",
-    "title": "Очереди сообщений — часть 1",
-    "section": "138",
+    "id": "ar-4-3",
+    "title": "Очереди сообщений",
+    "section": "4-3",
     "level": "advanced",
     "topics": [
      "Message Queues",
@@ -4976,87 +7558,124 @@ window.CATALOG = [
      "Message Acknowledgment",
      "Message Persistence",
      "Dead Letter Queues",
-     "RabbitMQ",
-     "Apache Kafka"
+     "RabbitMQ"
     ]
    },
    {
-    "id": "architecture-138-2",
-    "title": "Очереди сообщений — часть 2",
-    "section": "138",
+    "id": "ar-4-4",
+    "title": "Потоки событий: Kafka и другие",
+    "section": "4-4",
     "level": "advanced",
     "topics": [
+     "Event Streaming",
+     "Apache Kafka",
      "Redis Streams",
      "Apache Pulsar",
      "MQTT",
      "NATS",
-     "Celery",
-     "Dramatiq",
-     "RQ",
-     "Task Queues",
-     "Event Streaming"
+     "Партиции и группы"
     ]
    },
    {
-    "id": "architecture-139",
+    "id": "ar-4-5",
     "title": "Фоновые задачи",
-    "section": "139",
+    "section": "4-5",
     "level": "advanced",
     "topics": [
+     "Task Queues",
      "Background Jobs",
+     "Celery",
+     "Celery Workers",
+     "Celery Beat",
+     "Dramatiq",
+     "RQ",
+     "RQ Workers",
+     "APScheduler",
      "Task Scheduling",
      "Periodic Tasks",
      "Scheduled Tasks",
      "Job Retries",
      "Job Monitoring",
-     "Celery Workers",
-     "Celery Beat",
-     "APScheduler",
-     "RQ Workers",
      "Task Results",
      "Task States"
     ]
    },
    {
-    "id": "architecture-136-1",
-    "title": "System Design — часть 1",
-    "section": "136",
+    "id": "ar-5-1",
+    "title": "Масштабирование: балансировка, реплики, шарды",
+    "section": "5-1",
     "level": "advanced",
     "topics": [
-     "Functional Requirements",
-     "Non-Functional Requirements",
+     "System Design",
      "Scalability",
      "Horizontal Scaling",
      "Vertical Scaling",
      "Load Balancing",
      "Reverse Proxy",
-     "Caching",
      "Database Replication",
      "Database Sharding",
-     "Message Queues",
-     "Event Streaming",
-     "Distributed Systems"
+     "Согласованное хеширование"
     ]
    },
    {
-    "id": "architecture-136-2",
-    "title": "System Design — часть 2",
-    "section": "136",
+    "id": "ar-5-2",
+    "title": "Распределённые системы и CAP",
+    "section": "5-2",
     "level": "advanced",
     "topics": [
+     "Distributed Systems",
      "CAP Theorem",
      "Consistency",
      "Availability",
      "Partition Tolerance",
+     "Distributed Transactions",
+     "Сага",
+     "Idempotency"
+    ]
+   },
+   {
+    "id": "ar-5-3",
+    "title": "Надёжность: повторы, предохранитель, изоляция",
+    "section": "5-3",
+    "level": "advanced",
+    "topics": [
+     "Reliability",
      "Fault Tolerance",
      "High Availability",
      "Disaster Recovery",
      "Rate Limiting",
      "Circuit Breaker",
      "Retry Pattern",
-     "Bulkhead Pattern",
-     "Idempotency",
-     "Distributed Transactions"
+     "Bulkhead Pattern"
+    ]
+   },
+   {
+    "id": "ar-5-4",
+    "title": "System Design на собеседовании: сервис коротких ссылок",
+    "section": "5-4",
+    "level": "advanced",
+    "topics": [
+     "Уточнение требований",
+     "Оценка нагрузки",
+     "Схема",
+     "Хранение",
+     "Узкие места",
+     "Развитие"
+    ]
+   },
+   {
+    "id": "ar-6-1",
+    "title": "Итоговый проект: архитектура доставки еды",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
+     "Контексты",
+     "Модули",
+     "События",
+     "Данные",
+     "Сбои",
+     "Решения ADR",
+     "План роста"
     ]
    }
   ]
@@ -5069,100 +7688,187 @@ window.CATALOG = [
   "description": "NumPy, Pandas, визуализация данных и статистика.",
   "plan": [
    {
-    "id": "data-153-1",
-    "title": "NumPy — часть 1",
-    "section": "153",
-    "level": "advanced",
+    "id": "da-1-1",
+    "title": "Что такое анализ данных. Инструменты",
+    "section": "1-1",
+    "level": "beginner",
+    "topics": [
+     "Этапы анализа",
+     "Типы данных",
+     "Jupyter Notebook",
+     "Библиотеки Python",
+     "Вопрос и вывод"
+    ]
+   },
+   {
+    "id": "da-1-2",
+    "title": "NumPy: массивы",
+    "section": "1-2",
+    "level": "beginner",
     "topics": [
      "NumPy Arrays",
      "ndarray",
      "Array Creation",
-     "Array Indexing",
-     "Array Slicing",
-     "Array Reshaping",
-     "Array Broadcasting",
-     "Array Operations",
-     "Universal Functions",
-     "Vectorization"
+     "`dtype`",
+     "`shape`",
+     "Array Reshaping"
     ]
    },
    {
-    "id": "data-153-2",
-    "title": "NumPy — часть 2",
-    "section": "153",
-    "level": "advanced",
+    "id": "da-1-3",
+    "title": "NumPy: индексы, срезы, фильтры",
+    "section": "1-3",
+    "level": "beginner",
     "topics": [
+     "Array Indexing",
+     "Array Slicing",
+     "Array Filtering",
+     "Views",
+     "Copies",
+     "Маски"
+    ]
+   },
+   {
+    "id": "da-1-4",
+    "title": "NumPy: вычисления",
+    "section": "1-4",
+    "level": "beginner",
+    "topics": [
+     "Array Operations",
+     "Universal Functions",
+     "Vectorization",
+     "Array Broadcasting",
      "Array Aggregation",
+     "Оси"
+    ]
+   },
+   {
+    "id": "da-1-5",
+    "title": "NumPy: линейная алгебра, случайные числа, сортировка",
+    "section": "1-5",
+    "level": "beginner",
+    "topics": [
      "Linear Algebra",
      "Random Sampling",
      "Array Sorting",
-     "Array Filtering",
      "Memory Layout",
-     "Views",
-     "Copies",
      "Masked Arrays"
     ]
    },
    {
-    "id": "data-154-1",
-    "title": "Pandas — часть 1",
-    "section": "154",
-    "level": "advanced",
+    "id": "da-2-1",
+    "title": "Pandas: Series и DataFrame",
+    "section": "2-1",
+    "level": "beginner",
     "topics": [
      "Series",
      "DataFrame",
      "Index",
+     "Первый взгляд на данные",
+     "Типы столбцов"
+    ]
+   },
+   {
+    "id": "da-2-2",
+    "title": "Pandas: выборка и фильтрация",
+    "section": "2-2",
+    "level": "beginner",
+    "topics": [
+     "Data Selection",
+     "`loc` и `iloc`",
+     "Data Filtering",
+     "`query`",
+     "Новые столбцы",
+     "Сортировка"
+    ]
+   },
+   {
+    "id": "da-2-3",
+    "title": "Pandas: загрузка и сохранение",
+    "section": "2-3",
+    "level": "intermediate",
+    "topics": [
      "Data Import",
      "Data Export",
      "CSV Reading",
      "Excel Reading",
      "JSON Reading",
-     "Data Selection",
-     "Data Filtering",
-     "Data Cleaning"
+     "Даты и типы при чтении"
     ]
    },
    {
-    "id": "data-154-2",
-    "title": "Pandas — часть 2",
-    "section": "154",
-    "level": "advanced",
+    "id": "da-2-4",
+    "title": "Pandas: очистка данных",
+    "section": "2-4",
+    "level": "intermediate",
     "topics": [
+     "Data Cleaning",
      "Missing Values",
      "Duplicate Values",
-     "Data Transformation",
+     "Выбросы",
+     "Исправление типов",
+     "String Processing"
+    ]
+   },
+   {
+    "id": "da-2-5",
+    "title": "Pandas: группировка",
+    "section": "2-5",
+    "level": "intermediate",
+    "topics": [
      "GroupBy",
      "Aggregation",
+     "`transform`",
+     "Pivot Tables",
+     "Доли и рейтинги"
+    ]
+   },
+   {
+    "id": "da-2-6",
+    "title": "Pandas: объединение и форма таблиц",
+    "section": "2-6",
+    "level": "intermediate",
+    "topics": [
      "Merge",
      "Join",
      "Concatenation",
-     "Pivot Tables",
      "Melt",
-     "Apply"
+     "Data Transformation",
+     "Проверка соединения"
     ]
    },
    {
-    "id": "data-154-3",
-    "title": "Pandas — часть 3",
-    "section": "154",
-    "level": "advanced",
+    "id": "da-2-7",
+    "title": "Pandas: даты и временные ряды",
+    "section": "2-7",
+    "level": "intermediate",
     "topics": [
+     "Datetime Processing",
+     "Resampling",
+     "Rolling Windows",
+     "Сдвиги",
+     "Сезонность"
+    ]
+   },
+   {
+    "id": "da-2-8",
+    "title": "Pandas: apply, категории, MultiIndex, скорость",
+    "section": "2-8",
+    "level": "intermediate",
+    "topics": [
+     "Apply",
      "Map",
      "Vectorized Operations",
-     "Datetime Processing",
-     "String Processing",
      "Categorical Data",
      "MultiIndex",
-     "Rolling Windows",
-     "Resampling",
      "Performance Optimization"
     ]
    },
    {
-    "id": "data-155-1",
-    "title": "Визуализация данных — часть 1",
-    "section": "155",
-    "level": "advanced",
+    "id": "da-3-1",
+    "title": "Matplotlib: основные графики",
+    "section": "3-1",
+    "level": "intermediate",
     "topics": [
      "Matplotlib",
      "Pyplot",
@@ -5170,21 +7876,31 @@ window.CATALOG = [
      "Axes",
      "Line Charts",
      "Bar Charts",
-     "Histograms",
-     "Scatter Plots",
      "Pie Charts",
-     "Box Plots"
+     "Какой график выбрать"
     ]
    },
    {
-    "id": "data-155-2",
-    "title": "Визуализация данных — часть 2",
-    "section": "155",
-    "level": "advanced",
+    "id": "da-3-2",
+    "title": "Распределения и оформление графиков",
+    "section": "3-2",
+    "level": "intermediate",
     "topics": [
+     "Histograms",
+     "Scatter Plots",
+     "Box Plots",
      "Heatmaps",
      "Subplots",
      "Plot Styling",
+     "Обманчивые графики"
+    ]
+   },
+   {
+    "id": "da-3-3",
+    "title": "Seaborn, Plotly и панели",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
      "Seaborn",
      "Plotly",
      "Bokeh",
@@ -5195,9 +7911,9 @@ window.CATALOG = [
     ]
    },
    {
-    "id": "data-156-1",
-    "title": "Статистика — часть 1",
-    "section": "156",
+    "id": "da-4-1",
+    "title": "Описательная статистика",
+    "section": "4-1",
     "level": "advanced",
     "topics": [
      "Descriptive Statistics",
@@ -5207,25 +7923,62 @@ window.CATALOG = [
      "Variance",
      "Standard Deviation",
      "Percentiles",
-     "Probability",
-     "Probability Distributions"
+     "Correlation"
     ]
    },
    {
-    "id": "data-156-2",
-    "title": "Статистика — часть 2",
-    "section": "156",
+    "id": "da-4-2",
+    "title": "Вероятность и распределения",
+    "section": "4-2",
     "level": "advanced",
     "topics": [
+     "Probability",
+     "Probability Distributions",
      "Normal Distribution",
      "Binomial Distribution",
-     "Hypothesis Testing",
-     "Confidence Intervals",
-     "Correlation",
-     "Regression",
-     "Sampling",
-     "Statistical Significance",
+     "Условная вероятность",
      "Bayesian Statistics"
+    ]
+   },
+   {
+    "id": "da-4-3",
+    "title": "Выборки, интервалы и проверка гипотез",
+    "section": "4-3",
+    "level": "advanced",
+    "topics": [
+     "Sampling",
+     "Confidence Intervals",
+     "Hypothesis Testing",
+     "Statistical Significance",
+     "A/B-тест",
+     "Ошибки первого и второго рода"
+    ]
+   },
+   {
+    "id": "da-4-4",
+    "title": "Регрессия и зависимость",
+    "section": "4-4",
+    "level": "advanced",
+    "topics": [
+     "Regression",
+     "Линейная регрессия",
+     "Качество модели",
+     "Корреляция и причина",
+     "Остатки"
+    ]
+   },
+   {
+    "id": "da-5-1",
+    "title": "Итоговый проект: анализ продаж",
+    "section": "5-1",
+    "level": "advanced",
+    "topics": [
+     "Постановка вопроса",
+     "Очистка",
+     "Показатели",
+     "Когорты и ABC-анализ",
+     "Графики",
+     "Выводы"
     ]
    }
   ]
@@ -5238,10 +7991,10 @@ window.CATALOG = [
   "description": "Машинное обучение, scikit-learn, deep learning, AI-фреймворки и LLM.",
   "plan": [
    {
-    "id": "ai-157-1",
-    "title": "Основы машинного обучения — часть 1",
-    "section": "157",
-    "level": "advanced",
+    "id": "ai-1-1",
+    "title": "Что такое ИИ и машинное обучение",
+    "section": "1-1",
+    "level": "beginner",
     "topics": [
      "Artificial Intelligence",
      "Machine Learning",
@@ -5249,16 +8002,42 @@ window.CATALOG = [
      "Supervised Learning",
      "Unsupervised Learning",
      "Semi-Supervised Learning",
-     "Reinforcement Learning",
-     "Feature Engineering",
-     "Data Preprocessing"
+     "Reinforcement Learning"
     ]
    },
    {
-    "id": "ai-157-2",
-    "title": "Основы машинного обучения — часть 2",
-    "section": "157",
-    "level": "advanced",
+    "id": "ai-1-2",
+    "title": "Математика для ML: векторы, матрицы, производные",
+    "section": "1-2",
+    "level": "beginner",
+    "topics": [
+     "Векторы и расстояния",
+     "Скалярное произведение",
+     "Матрицы",
+     "Производная",
+     "Вероятность",
+     "NumPy"
+    ]
+   },
+   {
+    "id": "ai-1-3",
+    "title": "Подготовка данных и признаков",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
+     "Data Preprocessing",
+     "Feature Engineering",
+     "Масштабирование",
+     "Кодирование категорий",
+     "Пропуски",
+     "Feature Selection"
+    ]
+   },
+   {
+    "id": "ai-1-4",
+    "title": "Обучение и проверка модели",
+    "section": "1-4",
+    "level": "beginner",
     "topics": [
      "Training",
      "Validation",
@@ -5266,125 +8045,251 @@ window.CATALOG = [
      "Overfitting",
      "Underfitting",
      "Cross-Validation",
-     "Hyperparameter Tuning",
+     "Утечка данных"
+    ]
+   },
+   {
+    "id": "ai-2-1",
+    "title": "Линейная регрессия и градиентный спуск",
+    "section": "2-1",
+    "level": "intermediate",
+    "topics": [
+     "Regression",
+     "Loss Functions",
+     "Gradient Descent",
+     "Скорость обучения",
+     "Регуляризация",
+     "Метрики регрессии"
+    ]
+   },
+   {
+    "id": "ai-2-2",
+    "title": "Классификация и метрики",
+    "section": "2-2",
+    "level": "intermediate",
+    "topics": [
+     "Classification",
+     "Логистическая регрессия",
+     "Metrics",
+     "Точность, полнота, F1",
+     "ROC-AUC",
      "Model Evaluation"
     ]
    },
    {
-    "id": "ai-158",
-    "title": "Scikit-learn",
-    "section": "158",
-    "level": "advanced",
+    "id": "ai-2-3",
+    "title": "Ближайшие соседи, деревья и ансамбли",
+    "section": "2-3",
+    "level": "intermediate",
+    "topics": [
+     "k ближайших соседей",
+     "Дерево решений",
+     "Случайный лес",
+     "Градиентный бустинг",
+     "Важность признаков"
+    ]
+   },
+   {
+    "id": "ai-2-4",
+    "title": "Обучение без учителя",
+    "section": "2-4",
+    "level": "intermediate",
+    "topics": [
+     "Clustering",
+     "k-means",
+     "Dimensionality Reduction",
+     "PCA",
+     "Поиск аномалий"
+    ]
+   },
+   {
+    "id": "ai-2-5",
+    "title": "Scikit-learn на практике",
+    "section": "2-5",
+    "level": "intermediate",
     "topics": [
      "Estimators",
-     "Transformers",
+     "Transformers в scikit-learn",
      "Pipelines",
      "Preprocessing",
-     "Feature Selection",
-     "Classification",
-     "Regression",
-     "Clustering",
-     "Dimensionality Reduction",
      "Model Selection",
+     "Hyperparameter Tuning",
      "GridSearchCV",
      "RandomizedSearchCV",
-     "Metrics",
      "Model Persistence"
     ]
    },
    {
-    "id": "ai-159-1",
-    "title": "Deep Learning — часть 1",
-    "section": "159",
-    "level": "advanced",
+    "id": "ai-3-1",
+    "title": "Нейронная сеть с нуля",
+    "section": "3-1",
+    "level": "intermediate",
     "topics": [
      "Neural Networks",
      "Perceptrons",
      "Activation Functions",
-     "Loss Functions",
      "Backpropagation",
-     "Gradient Descent",
-     "Optimizers",
-     "CNN"
+     "Optimizers"
     ]
    },
    {
-    "id": "ai-159-2",
-    "title": "Deep Learning — часть 2",
-    "section": "159",
-    "level": "advanced",
+    "id": "ai-3-2",
+    "title": "Свёрточные сети и изображения",
+    "section": "3-2",
+    "level": "intermediate",
     "topics": [
-     "RNN",
-     "LSTM",
-     "GRU",
-     "Transformers",
-     "Attention Mechanism",
-     "Embeddings",
+     "CNN",
+     "Свёртка",
+     "Пулинг",
+     "Аугментация",
      "Transfer Learning"
     ]
    },
    {
-    "id": "ai-160",
-    "title": "AI Frameworks",
-    "section": "160",
+    "id": "ai-3-3",
+    "title": "Последовательности: RNN, LSTM, внимание",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
+     "RNN",
+     "LSTM",
+     "GRU",
+     "Attention Mechanism",
+     "Embeddings"
+    ]
+   },
+   {
+    "id": "ai-3-4",
+    "title": "PyTorch, TensorFlow, Keras, JAX",
+    "section": "3-4",
     "level": "advanced",
     "topics": [
      "PyTorch",
      "TensorFlow",
      "Keras",
      "JAX",
-     "Hugging Face",
-     "Transformers",
-     "Datasets",
-     "Tokenizers",
-     "Model Training",
-     "Model Fine-Tuning",
-     "Model Evaluation",
-     "Model Deployment"
+     "Тензоры",
+     "Цикл обучения",
+     "Model Training"
     ]
    },
    {
-    "id": "ai-161-1",
-    "title": "Generative AI и LLM — часть 1",
-    "section": "161",
+    "id": "ai-4-1",
+    "title": "Трансформеры и языковые модели",
+    "section": "4-1",
     "level": "advanced",
     "topics": [
      "Large Language Models",
      "GPT Architecture",
      "Transformer Architecture",
      "Tokenization",
+     "Context Windows",
+     "Выбор следующего слова"
+    ]
+   },
+   {
+    "id": "ai-4-2",
+    "title": "Hugging Face и дообучение",
+    "section": "4-2",
+    "level": "advanced",
+    "topics": [
+     "Hugging Face",
+     "Transformers",
+     "Datasets",
+     "Tokenizers",
+     "Fine-Tuning",
+     "Model Fine-Tuning",
+     "LoRA",
+     "QLoRA",
+     "Quantization"
+    ]
+   },
+   {
+    "id": "ai-4-3",
+    "title": "Промпты и работа с LLM из кода",
+    "section": "4-3",
+    "level": "advanced",
+    "topics": [
      "Prompt Engineering",
      "System Prompts",
-     "Context Windows",
-     "Embeddings",
+     "Примеры в промпте",
+     "Структурированный ответ",
+     "Tool Calling",
+     "Function Calling",
+     "Ошибки модели"
+    ]
+   },
+   {
+    "id": "ai-4-4",
+    "title": "Поиск по смыслу и RAG",
+    "section": "4-4",
+    "level": "advanced",
+    "topics": [
      "Vector Databases",
      "Semantic Search",
      "Retrieval-Augmented Generation",
      "RAG",
-     "Fine-Tuning",
-     "LoRA"
+     "Разбиение на фрагменты",
+     "Проверка качества поиска"
     ]
    },
    {
-    "id": "ai-161-2",
-    "title": "Generative AI и LLM — часть 2",
-    "section": "161",
+    "id": "ai-4-5",
+    "title": "ИИ-агенты",
+    "section": "4-5",
     "level": "advanced",
     "topics": [
-     "QLoRA",
-     "Quantization",
-     "Inference",
-     "Model Serving",
-     "LLM Evaluation",
      "AI Agents",
-     "Tool Calling",
-     "Function Calling",
      "Agent Workflows",
      "LangChain",
      "LangGraph",
      "LlamaIndex",
+     "Память агента",
+     "Безопасность агентов"
+    ]
+   },
+   {
+    "id": "ai-4-6",
+    "title": "Запуск моделей и оценка",
+    "section": "4-6",
+    "level": "advanced",
+    "topics": [
+     "Inference",
+     "Model Serving",
      "Ollama",
-     "vLLM"
+     "vLLM",
+     "LLM Evaluation",
+     "Model Deployment",
+     "Стоимость и задержка"
+    ]
+   },
+   {
+    "id": "ai-5-1",
+    "title": "Этика, риски и мониторинг моделей",
+    "section": "5-1",
+    "level": "advanced",
+    "topics": [
+     "Смещение данных",
+     "Приватность",
+     "Галлюцинации",
+     "Дрейф данных",
+     "Мониторинг",
+     "Документация модели"
+    ]
+   },
+   {
+    "id": "ai-6-1",
+    "title": "Итоговый проект: классификатор обращений",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
+     "Постановка задачи",
+     "Данные",
+     "Базовая модель",
+     "Метрики",
+     "Улучшение",
+     "Запуск",
+     "Отчёт"
     ]
    }
   ]
@@ -5397,36 +8302,219 @@ window.CATALOG = [
   "description": "Автоматизация файлов, браузера, задач, отчётов, почты и Excel.",
   "plan": [
    {
-    "id": "automation-162-1",
-    "title": "Автоматизация — часть 1",
-    "section": "162",
-    "level": "advanced",
+    "id": "au-1-1",
+    "title": "Что автоматизировать и как",
+    "section": "1-1",
+    "level": "beginner",
     "topics": [
-     "File Automation",
-     "Folder Automation",
-     "Web Automation",
-     "Browser Automation",
-     "Selenium",
-     "Playwright",
-     "Requests Automation",
-     "Task Scheduling",
-     "Keyboard Automation"
+     "Поиск рутины",
+     "Расчёт выгоды",
+     "План скрипта",
+     "Аргументы командной строки",
+     "Режим пробного запуска"
     ]
    },
    {
-    "id": "automation-162-2",
-    "title": "Автоматизация — часть 2",
-    "section": "162",
+    "id": "au-1-2",
+    "title": "Файлы и папки",
+    "section": "1-2",
+    "level": "beginner",
+    "topics": [
+     "File Automation",
+     "Folder Automation",
+     "`pathlib`",
+     "`shutil`",
+     "Поиск по шаблону",
+     "Безопасное удаление"
+    ]
+   },
+   {
+    "id": "au-1-3",
+    "title": "Переименование, сортировка, архивы",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
+     "Массовое переименование",
+     "Раскладка по папкам",
+     "Поиск копий",
+     "ZIP-архивы",
+     "Резервная копия"
+    ]
+   },
+   {
+    "id": "au-1-4",
+    "title": "Текст, CSV и журналы",
+    "section": "1-4",
+    "level": "beginner",
+    "topics": [
+     "Обработка текста",
+     "Сводка из CSV",
+     "Разбор журнала",
+     "Шаблоны писем",
+     "Журнал работы скрипта"
+    ]
+   },
+   {
+    "id": "au-2-1",
+    "title": "Excel",
+    "section": "2-1",
+    "level": "intermediate",
+    "topics": [
+     "Excel Automation",
+     "openpyxl",
+     "Формулы и стили",
+     "Сводный отчёт",
+     "pandas и Excel"
+    ]
+   },
+   {
+    "id": "au-2-2",
+    "title": "PDF, Word и отчёты",
+    "section": "2-2",
+    "level": "intermediate",
+    "topics": [
+     "Report Generation",
+     "Word",
+     "PDF",
+     "HTML-отчёт",
+     "Графики в отчёте"
+    ]
+   },
+   {
+    "id": "au-2-3",
+    "title": "Почта",
+    "section": "2-3",
+    "level": "intermediate",
+    "topics": [
+     "Email Automation",
+     "Письмо с вложением",
+     "`smtplib`",
+     "Чтение почты",
+     "Пароли приложений",
+     "Правила рассылок"
+    ]
+   },
+   {
+    "id": "au-2-4",
+    "title": "Запросы к сайтам и API",
+    "section": "2-4",
+    "level": "intermediate",
+    "topics": [
+     "Requests Automation",
+     "Web Automation",
+     "Разбор HTML",
+     "robots.txt и правила",
+     "Паузы и повторы"
+    ]
+   },
+   {
+    "id": "au-2-5",
+    "title": "Запуск по расписанию",
+    "section": "2-5",
+    "level": "intermediate",
+    "topics": [
+     "Task Scheduling",
+     "cron",
+     "Планировщик Windows",
+     "Библиотека schedule",
+     "Защита от двойного запуска",
+     "Уведомления"
+    ]
+   },
+   {
+    "id": "au-3-1",
+    "title": "Браузер: Playwright",
+    "section": "3-1",
     "level": "advanced",
     "topics": [
+     "Browser Automation",
+     "Playwright",
+     "Локаторы",
+     "Ожидания",
+     "Скриншоты",
+     "Скачивание файлов"
+    ]
+   },
+   {
+    "id": "au-3-2",
+    "title": "Браузер: Selenium",
+    "section": "3-2",
+    "level": "advanced",
+    "topics": [
+     "Selenium",
+     "WebDriver",
+     "Явные ожидания",
+     "Page Object",
+     "Selenium или Playwright"
+    ]
+   },
+   {
+    "id": "au-3-3",
+    "title": "Мышь и клавиатура",
+    "section": "3-3",
+    "level": "advanced",
+    "topics": [
+     "Keyboard Automation",
      "Mouse Automation",
      "PyAutoGUI",
+     "Поиск по картинке",
+     "Аварийная остановка",
+     "RPA"
+    ]
+   },
+   {
+    "id": "au-3-4",
+    "title": "Telegram-бот помощник",
+    "section": "3-4",
+    "level": "advanced",
+    "topics": [
+     "Бот",
+     "Команды",
+     "Уведомления",
+     "Доступ по списку",
+     "Хранение токена"
+    ]
+   },
+   {
+    "id": "au-3-5",
+    "title": "n8n и связка сервисов",
+    "section": "3-5",
+    "level": "advanced",
+    "topics": [
      "Workflow Automation",
      "n8n Integration",
-     "RPA",
-     "Report Generation",
-     "Email Automation",
-     "Excel Automation"
+     "Узлы и триггеры",
+     "Вебхуки",
+     "Когда код, а когда n8n"
+    ]
+   },
+   {
+    "id": "au-3-6",
+    "title": "Надёжные скрипты",
+    "section": "3-6",
+    "level": "advanced",
+    "topics": [
+     "Обработка ошибок",
+     "Повторы",
+     "Идемпотентность",
+     "Конфигурация",
+     "Журнал",
+     "Тестирование скрипта"
+    ]
+   },
+   {
+    "id": "au-4-1",
+    "title": "Итоговый проект: ежедневный отчёт",
+    "section": "4-1",
+    "level": "advanced",
+    "topics": [
+     "Требования",
+     "Сбор данных",
+     "Проверка",
+     "Отчёт",
+     "Отправка",
+     "Расписание",
+     "Наблюдение"
     ]
    }
   ]

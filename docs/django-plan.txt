@@ -1,0 +1,152 @@
+# Django и DRF: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## dj-1-1 | Установка Django и первый проект
+- Django Installation
+- Django Project
+- `manage.py`
+- Структура файлов
+- Сервер разработки
+- Django Settings
+## dj-1-2 | Приложения, URL и представления
+- Django Apps
+- Django URL Dispatcher
+- Views
+- Function-Based Views
+- Параметры пути
+- `reverse`
+## dj-1-3 | Шаблоны и статические файлы
+- Templates
+- Template Language
+- Наследование
+- Фильтры и теги
+- Static Files
+- Экранирование
+## dj-1-4 | Модели и миграции
+- Models
+- Типы полей
+- Migrations
+- `makemigrations` и `migrate`
+- Meta
+- `__str__`
+## dj-1-5 | Django ORM: запросы
+- Django ORM
+- QuerySets
+- `filter`, `exclude`, `get`
+- Сортировка
+- Поиск по полям
+- Ленивость
+## dj-1-6 | Админ-панель
+- Admin Panel
+- `ModelAdmin`
+- Списки и фильтры
+- Поиск
+- Действия
+- Inline
+!intermediate
+## dj-2-1 | Связи моделей и сложные запросы
+- ForeignKey, ManyToMany, OneToOne
+- `select_related`
+- `prefetch_related`
+- `annotate` и `aggregate`
+- `Q` и `F`
+- Managers
+## dj-2-2 | Формы и ModelForms
+- Forms
+- ModelForms
+- Проверка данных
+- `clean`
+- CSRF
+- Загрузка файлов
+## dj-2-3 | Class-Based Views
+- Class-Based Views
+- `ListView`
+- `DetailView`
+- `CreateView`
+- Mixins
+- Пагинация
+- Функция или класс
+## dj-2-4 | Пользователи: вход и регистрация
+- Authentication
+- Users
+- Своя модель пользователя
+- Вход и выход
+- Смена пароля
+- `login_required`
+## dj-2-5 | Права, группы, сессии
+- Authorization
+- Groups
+- Permissions
+- Права на объект
+- Sessions
+- Messages
+## dj-3-1 | Middleware, сигналы, команды
+- Middleware
+- Signals
+- Свои команды `manage.py`
+- Контекстные процессоры
+- Когда не нужны сигналы
+## dj-3-2 | Кеш, скорость и фоновые задачи
+- Django Cache
+- Redis
+- Оптимизация запросов
+- Индексы
+- Celery
+- Асинхронные представления
+## dj-3-3 | Тестирование Django
+- Django Testing
+- `TestCase`
+- Клиент
+- Фабрики
+- Проверка запросов
+- pytest-django
+!advanced
+## dj-4-1 | DRF: сериализаторы
+- Django REST Framework
+- Serializers
+- ModelSerializers
+- Проверка
+- Nested Serializers
+- Вычисляемые поля
+## dj-4-2 | DRF: APIView, Generic Views, ViewSets
+- APIView
+- Generic Views
+- ViewSets
+- Routers
+- Свои действия `@action`
+## dj-4-3 | DRF: доступ и ограничение запросов
+- DRF Authentication
+- DRF Permissions
+- Токены и JWT
+- Throttling
+- Права на объект
+## dj-4-4 | DRF: пагинация, фильтры, версии, документация
+- Pagination
+- Filtering
+- Versioning
+- Parsers
+- Renderers
+- API Documentation
+- API Testing
+## dj-5-1 | Безопасность Django
+- Django Security
+- `check --deploy`
+- Настройки HTTPS
+- Инъекции и XSS
+- Загрузка файлов
+- Секреты
+## dj-5-2 | Развёртывание Django
+- Django Deployment
+- Gunicorn и ASGI
+- Nginx
+- `collectstatic`
+- PostgreSQL
+- Docker
+- Миграции без простоя
+## dj-6-1 | Итоговый проект: блог с API
+- Требования
+- Модели
+- Страницы
+- Права
+- API
+- Тесты
+- Запуск

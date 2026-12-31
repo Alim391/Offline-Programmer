@@ -1,0 +1,159 @@
+# REST API и интеграции: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## ap-1-1 | Что такое API: договор между программами
+- API Fundamentals
+- Клиент и сервер
+- JSON APIs
+- XML APIs
+- Документация
+- Первый запрос
+- curl и Postman
+## ap-1-2 | REST: принципы и ресурсы
+- REST Architecture
+- REST Principles
+- Resource Design
+- Endpoint Design
+- CRUD APIs
+- Имена путей
+## ap-1-3 | Методы и коды ответа в API
+- HTTP Status Codes
+- Идемпотентные методы
+- 201 и Location
+- 204
+- 400, 401, 403, 404, 409, 422
+- PUT и PATCH
+## ap-1-4 | Проверка запроса и ответ
+- Request Validation
+- Response Serialization
+- Error Handling
+- Problem Details
+- Даты, деньги, перечисления
+!intermediate
+## ap-2-1 | Списки: пагинация, фильтры, сортировка, поиск
+- Pagination
+- Смещение и курсор
+- Filtering
+- Sorting
+- Searching
+- Выбор полей
+## ap-2-2 | Ключи и токены доступа
+- API Authentication
+- API Keys
+- Basic Authentication
+- Bearer Authentication
+- Authorization
+- Хранение ключей
+## ap-2-3 | JWT и OAuth 2.0
+- JWT
+- OAuth 2.0
+- Authorization Code и PKCE
+- Refresh Tokens
+- Scopes
+- OpenID Connect
+## ap-2-4 | Версии, лимиты, идемпотентность
+- API Versioning
+- Rate Limiting
+- Token Bucket
+- Idempotency
+- Ключ идемпотентности
+- Устаревание
+## ap-2-5 | OpenAPI, документация и тесты API
+- API Documentation
+- OpenAPI
+- Swagger
+- Контракт
+- API Testing
+- Mock-сервер
+## ap-3-1 | Клиент чужого API
+- REST API Integration
+- Third-Party Integrations
+- API Timeouts
+- API Retries
+- API Rate Limits
+- API Error Handling
+- API Pagination
+- API Filtering
+## ap-3-2 | Вебхуки
+- Webhooks
+- Webhook Verification
+- Webhook Security
+- Подпись HMAC
+- Повторная доставка
+- Порядок событий
+!advanced
+## ap-4-1 | GraphQL: схема и запросы
+- GraphQL Basics
+- Schema
+- Types
+- Queries
+- Input Types
+- Фрагменты и переменные
+- GraphQL Validation
+## ap-4-2 | GraphQL: сервер на Python
+- Mutations
+- Resolvers
+- Subscriptions
+- Graphene
+- Strawberry
+- Ariadne
+- Проблема N+1
+- Ограничение глубины
+## ap-4-3 | WebSockets: протокол и клиент
+- WebSocket Protocol
+- WebSocket Client
+- Connection Lifecycle
+- Events
+- Reconnection
+- Ping и pong
+## ap-4-4 | WebSockets: сервер реального времени
+- WebSocket Server
+- Broadcasting
+- Rooms
+- WebSocket Authentication
+- Real-Time Communication
+- FastAPI WebSockets
+- Django Channels
+- Масштабирование
+## ap-4-5 | gRPC и выбор стиля API
+- gRPC
+- Protocol Buffers
+- Потоки
+- Сравнение REST, GraphQL, gRPC, WebSocket
+- API Gateway
+## ap-5-1 | Telegram, WhatsApp, почта и SMS
+- Telegram Bot API
+- Long polling и вебхук
+- WhatsApp Business API
+- Email APIs
+- SMS APIs
+## ap-5-2 | Google, YouTube, Facebook, Instagram
+- Google APIs
+- Google Sheets API
+- Google Drive API
+- Gmail API
+- YouTube Data API
+- Facebook Graph API
+- Instagram API
+## ap-5-3 | Платежи, облака, путешествия
+- Payment APIs
+- Stripe
+- PayPal
+- Cloudflare API
+- AWS API
+- Travel APIs
+- Сверка платежей
+## ap-5-4 | Безопасность API
+- API Security
+- BOLA
+- Массовое присваивание
+- Утечка данных
+- Журнал и аудит
+- Чек-лист OWASP API
+## ap-6-1 | Итоговый проект: API магазина с оплатой и вебхуком
+- Контракт
+- Ресурсы
+- Идемпотентный платёж
+- Вебхук
+- Ошибки
+- Тесты
+- Документация
