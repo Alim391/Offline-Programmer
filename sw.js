@@ -1,6 +1,6 @@
 // Service worker: keeps the whole app in a local cache so it works fully offline.
 // Bump CACHE_VERSION together with APP_VERSION (js/config.js) and version.json on every release.
-const CACHE_VERSION = "0.13.0";
+const CACHE_VERSION = "0.14.0";
 const CACHE = "op-cache-" + CACHE_VERSION;
 const ASSETS = [
   "./",
@@ -24,6 +24,13 @@ const ASSETS = [
   // content:start
   "content/catalog.js",
   "content/i18n-index.js",
+  "content/lessons/algorithms-p01.js",
+  "content/lessons/algorithms-p02.js",
+  "content/lessons/algorithms-p03.js",
+  "content/lessons/algorithms-p04.js",
+  "content/lessons/algorithms-p05.js",
+  "content/lessons/algorithms-p06.js",
+  "content/lessons/algorithms-p07.js",
   "content/lessons/basics-p01.js",
   "content/lessons/basics-p02.js",
   "content/lessons/basics-p03.js",
@@ -159,6 +166,20 @@ const ASSETS = [
   "content/lessons/python-j40.js",
   "content/lessons/python-j41.js",
   "content/lessons/python-j42.js",
+  "content/lessons/regex-p01.js",
+  "content/lessons/regex-p02.js",
+  "content/lessons/regex-p03.js",
+  "content/lessons/regex-p04.js",
+  "content/lessons/testing-p01.js",
+  "content/lessons/testing-p02.js",
+  "content/lessons/testing-p03.js",
+  "content/lessons/testing-p04.js",
+  "content/lessons/testing-p05.js",
+  "content/lessons/web-p01.js",
+  "content/lessons/web-p02.js",
+  "content/lessons/web-p03.js",
+  "content/lessons/web-p04.js",
+  "content/lessons/web-p05.js",
   "content/i18n/ar/titles.js",
   "content/i18n/bn/titles.js",
   "content/i18n/en/python-a01.js",
