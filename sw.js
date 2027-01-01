@@ -1,6 +1,6 @@
 // Service worker: keeps the whole app in a local cache so it works fully offline.
 // Bump CACHE_VERSION together with APP_VERSION (js/config.js) and version.json on every release.
-const CACHE_VERSION = "0.16.0";
+const CACHE_VERSION = "0.17.0";
 const CACHE = "op-cache-" + CACHE_VERSION;
 const ASSETS = [
   "./",
@@ -28,6 +28,12 @@ const ASSETS = [
   // content:start
   "content/catalog.js",
   "content/i18n-index.js",
+  "content/lessons/ai-p01.js",
+  "content/lessons/ai-p02.js",
+  "content/lessons/ai-p03.js",
+  "content/lessons/ai-p04.js",
+  "content/lessons/ai-p05.js",
+  "content/lessons/ai-p06.js",
   "content/lessons/algorithms-p01.js",
   "content/lessons/algorithms-p02.js",
   "content/lessons/algorithms-p03.js",
