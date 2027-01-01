@@ -1,0 +1,146 @@
+# Сети и основы Web: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## wb-1-1 | Интернет и Web: что происходит, когда вы открываете сайт
+- Интернет
+- World Wide Web
+- Client-Server Architecture
+- Request-Response
+- Frontend
+- Backend
+- Full Stack
+- Web Servers
+- Web Applications
+## wb-1-2 | Сети и IP-адреса
+- Computer Networks
+- IP Address
+- IPv4
+- Маска подсети
+- Частные адреса и NAT
+- IPv6
+- MAC Address
+- DHCP
+## wb-1-3 | TCP, UDP и порты
+- TCP
+- UDP
+- Ports
+- Рукопожатие TCP
+- Пакеты и потери
+- Уровни сети
+## wb-1-4 | DNS, домены и хостинг
+- DNS
+- Domain Names
+- Записи DNS
+- TTL
+- Hosting
+- Путь запроса DNS
+- Диагностика
+## wb-1-5 | URL и запрос HTTP
+- HTTP
+- Части URL
+- HTTP Methods
+- GET
+- POST
+- HEAD
+- OPTIONS
+- HTTP Headers
+- Request Body
+- Response Body
+## wb-1-6 | Ответ HTTP: коды состояния и Content-Type
+- HTTP Status Codes
+- Response
+- Content-Type
+- Перенаправления
+- PUT
+- PATCH
+- DELETE
+- Идемпотентность
+!intermediate
+## wb-2-1 | HTTPS, TLS и сертификаты
+- HTTPS
+- TLS
+- SSL
+- Сертификаты
+- Рукопожатие TLS
+- Смешанный контент
+- HSTS
+## wb-2-2 | Параметры, формы и JSON API
+- Query Parameters
+- Path Parameters
+- Кодирование URL
+- Формы
+- JSON API
+- REST
+- REST API
+## wb-2-3 | Cookies, сессии, вход пользователя
+- Cookies
+- Sessions
+- Authentication
+- Authorization
+- Токены
+- Атрибуты cookie
+## wb-2-4 | Кеширование и CDN
+- HTTP Caching
+- `Cache-Control`
+- ETag
+- CDN
+- Сброс кеша
+## wb-3-1 | urllib и http.client
+- urllib
+- urllib.parse
+- urllib.request
+- urllib.error
+- http.client
+## wb-3-2 | requests, httpx и aiohttp
+- requests
+- httpx
+- aiohttp
+- Сессии
+- Обработка ошибок
+- Асинхронные запросы
+## wb-3-3 | Надёжные запросы: таймауты, повторы, лимиты
+- Timeouts
+- Retries
+- Экспоненциальная пауза
+- Rate Limiting
+- Идемпотентность повторов
+!advanced
+## wb-4-1 | Сокеты: TCP
+- Sockets
+- `socket`
+- TCP Server
+- TCP Client
+- Bind
+- Listen
+- Accept
+- Connect
+- Send
+- Receive
+## wb-4-2 | Сокеты: UDP, таймауты, свой протокол
+- UDP Server
+- UDP Client
+- Socket Timeout
+- Socket Options
+- Network Protocols
+- Границы сообщений
+- Много клиентов
+## wb-4-3 | Прокси, балансировка, фаервол
+- Proxy
+- Reverse Proxy
+- Firewall
+- Балансировка
+- Nginx
+- CORS
+## wb-4-4 | WebSockets, SSE, GraphQL, HTTP/2 и HTTP/3
+- WebSockets
+- Server-Sent Events
+- GraphQL
+- HTTP/2
+- HTTP/3
+- Что выбрать
+## wb-5-1 | Итоговый проект: свой веб-сервер
+- Разбор запроса
+- Маршруты
+- Статические файлы
+- Коды ответов
+- Журнал
+- Безопасность путей

@@ -476,7 +476,7 @@ addCatalogTranslations("zh", {
     "title": "SELECT：查询与过滤"
   },
   "mysql-89": {
-    "title": "MySQL"
+    "title": "在 Python 中使用 MySQL 及功能概览"
   },
   "postgresql": {
     "title": "PostgreSQL",
@@ -489,10 +489,10 @@ addCatalogTranslations("zh", {
     "title": "PostgreSQL 数据类型"
   },
   "postgresql-88-1": {
-    "title": "PostgreSQL（第 1 部分）"
+    "title": "在 Python 中使用 PostgreSQL：psycopg、事务、索引、JSONB"
   },
   "postgresql-88-2": {
-    "title": "PostgreSQL（第 2 部分）"
+    "title": "数组、视图、搜索、EXPLAIN、迁移"
   },
   "python-pro": {
     "title": "Python 进阶",
@@ -724,145 +724,25 @@ addCatalogTranslations("zh", {
     "title": "数据格式",
     "description": "JSON、CSV、XML、YAML、TOML 等格式：在 Python 中读取、写入与处理。"
   },
-  "formats-80": {
-    "title": "JSON"
-  },
-  "formats-81": {
-    "title": "CSV"
-  },
-  "formats-82": {
-    "title": "XML"
-  },
-  "formats-83": {
-    "title": "YAML"
-  },
-  "formats-84": {
-    "title": "其他格式"
-  },
   "regex": {
     "title": "正则表达式",
     "description": "基于模式的文本搜索与处理：re 模块与正则表达式语法。"
-  },
-  "regex-78": {
-    "title": "re 模块"
-  },
-  "regex-79-1": {
-    "title": "正则表达式语法（第 1 部分）"
-  },
-  "regex-79-2": {
-    "title": "正则表达式语法（第 2 部分）"
-  },
-  "regex-79-3": {
-    "title": "正则表达式语法（第 3 部分）"
   },
   "algorithms": {
     "title": "算法与数据结构",
     "description": "算法复杂度、查找、排序、数据结构、图与算法思想。"
   },
-  "algorithms-69": {
-    "title": "算法基础"
-  },
-  "algorithms-70": {
-    "title": "查找"
-  },
-  "algorithms-71": {
-    "title": "排序"
-  },
-  "algorithms-72": {
-    "title": "线性数据结构"
-  },
-  "algorithms-73": {
-    "title": "非线性数据结构"
-  },
-  "algorithms-74": {
-    "title": "哈希结构"
-  },
-  "algorithms-75-1": {
-    "title": "图（第 1 部分）"
-  },
-  "algorithms-75-2": {
-    "title": "图（第 2 部分）"
-  },
-  "algorithms-76-1": {
-    "title": "算法思想（第 1 部分）"
-  },
-  "algorithms-76-2": {
-    "title": "算法思想（第 2 部分）"
-  },
-  "algorithms-77": {
-    "title": "算法实战题"
-  },
   "testing": {
     "title": "软件测试",
     "description": "unittest、pytest、mock、覆盖率以及其他类型的测试。"
-  },
-  "testing-92-1": {
-    "title": "测试基础（第 1 部分）"
-  },
-  "testing-92-2": {
-    "title": "测试基础（第 2 部分）"
-  },
-  "testing-93-1": {
-    "title": "unittest 模块（第 1 部分）"
-  },
-  "testing-93-2": {
-    "title": "unittest 模块（第 2 部分）"
-  },
-  "testing-94-1": {
-    "title": "Pytest（第 1 部分）"
-  },
-  "testing-94-2": {
-    "title": "Pytest（第 2 部分）"
-  },
-  "testing-94-3": {
-    "title": "Pytest（第 3 部分）"
-  },
-  "testing-95-1": {
-    "title": "Mock 测试（第 1 部分）"
-  },
-  "testing-95-2": {
-    "title": "Mock 测试（第 2 部分）"
-  },
-  "testing-96": {
-    "title": "其他测试类型"
   },
   "web": {
     "title": "网络与 Web 基础",
     "description": "网络与互联网的工作原理：TCP/IP、HTTP、套接字以及 Python 的 HTTP 库。"
   },
-  "web-106-1": {
-    "title": "网络基础（第 1 部分）"
-  },
-  "web-106-2": {
-    "title": "网络基础（第 2 部分）"
-  },
-  "web-107-1": {
-    "title": "使用 HTTP（第 1 部分）"
-  },
-  "web-107-2": {
-    "title": "使用 HTTP（第 2 部分）"
-  },
-  "web-110-1": {
-    "title": "Web 基础（第 1 部分）"
-  },
-  "web-110-2": {
-    "title": "Web 基础（第 2 部分）"
-  },
-  "web-108": {
-    "title": "Python 的 HTTP 库"
-  },
-  "web-109": {
-    "title": "套接字编程"
-  },
   "flask": {
     "title": "Flask",
     "description": "轻量级 Python Web 框架：路由、模板、表单与扩展。"
-  },
-  "flask-111-1": {
-    "title": "Flask（第 1 部分）"
-  },
-  "flask-111-2": {
-    "title": "Flask（第 2 部分）"
   },
   "fastapi": {
     "title": "FastAPI",
@@ -875,60 +755,21 @@ addCatalogTranslations("zh", {
     "title": "路径参数与查询参数"
   },
   "fastapi-113-1": {
-    "title": "FastAPI（第 1 部分）"
+    "title": "请求体、请求头、文件、响应模型"
   },
   "fastapi-113-2": {
-    "title": "FastAPI（第 2 部分）"
+    "title": "校验、依赖、中间件、OAuth2"
   },
   "fastapi-113-3": {
-    "title": "FastAPI（第 3 部分）"
+    "title": "CORS、WebSocket、OpenAPI、lifespan：概览"
   },
   "django": {
     "title": "Django 与 DRF",
     "description": "全功能 Web 框架 Django 与 Django REST Framework。"
   },
-  "django-112-1": {
-    "title": "Django（第 1 部分）"
-  },
-  "django-112-2": {
-    "title": "Django（第 2 部分）"
-  },
-  "django-112-3": {
-    "title": "Django（第 3 部分）"
-  },
-  "django-114-1": {
-    "title": "Django REST Framework（第 1 部分）"
-  },
-  "django-114-2": {
-    "title": "Django REST Framework（第 2 部分）"
-  },
   "api": {
     "title": "REST API 与集成",
     "description": "REST API 设计、GraphQL、WebSocket 以及与外部服务的集成。"
-  },
-  "api-115-1": {
-    "title": "REST API 开发（第 1 部分）"
-  },
-  "api-115-2": {
-    "title": "REST API 开发（第 2 部分）"
-  },
-  "api-116": {
-    "title": "GraphQL"
-  },
-  "api-117": {
-    "title": "WebSocket"
-  },
-  "api-118-1": {
-    "title": "API 集成（第 1 部分）"
-  },
-  "api-118-2": {
-    "title": "API 集成（第 2 部分）"
-  },
-  "api-119-1": {
-    "title": "常用集成（第 1 部分）"
-  },
-  "api-119-2": {
-    "title": "常用集成（第 2 部分）"
   },
   "docker": {
     "title": "Docker",
@@ -1034,177 +875,1065 @@ addCatalogTranslations("zh", {
     "title": "DevOps 与部署",
     "description": "Linux、服务器、日志、监控、CI/CD、部署与云计算。"
   },
-  "devops-140-1": {
-    "title": "Linux 基础（第 1 部分）"
-  },
-  "devops-140-2": {
-    "title": "Linux 基础（第 2 部分）"
-  },
-  "devops-141-1": {
-    "title": "服务器操作（第 1 部分）"
-  },
-  "devops-141-2": {
-    "title": "服务器操作（第 2 部分）"
-  },
-  "devops-124-1": {
-    "title": "日志（第 1 部分）"
-  },
-  "devops-124-2": {
-    "title": "日志（第 2 部分）"
-  },
-  "devops-125": {
-    "title": "监控"
-  },
-  "devops-143-1": {
-    "title": "CI/CD（第 1 部分）"
-  },
-  "devops-143-2": {
-    "title": "CI/CD（第 2 部分）"
-  },
-  "devops-144-1": {
-    "title": "部署 Python 应用（第 1 部分）"
-  },
-  "devops-144-2": {
-    "title": "部署 Python 应用（第 2 部分）"
-  },
-  "devops-145-1": {
-    "title": "云计算技术（第 1 部分）"
-  },
-  "devops-145-2": {
-    "title": "云计算技术（第 2 部分）"
-  },
   "security": {
     "title": "安全",
     "description": "信息安全基础、密码学与 Web 应用防护。"
-  },
-  "security-120": {
-    "title": "信息安全基础"
-  },
-  "security-121-1": {
-    "title": "密码学（第 1 部分）"
-  },
-  "security-121-2": {
-    "title": "密码学（第 2 部分）"
-  },
-  "security-122-1": {
-    "title": "Web 安全（第 1 部分）"
-  },
-  "security-122-2": {
-    "title": "Web 安全（第 2 部分）"
-  },
-  "security-123": {
-    "title": "Python 安全工具"
   },
   "architecture": {
     "title": "架构与系统设计",
     "description": "应用架构、设计模式、系统设计、缓存与消息队列。"
   },
-  "architecture-133-1": {
-    "title": "架构基础（第 1 部分）"
-  },
-  "architecture-133-2": {
-    "title": "架构基础（第 2 部分）"
-  },
-  "architecture-134-1": {
-    "title": "应用设计（第 1 部分）"
-  },
-  "architecture-134-2": {
-    "title": "应用设计（第 2 部分）"
-  },
-  "architecture-135-1": {
-    "title": "设计模式（第 1 部分）"
-  },
-  "architecture-135-2": {
-    "title": "设计模式（第 2 部分）"
-  },
-  "architecture-137-1": {
-    "title": "缓存（第 1 部分）"
-  },
-  "architecture-137-2": {
-    "title": "缓存（第 2 部分）"
-  },
-  "architecture-138-1": {
-    "title": "消息队列（第 1 部分）"
-  },
-  "architecture-138-2": {
-    "title": "消息队列（第 2 部分）"
-  },
-  "architecture-139": {
-    "title": "后台任务"
-  },
-  "architecture-136-1": {
-    "title": "系统设计（第 1 部分）"
-  },
-  "architecture-136-2": {
-    "title": "系统设计（第 2 部分）"
-  },
   "data": {
     "title": "数据分析",
     "description": "NumPy、Pandas、数据可视化与统计学。"
-  },
-  "data-153-1": {
-    "title": "NumPy（第 1 部分）"
-  },
-  "data-153-2": {
-    "title": "NumPy（第 2 部分）"
-  },
-  "data-154-1": {
-    "title": "Pandas（第 1 部分）"
-  },
-  "data-154-2": {
-    "title": "Pandas（第 2 部分）"
-  },
-  "data-154-3": {
-    "title": "Pandas（第 3 部分）"
-  },
-  "data-155-1": {
-    "title": "数据可视化（第 1 部分）"
-  },
-  "data-155-2": {
-    "title": "数据可视化（第 2 部分）"
-  },
-  "data-156-1": {
-    "title": "统计学（第 1 部分）"
-  },
-  "data-156-2": {
-    "title": "统计学（第 2 部分）"
   },
   "ai": {
     "title": "机器学习与人工智能",
     "description": "机器学习、scikit-learn、深度学习、AI 框架与大语言模型。"
   },
-  "ai-157-1": {
-    "title": "机器学习基础（第 1 部分）"
-  },
-  "ai-157-2": {
-    "title": "机器学习基础（第 2 部分）"
-  },
-  "ai-158": {
-    "title": "Scikit-learn"
-  },
-  "ai-159-1": {
-    "title": "深度学习（第 1 部分）"
-  },
-  "ai-159-2": {
-    "title": "深度学习（第 2 部分）"
-  },
-  "ai-160": {
-    "title": "AI 框架"
-  },
-  "ai-161-1": {
-    "title": "生成式 AI 与大语言模型（第 1 部分）"
-  },
-  "ai-161-2": {
-    "title": "生成式 AI 与大语言模型（第 2 部分）"
-  },
   "automation": {
     "title": "Python 自动化",
     "description": "自动化处理文件、浏览器、任务、报表、邮件与 Excel。"
   },
-  "automation-162-1": {
-    "title": "自动化（第 1 部分）"
+  "basics-2-1": {
+    "title": "计算机的组成：处理器、内存、磁盘、系统"
   },
-  "automation-162-2": {
-    "title": "自动化（第 2 部分）"
+  "basics-2-2": {
+    "title": "进制：二进制与十六进制"
+  },
+  "basics-2-3": {
+    "title": "计算机如何存储文本、图片和声音"
+  },
+  "basics-3-1": {
+    "title": "算法：从问题到步骤"
+  },
+  "basics-3-2": {
+    "title": "逻辑：真值表与复杂条件"
+  },
+  "basics-3-3": {
+    "title": "循环详解：计数器、累加器、标志、嵌套循环"
+  },
+  "basics-4-1": {
+    "title": "函数：把程序拆成小块"
+  },
+  "basics-4-2": {
+    "title": "列表：存储和处理数据集合"
+  },
+  "basics-4-3": {
+    "title": "字符串：处理文本"
+  },
+  "basics-4-4": {
+    "title": "字典、集合、栈与队列"
+  },
+  "basics-5-1": {
+    "title": "查找、排序与算法速度"
+  },
+  "basics-5-2": {
+    "title": "递归：函数调用自身"
+  },
+  "basics-6-1": {
+    "title": "错误、调试与测试"
+  },
+  "basics-6-2": {
+    "title": "整洁代码与项目工作"
+  },
+  "basics-6-3": {
+    "title": "通俗讲解终端、文件和互联网"
+  },
+  "basics-6-4": {
+    "title": "程序员职业：方向、工具、项目阶段"
+  },
+  "basics-7-1": {
+    "title": "结业项目：从想法到成品的记账程序"
+  },
+  "git-2-1": {
+    "title": "从零开始：终端与 Git 配置"
+  },
+  "git-2-2": {
+    "title": "Git 的三个区域：工作区、暂存区、仓库"
+  },
+  "git-2-3": {
+    "title": "历史：log、show、diff、blame 详解"
+  },
+  "git-3-1": {
+    "title": "分支详解：指针、HEAD 与合并"
+  },
+  "git-3-2": {
+    "title": "合并冲突：解决与预防"
+  },
+  "git-3-3": {
+    "title": "Rebase 与交互式 rebase"
+  },
+  "git-3-4": {
+    "title": "撤销与恢复：reset、revert、reflog、stash"
+  },
+  "git-4-1": {
+    "title": "远程仓库与 SSH 密钥"
+  },
+  "git-4-2": {
+    "title": "团队协作：Fork、Pull Request 与代码审查"
+  },
+  "git-5-1": {
+    "title": "Git 内部原理：对象、哈希与引用"
+  },
+  "git-5-2": {
+    "title": "查找错误与复杂场景：bisect、worktree、submodule"
+  },
+  "git-5-3": {
+    "title": "钩子、属性、LFS 与大型仓库"
+  },
+  "git-5-4": {
+    "title": "GitHub Actions：CI/CD 详解"
+  },
+  "git-5-5": {
+    "title": "安全：提交签名、密钥、仓库保护"
+  },
+  "git-6-1": {
+    "title": "结业项目：团队发布项目"
+  },
+  "my-2-1": {
+    "title": "安装 MySQL、mysql 客户端与 Workbench"
+  },
+  "my-2-2": {
+    "title": "数据类型与创建表"
+  },
+  "my-2-3": {
+    "title": "INSERT、UPDATE、DELETE：修改数据"
+  },
+  "my-3-1": {
+    "title": "函数：字符串、数字、日期、CASE"
+  },
+  "my-3-2": {
+    "title": "分组：COUNT、SUM、GROUP BY、HAVING"
+  },
+  "my-3-3": {
+    "title": "表关系与 JOIN"
+  },
+  "my-3-4": {
+    "title": "子查询、UNION 与 CTE"
+  },
+  "my-3-5": {
+    "title": "窗口函数"
+  },
+  "my-4-1": {
+    "title": "数据库设计与规范化"
+  },
+  "my-4-2": {
+    "title": "视图、存储过程、函数、触发器、事件"
+  },
+  "my-5-1": {
+    "title": "事务、锁与 InnoDB"
+  },
+  "my-5-2": {
+    "title": "索引与 EXPLAIN：加速查询"
+  },
+  "my-5-3": {
+    "title": "用户、权限与安全"
+  },
+  "my-5-4": {
+    "title": "备份、复制与扩展"
+  },
+  "my-6-1": {
+    "title": "结业项目：网店数据库"
+  },
+  "pg-2-1": {
+    "title": "创建表与约束"
+  },
+  "pg-2-2": {
+    "title": "查询：SELECT、WHERE、ORDER BY"
+  },
+  "pg-2-3": {
+    "title": "修改数据：INSERT、UPDATE、DELETE、RETURNING"
+  },
+  "pg-3-1": {
+    "title": "函数、日期与表达式"
+  },
+  "pg-3-2": {
+    "title": "分组与聚合"
+  },
+  "pg-3-3": {
+    "title": "JOIN 与子查询"
+  },
+  "pg-3-4": {
+    "title": "CTE、递归与窗口函数"
+  },
+  "pg-4-1": {
+    "title": "JSONB 详解"
+  },
+  "pg-4-2": {
+    "title": "索引详解：B-tree、GIN、GiST、BRIN"
+  },
+  "pg-4-3": {
+    "title": "查询规划器与慢查询"
+  },
+  "pg-5-1": {
+    "title": "事务、MVCC、锁与 VACUUM"
+  },
+  "pg-5-2": {
+    "title": "PL/pgSQL 函数、存储过程与触发器"
+  },
+  "pg-5-3": {
+    "title": "角色、权限与行级安全"
+  },
+  "pg-5-4": {
+    "title": "管理：备份、复制、分区、扩展"
+  },
+  "pg-6-1": {
+    "title": "结业项目：预订服务数据库"
+  },
+  "fm-1-1": {
+    "title": "为什么需要数据格式：文本、字节、编码"
+  },
+  "fm-2-1": {
+    "title": "JSON：语法与读取"
+  },
+  "fm-2-2": {
+    "title": "JSON：写入与美化输出"
+  },
+  "fm-2-3": {
+    "title": "JSON：处理复杂数据"
+  },
+  "fm-2-4": {
+    "title": "JSON Schema 与大文件"
+  },
+  "fm-3-1": {
+    "title": "CSV：读取"
+  },
+  "fm-3-2": {
+    "title": "CSV：写入、校验与大文件"
+  },
+  "fm-4-1": {
+    "title": "XML：结构与读取"
+  },
+  "fm-4-2": {
+    "title": "XML：写入、命名空间、XPath"
+  },
+  "fm-4-3": {
+    "title": "XML：dom、sax 与安全"
+  },
+  "fm-5-1": {
+    "title": "YAML"
+  },
+  "fm-5-2": {
+    "title": "配置文件：TOML、INI、.env"
+  },
+  "fm-6-1": {
+    "title": "把 HTML 和 Markdown 当作数据"
+  },
+  "fm-6-2": {
+    "title": "二进制数据：字节、struct、Base64"
+  },
+  "fm-6-3": {
+    "title": "二进制格式：Protocol Buffers、MessagePack、BSON、Avro"
+  },
+  "fm-6-4": {
+    "title": "分析型格式：Parquet 与 ORC"
+  },
+  "fm-7-1": {
+    "title": "结业项目：格式转换器"
+  },
+  "rx-1-1": {
+    "title": "什么是正则表达式：第一次搜索"
+  },
+  "rx-1-2": {
+    "title": "字符类"
+  },
+  "rx-1-3": {
+    "title": "量词"
+  },
+  "rx-1-4": {
+    "title": "锚点与边界"
+  },
+  "rx-2-1": {
+    "title": "分组与多选分支"
+  },
+  "rx-2-2": {
+    "title": "命名分组与反向引用"
+  },
+  "rx-2-3": {
+    "title": "替换与分割"
+  },
+  "rx-2-4": {
+    "title": "finditer、compile 与标志"
+  },
+  "rx-3-1": {
+    "title": "贪婪匹配与惰性匹配"
+  },
+  "rx-3-2": {
+    "title": "先行断言与后行断言"
+  },
+  "rx-3-3": {
+    "title": "性能与安全"
+  },
+  "rx-3-4": {
+    "title": "现成模式：电话、邮箱、日期、URL、日志"
+  },
+  "rx-3-5": {
+    "title": "词法分析器：解析表达式"
+  },
+  "rx-4-1": {
+    "title": "Python 之外的正则表达式"
+  },
+  "rx-5-1": {
+    "title": "结业项目：日志分析器"
+  },
+  "al-1-1": {
+    "title": "算法的概念与步数计算"
+  },
+  "al-1-2": {
+    "title": "复杂度：大 O 表示法"
+  },
+  "al-1-3": {
+    "title": "空间与均摊复杂度"
+  },
+  "al-2-1": {
+    "title": "线性查找与二分查找"
+  },
+  "al-2-2": {
+    "title": "简单排序"
+  },
+  "al-2-3": {
+    "title": "高效排序"
+  },
+  "al-2-4": {
+    "title": "非比较排序与 TimSort"
+  },
+  "al-3-1": {
+    "title": "数组与链表"
+  },
+  "al-3-2": {
+    "title": "栈、队列与双端队列"
+  },
+  "al-3-3": {
+    "title": "堆与优先队列"
+  },
+  "al-3-4": {
+    "title": "哈希表"
+  },
+  "al-3-5": {
+    "title": "树与搜索树"
+  },
+  "al-3-6": {
+    "title": "平衡树与 Trie"
+  },
+  "al-3-7": {
+    "title": "线段树与树状数组"
+  },
+  "al-4-1": {
+    "title": "数组技巧：双指针、滑动窗口、前缀和"
+  },
+  "al-4-2": {
+    "title": "递归与回溯"
+  },
+  "al-4-3": {
+    "title": "分治、贪心算法、二分答案"
+  },
+  "al-4-4": {
+    "title": "动态规划：基础"
+  },
+  "al-4-5": {
+    "title": "动态规划：字符串与网格"
+  },
+  "al-5-1": {
+    "title": "图：表示方法、BFS 与 DFS"
+  },
+  "al-5-2": {
+    "title": "最短路径"
+  },
+  "al-5-3": {
+    "title": "拓扑排序、生成树、并查集"
+  },
+  "al-6-1": {
+    "title": "字符串算法"
+  },
+  "al-6-2": {
+    "title": "数字、位运算与随机性"
+  },
+  "al-7-1": {
+    "title": "如何在面试中解题"
+  },
+  "ts-1-1": {
+    "title": "为什么要测试：测试的类型与层级"
+  },
+  "ts-1-2": {
+    "title": "测试设计"
+  },
+  "ts-1-3": {
+    "title": "第一个测试：assert 与 AAA 结构"
+  },
+  "ts-2-1": {
+    "title": "unittest：第一批测试"
+  },
+  "ts-2-2": {
+    "title": "unittest：异常、准备工作、subTest"
+  },
+  "ts-3-1": {
+    "title": "pytest：安装与第一批测试"
+  },
+  "ts-3-2": {
+    "title": "pytest：参数化与标记"
+  },
+  "ts-3-3": {
+    "title": "pytest：fixture"
+  },
+  "ts-3-4": {
+    "title": "pytest：内置工具与插件"
+  },
+  "ts-4-1": {
+    "title": "Mock 对象"
+  },
+  "ts-4-2": {
+    "title": "patch 与替换依赖"
+  },
+  "ts-4-3": {
+    "title": "测试替身：fake、stub、spy"
+  },
+  "ts-5-1": {
+    "title": "覆盖率与测试质量"
+  },
+  "ts-5-2": {
+    "title": "测试驱动开发"
+  },
+  "ts-5-3": {
+    "title": "基于属性的测试与 Hypothesis"
+  },
+  "ts-5-4": {
+    "title": "集成测试：数据库、API、异步代码"
+  },
+  "ts-5-5": {
+    "title": "负载、速度与自动化"
+  },
+  "ts-6-1": {
+    "title": "结业项目：为订单服务编写测试"
+  },
+  "wb-1-1": {
+    "title": "互联网与 Web：打开网站时发生了什么"
+  },
+  "wb-1-2": {
+    "title": "网络与 IP 地址"
+  },
+  "wb-1-3": {
+    "title": "TCP、UDP 与端口"
+  },
+  "wb-1-4": {
+    "title": "DNS、域名与主机托管"
+  },
+  "wb-1-5": {
+    "title": "URL 与 HTTP 请求"
+  },
+  "wb-1-6": {
+    "title": "HTTP 响应：状态码与 Content-Type"
+  },
+  "wb-2-1": {
+    "title": "HTTPS、TLS 与证书"
+  },
+  "wb-2-2": {
+    "title": "参数、表单与 JSON API"
+  },
+  "wb-2-3": {
+    "title": "Cookie、会话、用户登录"
+  },
+  "wb-2-4": {
+    "title": "缓存与 CDN"
+  },
+  "wb-3-1": {
+    "title": "urllib 与 http.client"
+  },
+  "wb-3-2": {
+    "title": "requests、httpx 与 aiohttp"
+  },
+  "wb-3-3": {
+    "title": "可靠的请求：超时、重试、限流"
+  },
+  "wb-4-1": {
+    "title": "套接字：TCP"
+  },
+  "wb-4-2": {
+    "title": "套接字：UDP、超时、自定义协议"
+  },
+  "wb-4-3": {
+    "title": "代理、负载均衡、防火墙"
+  },
+  "wb-4-4": {
+    "title": "WebSocket、SSE、GraphQL、HTTP/2 与 HTTP/3"
+  },
+  "wb-5-1": {
+    "title": "结业项目：自己的 Web 服务器"
+  },
+  "fl-1-1": {
+    "title": "安装 Flask 与第一个应用"
+  },
+  "fl-1-2": {
+    "title": "路由与 URL"
+  },
+  "fl-1-3": {
+    "title": "请求与响应"
+  },
+  "fl-1-4": {
+    "title": "Jinja2 模板"
+  },
+  "fl-1-5": {
+    "title": "静态文件与表单"
+  },
+  "fl-2-1": {
+    "title": "Flask-WTF 与表单保护"
+  },
+  "fl-2-2": {
+    "title": "Cookie 与会话"
+  },
+  "fl-2-3": {
+    "title": "数据库：Flask-SQLAlchemy"
+  },
+  "fl-2-4": {
+    "title": "迁移与结构：Blueprints、应用工厂、配置"
+  },
+  "fl-2-5": {
+    "title": "用户登录：Flask-Login"
+  },
+  "fl-3-1": {
+    "title": "用 Flask 构建 REST API"
+  },
+  "fl-3-2": {
+    "title": "中间件、错误处理器、日志"
+  },
+  "fl-3-3": {
+    "title": "测试 Flask"
+  },
+  "fl-3-4": {
+    "title": "缓存、后台任务、安全"
+  },
+  "fl-3-5": {
+    "title": "部署 Flask"
+  },
+  "fl-4-1": {
+    "title": "结业项目：短链接服务"
+  },
+  "fa-2-1": {
+    "title": "安装、运行、结构、async 与 await"
+  },
+  "fa-2-2": {
+    "title": "Pydantic：模型与数据校验"
+  },
+  "fa-3-1": {
+    "title": "CRUD：第一个完整的 API"
+  },
+  "fa-3-2": {
+    "title": "错误与统一的响应格式"
+  },
+  "fa-3-3": {
+    "title": "依赖详解"
+  },
+  "fa-3-4": {
+    "title": "数据库：SQLAlchemy 与迁移"
+  },
+  "fa-3-5": {
+    "title": "密码、OAuth2 与 JWT"
+  },
+  "fa-4-1": {
+    "title": "异步与性能"
+  },
+  "fa-4-2": {
+    "title": "WebSocket 与流式响应"
+  },
+  "fa-4-3": {
+    "title": "后台任务与队列"
+  },
+  "fa-4-4": {
+    "title": "测试 FastAPI"
+  },
+  "fa-4-5": {
+    "title": "安全、日志、监控"
+  },
+  "fa-4-6": {
+    "title": "部署 FastAPI"
+  },
+  "fa-5-1": {
+    "title": "结业项目：任务管理器 API"
+  },
+  "dj-1-1": {
+    "title": "安装 Django 与第一个项目"
+  },
+  "dj-1-2": {
+    "title": "应用、URL 与视图"
+  },
+  "dj-1-3": {
+    "title": "模板与静态文件"
+  },
+  "dj-1-4": {
+    "title": "模型与迁移"
+  },
+  "dj-1-5": {
+    "title": "Django ORM：查询"
+  },
+  "dj-1-6": {
+    "title": "管理后台"
+  },
+  "dj-2-1": {
+    "title": "模型关系与复杂查询"
+  },
+  "dj-2-2": {
+    "title": "表单与 ModelForms"
+  },
+  "dj-2-3": {
+    "title": "Class-Based Views（基于类的视图）"
+  },
+  "dj-2-4": {
+    "title": "用户：登录与注册"
+  },
+  "dj-2-5": {
+    "title": "权限、用户组、会话"
+  },
+  "dj-3-1": {
+    "title": "中间件、信号、命令"
+  },
+  "dj-3-2": {
+    "title": "缓存、速度与后台任务"
+  },
+  "dj-3-3": {
+    "title": "测试 Django"
+  },
+  "dj-4-1": {
+    "title": "DRF：序列化器"
+  },
+  "dj-4-2": {
+    "title": "DRF：APIView、Generic Views、ViewSets"
+  },
+  "dj-4-3": {
+    "title": "DRF：访问权限与请求限流"
+  },
+  "dj-4-4": {
+    "title": "DRF：分页、过滤、版本、文档"
+  },
+  "dj-5-1": {
+    "title": "Django 安全"
+  },
+  "dj-5-2": {
+    "title": "部署 Django"
+  },
+  "dj-6-1": {
+    "title": "结业项目：带 API 的博客"
+  },
+  "ap-1-1": {
+    "title": "什么是 API：程序之间的约定"
+  },
+  "ap-1-2": {
+    "title": "REST：原则与资源"
+  },
+  "ap-1-3": {
+    "title": "API 中的方法与状态码"
+  },
+  "ap-1-4": {
+    "title": "请求校验与响应"
+  },
+  "ap-2-1": {
+    "title": "列表：分页、过滤、排序、搜索"
+  },
+  "ap-2-2": {
+    "title": "访问密钥与令牌"
+  },
+  "ap-2-3": {
+    "title": "JWT 与 OAuth 2.0"
+  },
+  "ap-2-4": {
+    "title": "版本、限流、幂等性"
+  },
+  "ap-2-5": {
+    "title": "OpenAPI、文档与 API 测试"
+  },
+  "ap-3-1": {
+    "title": "第三方 API 客户端"
+  },
+  "ap-3-2": {
+    "title": "Webhook"
+  },
+  "ap-4-1": {
+    "title": "GraphQL：模式与查询"
+  },
+  "ap-4-2": {
+    "title": "GraphQL：Python 服务器"
+  },
+  "ap-4-3": {
+    "title": "WebSocket：协议与客户端"
+  },
+  "ap-4-4": {
+    "title": "WebSocket：实时服务器"
+  },
+  "ap-4-5": {
+    "title": "gRPC 与 API 风格的选择"
+  },
+  "ap-5-1": {
+    "title": "Telegram、WhatsApp、邮件与短信"
+  },
+  "ap-5-2": {
+    "title": "Google、YouTube、Facebook、Instagram"
+  },
+  "ap-5-3": {
+    "title": "支付、云服务、旅行"
+  },
+  "ap-5-4": {
+    "title": "API 安全"
+  },
+  "ap-6-1": {
+    "title": "结业项目：带支付和 Webhook 的商店 API"
+  },
+  "do-1-1": {
+    "title": "Linux：结构、文件、导航"
+  },
+  "do-1-2": {
+    "title": "终端中的文件与文本"
+  },
+  "do-1-3": {
+    "title": "用户、用户组与权限"
+  },
+  "do-1-4": {
+    "title": "进程、服务与 systemd"
+  },
+  "do-1-5": {
+    "title": "Bash 脚本与环境变量"
+  },
+  "do-1-6": {
+    "title": "软件包、SSH 与文件传输"
+  },
+  "do-2-1": {
+    "title": "从零搭建服务器：从 VPS 到安全防护"
+  },
+  "do-2-2": {
+    "title": "Nginx 与 Apache"
+  },
+  "do-2-3": {
+    "title": "域名、DNS 与 HTTPS"
+  },
+  "do-3-1": {
+    "title": "Python 中的 Logging：基础"
+  },
+  "do-3-2": {
+    "title": "Logging：处理器、格式、JSON"
+  },
+  "do-3-3": {
+    "title": "监控与指标"
+  },
+  "do-3-4": {
+    "title": "错误与链路追踪"
+  },
+  "do-4-1": {
+    "title": "部署 Python 应用"
+  },
+  "do-4-2": {
+    "title": "数据库、迁移、备份、零停机更新"
+  },
+  "do-4-3": {
+    "title": "CI/CD：构建与测试"
+  },
+  "do-4-4": {
+    "title": "CI/CD：交付与发布策略"
+  },
+  "do-5-1": {
+    "title": "云计算：基础与 AWS"
+  },
+  "do-5-2": {
+    "title": "云端的 Serverless、队列与容器"
+  },
+  "do-5-3": {
+    "title": "基础设施即代码：Terraform 与 Ansible"
+  },
+  "do-5-4": {
+    "title": "Kubernetes 实战"
+  },
+  "do-6-1": {
+    "title": "结业项目：生产环境中的应用"
+  },
+  "se-1-1": {
+    "title": "信息安全基础"
+  },
+  "se-1-2": {
+    "title": "认证、授权与防护原则"
+  },
+  "se-1-3": {
+    "title": "威胁建模"
+  },
+  "se-2-1": {
+    "title": "哈希与完整性"
+  },
+  "se-2-2": {
+    "title": "密码存储"
+  },
+  "se-2-3": {
+    "title": "对称加密"
+  },
+  "se-2-4": {
+    "title": "非对称加密与签名"
+  },
+  "se-2-5": {
+    "title": "证书、TLS 与密钥管理"
+  },
+  "se-3-1": {
+    "title": "注入：SQL 与命令"
+  },
+  "se-3-2": {
+    "title": "XSS 与输出防护"
+  },
+  "se-3-3": {
+    "title": "CSRF、点击劫持与响应头"
+  },
+  "se-3-4": {
+    "title": "访问控制、会话与登录"
+  },
+  "se-3-5": {
+    "title": "文件、SSRF 与反序列化"
+  },
+  "se-4-1": {
+    "title": "工具：静态分析与依赖检查"
+  },
+  "se-4-2": {
+    "title": "服务器与容器安全"
+  },
+  "se-4-3": {
+    "title": "日志、检测与事件响应"
+  },
+  "se-5-1": {
+    "title": "结业项目：应用的审计与防护"
+  },
+  "ar-1-1": {
+    "title": "什么是架构与需求"
+  },
+  "ar-1-2": {
+    "title": "模块、内聚与耦合"
+  },
+  "ar-1-3": {
+    "title": "依赖注入"
+  },
+  "ar-1-4": {
+    "title": "分层与数据流"
+  },
+  "ar-2-1": {
+    "title": "创建型模式"
+  },
+  "ar-2-2": {
+    "title": "结构型模式"
+  },
+  "ar-2-3": {
+    "title": "行为型模式（第 1 部分）"
+  },
+  "ar-2-4": {
+    "title": "行为型模式（第 2 部分）"
+  },
+  "ar-2-5": {
+    "title": "Repository、Unit of Work 与服务层"
+  },
+  "ar-3-1": {
+    "title": "单体、模块化单体、微服务"
+  },
+  "ar-3-2": {
+    "title": "六边形架构、整洁架构与洋葱架构"
+  },
+  "ar-3-3": {
+    "title": "领域驱动设计"
+  },
+  "ar-3-4": {
+    "title": "事件、CQRS 与事件溯源"
+  },
+  "ar-4-1": {
+    "title": "缓存：基础"
+  },
+  "ar-4-2": {
+    "title": "缓存：策略与失效"
+  },
+  "ar-4-3": {
+    "title": "消息队列"
+  },
+  "ar-4-4": {
+    "title": "事件流：Kafka 等"
+  },
+  "ar-4-5": {
+    "title": "后台任务"
+  },
+  "ar-5-1": {
+    "title": "扩展：负载均衡、副本、分片"
+  },
+  "ar-5-2": {
+    "title": "分布式系统与 CAP"
+  },
+  "ar-5-3": {
+    "title": "可靠性：重试、熔断、隔离"
+  },
+  "ar-5-4": {
+    "title": "面试中的系统设计：短链接服务"
+  },
+  "ar-6-1": {
+    "title": "结业项目：外卖配送系统架构"
+  },
+  "da-1-1": {
+    "title": "什么是数据分析：常用工具"
+  },
+  "da-1-2": {
+    "title": "NumPy：数组"
+  },
+  "da-1-3": {
+    "title": "NumPy：索引、切片、过滤"
+  },
+  "da-1-4": {
+    "title": "NumPy：计算"
+  },
+  "da-1-5": {
+    "title": "NumPy：线性代数、随机数、排序"
+  },
+  "da-2-1": {
+    "title": "Pandas：Series 与 DataFrame"
+  },
+  "da-2-2": {
+    "title": "Pandas：选择与过滤"
+  },
+  "da-2-3": {
+    "title": "Pandas：加载与保存"
+  },
+  "da-2-4": {
+    "title": "Pandas：数据清洗"
+  },
+  "da-2-5": {
+    "title": "Pandas：分组"
+  },
+  "da-2-6": {
+    "title": "Pandas：合并与重塑表格"
+  },
+  "da-2-7": {
+    "title": "Pandas：日期与时间序列"
+  },
+  "da-2-8": {
+    "title": "Pandas：apply、分类类型、MultiIndex、速度"
+  },
+  "da-3-1": {
+    "title": "Matplotlib：基本图表"
+  },
+  "da-3-2": {
+    "title": "分布图与图表美化"
+  },
+  "da-3-3": {
+    "title": "Seaborn、Plotly 与仪表盘"
+  },
+  "da-4-1": {
+    "title": "描述性统计"
+  },
+  "da-4-2": {
+    "title": "概率与分布"
+  },
+  "da-4-3": {
+    "title": "抽样、区间与假设检验"
+  },
+  "da-4-4": {
+    "title": "回归与相关性"
+  },
+  "da-5-1": {
+    "title": "结业项目：销售分析"
+  },
+  "ai-1-1": {
+    "title": "什么是人工智能与机器学习"
+  },
+  "ai-1-2": {
+    "title": "机器学习数学基础：向量、矩阵、导数"
+  },
+  "ai-1-3": {
+    "title": "数据与特征准备"
+  },
+  "ai-1-4": {
+    "title": "模型训练与验证"
+  },
+  "ai-2-1": {
+    "title": "线性回归与梯度下降"
+  },
+  "ai-2-2": {
+    "title": "分类与评估指标"
+  },
+  "ai-2-3": {
+    "title": "最近邻、决策树与集成学习"
+  },
+  "ai-2-4": {
+    "title": "无监督学习"
+  },
+  "ai-2-5": {
+    "title": "Scikit-learn 实战"
+  },
+  "ai-3-1": {
+    "title": "从零实现神经网络"
+  },
+  "ai-3-2": {
+    "title": "卷积网络与图像"
+  },
+  "ai-3-3": {
+    "title": "序列：RNN、LSTM、注意力机制"
+  },
+  "ai-3-4": {
+    "title": "PyTorch、TensorFlow、Keras、JAX"
+  },
+  "ai-4-1": {
+    "title": "Transformer 与语言模型"
+  },
+  "ai-4-2": {
+    "title": "Hugging Face 与微调"
+  },
+  "ai-4-3": {
+    "title": "提示词与在代码中使用 LLM"
+  },
+  "ai-4-4": {
+    "title": "语义搜索与 RAG"
+  },
+  "ai-4-5": {
+    "title": "AI 智能体"
+  },
+  "ai-4-6": {
+    "title": "模型运行与评估"
+  },
+  "ai-5-1": {
+    "title": "伦理、风险与模型监控"
+  },
+  "ai-6-1": {
+    "title": "结业项目：客户请求分类器"
+  },
+  "au-1-1": {
+    "title": "自动化什么、如何自动化"
+  },
+  "au-1-2": {
+    "title": "文件与文件夹"
+  },
+  "au-1-3": {
+    "title": "重命名、整理、压缩归档"
+  },
+  "au-1-4": {
+    "title": "文本、CSV 与日志"
+  },
+  "au-2-1": {
+    "title": "Excel"
+  },
+  "au-2-2": {
+    "title": "PDF、Word 与报告"
+  },
+  "au-2-3": {
+    "title": "电子邮件"
+  },
+  "au-2-4": {
+    "title": "请求网站与 API"
+  },
+  "au-2-5": {
+    "title": "定时运行"
+  },
+  "au-3-1": {
+    "title": "浏览器：Playwright"
+  },
+  "au-3-2": {
+    "title": "浏览器：Selenium"
+  },
+  "au-3-3": {
+    "title": "鼠标与键盘"
+  },
+  "au-3-4": {
+    "title": "Telegram 助手机器人"
+  },
+  "au-3-5": {
+    "title": "n8n 与服务集成"
+  },
+  "au-3-6": {
+    "title": "可靠的脚本"
+  },
+  "au-4-1": {
+    "title": "结业项目：每日报告"
   }
 });

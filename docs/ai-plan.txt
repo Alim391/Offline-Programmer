@@ -1,0 +1,159 @@
+# Машинное обучение и ИИ: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## ai-1-1 | Что такое ИИ и машинное обучение
+- Artificial Intelligence
+- Machine Learning
+- Deep Learning
+- Supervised Learning
+- Unsupervised Learning
+- Semi-Supervised Learning
+- Reinforcement Learning
+## ai-1-2 | Математика для ML: векторы, матрицы, производные
+- Векторы и расстояния
+- Скалярное произведение
+- Матрицы
+- Производная
+- Вероятность
+- NumPy
+## ai-1-3 | Подготовка данных и признаков
+- Data Preprocessing
+- Feature Engineering
+- Масштабирование
+- Кодирование категорий
+- Пропуски
+- Feature Selection
+## ai-1-4 | Обучение и проверка модели
+- Training
+- Validation
+- Testing
+- Overfitting
+- Underfitting
+- Cross-Validation
+- Утечка данных
+!intermediate
+## ai-2-1 | Линейная регрессия и градиентный спуск
+- Regression
+- Loss Functions
+- Gradient Descent
+- Скорость обучения
+- Регуляризация
+- Метрики регрессии
+## ai-2-2 | Классификация и метрики
+- Classification
+- Логистическая регрессия
+- Metrics
+- Точность, полнота, F1
+- ROC-AUC
+- Model Evaluation
+## ai-2-3 | Ближайшие соседи, деревья и ансамбли
+- k ближайших соседей
+- Дерево решений
+- Случайный лес
+- Градиентный бустинг
+- Важность признаков
+## ai-2-4 | Обучение без учителя
+- Clustering
+- k-means
+- Dimensionality Reduction
+- PCA
+- Поиск аномалий
+## ai-2-5 | Scikit-learn на практике
+- Estimators
+- Transformers в scikit-learn
+- Pipelines
+- Preprocessing
+- Model Selection
+- Hyperparameter Tuning
+- GridSearchCV
+- RandomizedSearchCV
+- Model Persistence
+## ai-3-1 | Нейронная сеть с нуля
+- Neural Networks
+- Perceptrons
+- Activation Functions
+- Backpropagation
+- Optimizers
+## ai-3-2 | Свёрточные сети и изображения
+- CNN
+- Свёртка
+- Пулинг
+- Аугментация
+- Transfer Learning
+## ai-3-3 | Последовательности: RNN, LSTM, внимание
+- RNN
+- LSTM
+- GRU
+- Attention Mechanism
+- Embeddings
+!advanced
+## ai-3-4 | PyTorch, TensorFlow, Keras, JAX
+- PyTorch
+- TensorFlow
+- Keras
+- JAX
+- Тензоры
+- Цикл обучения
+- Model Training
+## ai-4-1 | Трансформеры и языковые модели
+- Large Language Models
+- GPT Architecture
+- Transformer Architecture
+- Tokenization
+- Context Windows
+- Выбор следующего слова
+## ai-4-2 | Hugging Face и дообучение
+- Hugging Face
+- Transformers
+- Datasets
+- Tokenizers
+- Fine-Tuning
+- Model Fine-Tuning
+- LoRA
+- QLoRA
+- Quantization
+## ai-4-3 | Промпты и работа с LLM из кода
+- Prompt Engineering
+- System Prompts
+- Примеры в промпте
+- Структурированный ответ
+- Tool Calling
+- Function Calling
+- Ошибки модели
+## ai-4-4 | Поиск по смыслу и RAG
+- Vector Databases
+- Semantic Search
+- Retrieval-Augmented Generation
+- RAG
+- Разбиение на фрагменты
+- Проверка качества поиска
+## ai-4-5 | ИИ-агенты
+- AI Agents
+- Agent Workflows
+- LangChain
+- LangGraph
+- LlamaIndex
+- Память агента
+- Безопасность агентов
+## ai-4-6 | Запуск моделей и оценка
+- Inference
+- Model Serving
+- Ollama
+- vLLM
+- LLM Evaluation
+- Model Deployment
+- Стоимость и задержка
+## ai-5-1 | Этика, риски и мониторинг моделей
+- Смещение данных
+- Приватность
+- Галлюцинации
+- Дрейф данных
+- Мониторинг
+- Документация модели
+## ai-6-1 | Итоговый проект: классификатор обращений
+- Постановка задачи
+- Данные
+- Базовая модель
+- Метрики
+- Улучшение
+- Запуск
+- Отчёт

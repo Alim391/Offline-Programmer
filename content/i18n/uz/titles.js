@@ -476,7 +476,7 @@ addCatalogTranslations("uz", {
     "title": "SELECT: tanlash va filtrlash"
   },
   "mysql-89": {
-    "title": "MySQL"
+    "title": "Pythonʼdan MySQL bilan ishlash va imkoniyatlar sharhi"
   },
   "postgresql": {
     "title": "PostgreSQL",
@@ -489,10 +489,10 @@ addCatalogTranslations("uz", {
     "title": "PostgreSQL maʼlumot turlari"
   },
   "postgresql-88-1": {
-    "title": "PostgreSQL — 1-qism"
+    "title": "Pythonʼdan PostgreSQL: psycopg, tranzaksiyalar, indekslar, JSONB"
   },
   "postgresql-88-2": {
-    "title": "PostgreSQL — 2-qism"
+    "title": "Massivlar, koʻrinishlar, qidiruv, EXPLAIN, migratsiyalar"
   },
   "python-pro": {
     "title": "Ilgʻor Python",
@@ -724,145 +724,25 @@ addCatalogTranslations("uz", {
     "title": "Maʼlumot formatlari",
     "description": "JSON, CSV, XML, YAML, TOML va boshqa formatlar: Python da oʻqish, yozish va qayta ishlash."
   },
-  "formats-80": {
-    "title": "JSON"
-  },
-  "formats-81": {
-    "title": "CSV"
-  },
-  "formats-82": {
-    "title": "XML"
-  },
-  "formats-83": {
-    "title": "YAML"
-  },
-  "formats-84": {
-    "title": "Boshqa formatlar"
-  },
   "regex": {
     "title": "Muntazam ifodalar",
     "description": "Matnni shablonlar boʻyicha qidirish va qayta ishlash: re moduli va muntazam ifodalar sintaksisi."
-  },
-  "regex-78": {
-    "title": "re moduli"
-  },
-  "regex-79-1": {
-    "title": "Muntazam ifodalar sintaksisi — 1-qism"
-  },
-  "regex-79-2": {
-    "title": "Muntazam ifodalar sintaksisi — 2-qism"
-  },
-  "regex-79-3": {
-    "title": "Muntazam ifodalar sintaksisi — 3-qism"
   },
   "algorithms": {
     "title": "Algoritmlar va maʼlumotlar tuzilmalari",
     "description": "Algoritmlar murakkabligi, qidirish, saralash, maʼlumotlar tuzilmalari, graflar va algoritmik yondashuvlar."
   },
-  "algorithms-69": {
-    "title": "Algoritmlar asoslari"
-  },
-  "algorithms-70": {
-    "title": "Qidirish"
-  },
-  "algorithms-71": {
-    "title": "Saralash"
-  },
-  "algorithms-72": {
-    "title": "Chiziqli maʼlumotlar tuzilmalari"
-  },
-  "algorithms-73": {
-    "title": "Chiziqsiz maʼlumotlar tuzilmalari"
-  },
-  "algorithms-74": {
-    "title": "Xesh tuzilmalari"
-  },
-  "algorithms-75-1": {
-    "title": "Graflar — 1-qism"
-  },
-  "algorithms-75-2": {
-    "title": "Graflar — 2-qism"
-  },
-  "algorithms-76-1": {
-    "title": "Algoritmik yondashuvlar — 1-qism"
-  },
-  "algorithms-76-2": {
-    "title": "Algoritmik yondashuvlar — 2-qism"
-  },
-  "algorithms-77": {
-    "title": "Amaliy algoritmik masalalar"
-  },
   "testing": {
     "title": "Testlash",
     "description": "unittest, pytest, moklar, qamrov va testlashning boshqa turlari."
-  },
-  "testing-92-1": {
-    "title": "Testlash asoslari — 1-qism"
-  },
-  "testing-92-2": {
-    "title": "Testlash asoslari — 2-qism"
-  },
-  "testing-93-1": {
-    "title": "unittest moduli — 1-qism"
-  },
-  "testing-93-2": {
-    "title": "unittest moduli — 2-qism"
-  },
-  "testing-94-1": {
-    "title": "Pytest — 1-qism"
-  },
-  "testing-94-2": {
-    "title": "Pytest — 2-qism"
-  },
-  "testing-94-3": {
-    "title": "Pytest — 3-qism"
-  },
-  "testing-95-1": {
-    "title": "Mocking — 1-qism"
-  },
-  "testing-95-2": {
-    "title": "Mocking — 2-qism"
-  },
-  "testing-96": {
-    "title": "Qoʻshimcha testlash"
   },
   "web": {
     "title": "Tarmoqlar va Web asoslari",
     "description": "Tarmoqlar va internet qanday tuzilgan: TCP/IP, HTTP, soketlar va Python HTTP kutubxonalari."
   },
-  "web-106-1": {
-    "title": "Tarmoqlar asoslari — 1-qism"
-  },
-  "web-106-2": {
-    "title": "Tarmoqlar asoslari — 2-qism"
-  },
-  "web-107-1": {
-    "title": "HTTP bilan ishlash — 1-qism"
-  },
-  "web-107-2": {
-    "title": "HTTP bilan ishlash — 2-qism"
-  },
-  "web-110-1": {
-    "title": "Web asoslari — 1-qism"
-  },
-  "web-110-2": {
-    "title": "Web asoslari — 2-qism"
-  },
-  "web-108": {
-    "title": "Python HTTP kutubxonalari"
-  },
-  "web-109": {
-    "title": "Socket Programming"
-  },
   "flask": {
     "title": "Flask",
     "description": "Python ning yengil veb-freymvorki: marshrutlar, shablonlar, formalar va kengaytmalar."
-  },
-  "flask-111-1": {
-    "title": "Flask — 1-qism"
-  },
-  "flask-111-2": {
-    "title": "Flask — 2-qism"
   },
   "fastapi": {
     "title": "FastAPI",
@@ -875,60 +755,21 @@ addCatalogTranslations("uz", {
     "title": "Yoʻl va soʻrov parametrlari"
   },
   "fastapi-113-1": {
-    "title": "FastAPI — 1-qism"
+    "title": "Soʻrov tanasi, sarlavhalar, fayllar, javob modellari"
   },
   "fastapi-113-2": {
-    "title": "FastAPI — 2-qism"
+    "title": "Tekshirish, bogʻliqliklar, middleware, OAuth2"
   },
   "fastapi-113-3": {
-    "title": "FastAPI — 3-qism"
+    "title": "CORS, WebSockets, OpenAPI, lifespan: umumiy sharh"
   },
   "django": {
     "title": "Django va DRF",
     "description": "Toʻlaqonli Django veb-freymvorki va Django REST Framework."
   },
-  "django-112-1": {
-    "title": "Django — 1-qism"
-  },
-  "django-112-2": {
-    "title": "Django — 2-qism"
-  },
-  "django-112-3": {
-    "title": "Django — 3-qism"
-  },
-  "django-114-1": {
-    "title": "Django REST Framework — 1-qism"
-  },
-  "django-114-2": {
-    "title": "Django REST Framework — 2-qism"
-  },
   "api": {
     "title": "REST API va integratsiyalar",
     "description": "REST API ni loyihalash, GraphQL, WebSockets va tashqi xizmatlar bilan integratsiya."
-  },
-  "api-115-1": {
-    "title": "REST API ishlab chiqish — 1-qism"
-  },
-  "api-115-2": {
-    "title": "REST API ishlab chiqish — 2-qism"
-  },
-  "api-116": {
-    "title": "GraphQL"
-  },
-  "api-117": {
-    "title": "WebSockets"
-  },
-  "api-118-1": {
-    "title": "API integratsiyasi — 1-qism"
-  },
-  "api-118-2": {
-    "title": "API integratsiyasi — 2-qism"
-  },
-  "api-119-1": {
-    "title": "Mashhur integratsiyalar — 1-qism"
-  },
-  "api-119-2": {
-    "title": "Mashhur integratsiyalar — 2-qism"
   },
   "docker": {
     "title": "Docker",
@@ -1034,177 +875,1065 @@ addCatalogTranslations("uz", {
     "title": "DevOps va joylashtirish",
     "description": "Linux, serverlar, loglash, monitoring, CI/CD, joylashtirish va bulutlar."
   },
-  "devops-140-1": {
-    "title": "Linux asoslari — 1-qism"
-  },
-  "devops-140-2": {
-    "title": "Linux asoslari — 2-qism"
-  },
-  "devops-141-1": {
-    "title": "Serverlar bilan ishlash — 1-qism"
-  },
-  "devops-141-2": {
-    "title": "Serverlar bilan ishlash — 2-qism"
-  },
-  "devops-124-1": {
-    "title": "Loglash — 1-qism"
-  },
-  "devops-124-2": {
-    "title": "Loglash — 2-qism"
-  },
-  "devops-125": {
-    "title": "Monitoring"
-  },
-  "devops-143-1": {
-    "title": "CI/CD — 1-qism"
-  },
-  "devops-143-2": {
-    "title": "CI/CD — 2-qism"
-  },
-  "devops-144-1": {
-    "title": "Python ilovalarini joylashtirish — 1-qism"
-  },
-  "devops-144-2": {
-    "title": "Python ilovalarini joylashtirish — 2-qism"
-  },
-  "devops-145-1": {
-    "title": "Bulut texnologiyalari — 1-qism"
-  },
-  "devops-145-2": {
-    "title": "Bulut texnologiyalari — 2-qism"
-  },
   "security": {
     "title": "Xavfsizlik",
     "description": "Axborot xavfsizligi asoslari, kriptografiya va veb-ilovalarni himoyalash."
-  },
-  "security-120": {
-    "title": "Axborot xavfsizligi asoslari"
-  },
-  "security-121-1": {
-    "title": "Kriptografiya — 1-qism"
-  },
-  "security-121-2": {
-    "title": "Kriptografiya — 2-qism"
-  },
-  "security-122-1": {
-    "title": "Veb xavfsizligi — 1-qism"
-  },
-  "security-122-2": {
-    "title": "Veb xavfsizligi — 2-qism"
-  },
-  "security-123": {
-    "title": "Python xavfsizlik vositalari"
   },
   "architecture": {
     "title": "Arxitektura va System Design",
     "description": "Ilovalar arxitekturasi, loyihalash patternlari, system design, keshlash va navbatlar."
   },
-  "architecture-133-1": {
-    "title": "Arxitektura asoslari — 1-qism"
-  },
-  "architecture-133-2": {
-    "title": "Arxitektura asoslari — 2-qism"
-  },
-  "architecture-134-1": {
-    "title": "Ilovalarni loyihalash — 1-qism"
-  },
-  "architecture-134-2": {
-    "title": "Ilovalarni loyihalash — 2-qism"
-  },
-  "architecture-135-1": {
-    "title": "Loyihalash patternlari — 1-qism"
-  },
-  "architecture-135-2": {
-    "title": "Loyihalash patternlari — 2-qism"
-  },
-  "architecture-137-1": {
-    "title": "Keshlash — 1-qism"
-  },
-  "architecture-137-2": {
-    "title": "Keshlash — 2-qism"
-  },
-  "architecture-138-1": {
-    "title": "Xabarlar navbatlari — 1-qism"
-  },
-  "architecture-138-2": {
-    "title": "Xabarlar navbatlari — 2-qism"
-  },
-  "architecture-139": {
-    "title": "Fon vazifalari"
-  },
-  "architecture-136-1": {
-    "title": "System Design — 1-qism"
-  },
-  "architecture-136-2": {
-    "title": "System Design — 2-qism"
-  },
   "data": {
     "title": "Maʼlumotlar tahlili",
     "description": "NumPy, Pandas, maʼlumotlarni vizuallashtirish va statistika."
-  },
-  "data-153-1": {
-    "title": "NumPy — 1-qism"
-  },
-  "data-153-2": {
-    "title": "NumPy — 2-qism"
-  },
-  "data-154-1": {
-    "title": "Pandas — 1-qism"
-  },
-  "data-154-2": {
-    "title": "Pandas — 2-qism"
-  },
-  "data-154-3": {
-    "title": "Pandas — 3-qism"
-  },
-  "data-155-1": {
-    "title": "Maʼlumotlarni vizuallashtirish — 1-qism"
-  },
-  "data-155-2": {
-    "title": "Maʼlumotlarni vizuallashtirish — 2-qism"
-  },
-  "data-156-1": {
-    "title": "Statistika — 1-qism"
-  },
-  "data-156-2": {
-    "title": "Statistika — 2-qism"
   },
   "ai": {
     "title": "Mashinali oʻqitish va SI",
     "description": "Mashinali oʻqitish, scikit-learn, deep learning, AI freymvorklari va LLM."
   },
-  "ai-157-1": {
-    "title": "Mashinali oʻqitish asoslari — 1-qism"
-  },
-  "ai-157-2": {
-    "title": "Mashinali oʻqitish asoslari — 2-qism"
-  },
-  "ai-158": {
-    "title": "Scikit-learn"
-  },
-  "ai-159-1": {
-    "title": "Deep Learning — 1-qism"
-  },
-  "ai-159-2": {
-    "title": "Deep Learning — 2-qism"
-  },
-  "ai-160": {
-    "title": "AI freymvorklari"
-  },
-  "ai-161-1": {
-    "title": "Generative AI va LLM — 1-qism"
-  },
-  "ai-161-2": {
-    "title": "Generative AI va LLM — 2-qism"
-  },
   "automation": {
     "title": "Python da avtomatlashtirish",
     "description": "Fayllar, brauzer, vazifalar, hisobotlar, pochta va Excel ni avtomatlashtirish."
   },
-  "automation-162-1": {
-    "title": "Avtomatlashtirish — 1-qism"
+  "basics-2-1": {
+    "title": "Kompyuter tuzilishi: protsessor, xotira, disk, tizim"
   },
-  "automation-162-2": {
-    "title": "Avtomatlashtirish — 2-qism"
+  "basics-2-2": {
+    "title": "Sanoq tizimlari: ikkilik va oʻn oltilik"
+  },
+  "basics-2-3": {
+    "title": "Kompyuter matn, rasm va tovushni qanday saqlaydi"
+  },
+  "basics-3-1": {
+    "title": "Algoritmlar: masaladan qadamlargacha"
+  },
+  "basics-3-2": {
+    "title": "Mantiq: rostlik jadvallari va murakkab shartlar"
+  },
+  "basics-3-3": {
+    "title": "Sikllar batafsil: hisoblagich, yigʻuvchi, bayroq, ichma-ich sikllar"
+  },
+  "basics-4-1": {
+    "title": "Funksiyalar: dasturni qismlarga boʻlamiz"
+  },
+  "basics-4-2": {
+    "title": "Roʻyxatlar: maʼlumotlar toʻplamini saqlash va qayta ishlash"
+  },
+  "basics-4-3": {
+    "title": "Satrlar: matnni qayta ishlash"
+  },
+  "basics-4-4": {
+    "title": "Lugʻatlar, toʻplamlar, stek va navbat"
+  },
+  "basics-5-1": {
+    "title": "Qidirish, saralash va algoritmlar tezligi"
+  },
+  "basics-5-2": {
+    "title": "Rekursiya: funksiya oʻzini oʻzi chaqiradi"
+  },
+  "basics-6-1": {
+    "title": "Xatolar, debugging va testlar"
+  },
+  "basics-6-2": {
+    "title": "Toza kod va loyiha bilan ishlash"
+  },
+  "basics-6-3": {
+    "title": "Terminal, fayllar va internet oddiy tilda"
+  },
+  "basics-6-4": {
+    "title": "Dasturchi kasbi: yoʻnalishlar, vositalar, loyiha bosqichlari"
+  },
+  "basics-7-1": {
+    "title": "Yakuniy loyiha: xarajatlar hisobi — gʻoyadan tayyor dasturgacha"
+  },
+  "git-2-1": {
+    "title": "Terminal va Gitʼni noldan sozlash"
+  },
+  "git-2-2": {
+    "title": "Gitʼning uch sohasi: ishchi papka, indeks, repozitoriy"
+  },
+  "git-2-3": {
+    "title": "Tarix: log, show, diff, blame batafsil"
+  },
+  "git-3-1": {
+    "title": "Tarmoqlar batafsil: koʻrsatkichlar, HEAD va birlashtirish"
+  },
+  "git-3-2": {
+    "title": "Birlashtirish konfliktlari: hal qilish va oldini olish"
+  },
+  "git-3-3": {
+    "title": "Rebase va interaktiv rebase"
+  },
+  "git-3-4": {
+    "title": "Bekor qilish va qutqarish: reset, revert, reflog, stash"
+  },
+  "git-4-1": {
+    "title": "Masofaviy repozitoriylar va SSH kalitlar"
+  },
+  "git-4-2": {
+    "title": "Jamoaviy ish: forklar, Pull Request va kod-revyu"
+  },
+  "git-5-1": {
+    "title": "Git ichidan: obyektlar, xeshlar va havolalar"
+  },
+  "git-5-2": {
+    "title": "Xatolarni qidirish va murakkab holatlar: bisect, worktree, submodule"
+  },
+  "git-5-3": {
+    "title": "Xuklar, atributlar, LFS va katta repozitoriylar"
+  },
+  "git-5-4": {
+    "title": "GitHub Actions: CI/CD batafsil"
+  },
+  "git-5-5": {
+    "title": "Xavfsizlik: kommitlarni imzolash, maxfiy maʼlumotlar, repozitoriy himoyasi"
+  },
+  "git-6-1": {
+    "title": "Yakuniy loyiha: loyihani jamoa bilan chiqarish"
+  },
+  "my-2-1": {
+    "title": "MySQLʼni oʻrnatish, mysql klienti va Workbench"
+  },
+  "my-2-2": {
+    "title": "Maʼlumot turlari va jadval yaratish"
+  },
+  "my-2-3": {
+    "title": "INSERT, UPDATE, DELETE: maʼlumotlarni oʻzgartirish"
+  },
+  "my-3-1": {
+    "title": "Funksiyalar: satrlar, sonlar, sanalar, CASE"
+  },
+  "my-3-2": {
+    "title": "Guruhlash: COUNT, SUM, GROUP BY, HAVING"
+  },
+  "my-3-3": {
+    "title": "Bogʻlanishlar va JOIN"
+  },
+  "my-3-4": {
+    "title": "Ichki soʻrovlar, UNION va CTE"
+  },
+  "my-3-5": {
+    "title": "Oyna funksiyalari"
+  },
+  "my-4-1": {
+    "title": "Bazani loyihalash va normallashtirish"
+  },
+  "my-4-2": {
+    "title": "Koʻrinishlar, protseduralar, funksiyalar, triggerlar, hodisalar"
+  },
+  "my-5-1": {
+    "title": "Tranzaksiyalar, bloklashlar va InnoDB"
+  },
+  "my-5-2": {
+    "title": "Indekslar va EXPLAIN: soʻrovlarni tezlashtiramiz"
+  },
+  "my-5-3": {
+    "title": "Foydalanuvchilar, huquqlar va xavfsizlik"
+  },
+  "my-5-4": {
+    "title": "Zaxira nusxalar, replikatsiya, masshtablash"
+  },
+  "my-6-1": {
+    "title": "Yakuniy loyiha: internet-doʻkon bazasi"
+  },
+  "pg-2-1": {
+    "title": "Jadvallar yaratish va cheklovlar"
+  },
+  "pg-2-2": {
+    "title": "Tanlash: SELECT, WHERE, ORDER BY"
+  },
+  "pg-2-3": {
+    "title": "Maʼlumotlarni oʻzgartirish: INSERT, UPDATE, DELETE, RETURNING"
+  },
+  "pg-3-1": {
+    "title": "Funksiyalar, sanalar va ifodalar"
+  },
+  "pg-3-2": {
+    "title": "Guruhlash va agregatlar"
+  },
+  "pg-3-3": {
+    "title": "JOIN va ichki soʻrovlar"
+  },
+  "pg-3-4": {
+    "title": "CTE, rekursiya va oyna funksiyalari"
+  },
+  "pg-4-1": {
+    "title": "JSONB batafsil"
+  },
+  "pg-4-2": {
+    "title": "Indekslar batafsil: B-tree, GIN, GiST, BRIN"
+  },
+  "pg-4-3": {
+    "title": "Rejalashtirgich va sekin soʻrovlar"
+  },
+  "pg-5-1": {
+    "title": "Tranzaksiyalar, MVCC, bloklashlar va VACUUM"
+  },
+  "pg-5-2": {
+    "title": "PL/pgSQL funksiyalari, protseduralari va triggerlari"
+  },
+  "pg-5-3": {
+    "title": "Rollar, huquqlar va satr darajasidagi xavfsizlik"
+  },
+  "pg-5-4": {
+    "title": "Administratsiya: nusxalar, replikatsiya, partitsiyalar, kengaytmalar"
+  },
+  "pg-6-1": {
+    "title": "Yakuniy loyiha: bron qilish servisi bazasi"
+  },
+  "fm-1-1": {
+    "title": "Maʼlumot formatlari nega kerak: matn, baytlar, kodlashlar"
+  },
+  "fm-2-1": {
+    "title": "JSON: sintaksis va oʻqish"
+  },
+  "fm-2-2": {
+    "title": "JSON: yozish va chiroyli chiqarish"
+  },
+  "fm-2-3": {
+    "title": "JSON: murakkab maʼlumotlarni qayta ishlash"
+  },
+  "fm-2-4": {
+    "title": "JSON Schema va katta fayllar"
+  },
+  "fm-3-1": {
+    "title": "CSV: oʻqish"
+  },
+  "fm-3-2": {
+    "title": "CSV: yozish, tekshirish va katta fayllar"
+  },
+  "fm-4-1": {
+    "title": "XML: tuzilishi va oʻqish"
+  },
+  "fm-4-2": {
+    "title": "XML: yozish, nomlar fazolari, XPath"
+  },
+  "fm-4-3": {
+    "title": "XML: dom, sax va xavfsizlik"
+  },
+  "fm-5-1": {
+    "title": "YAML"
+  },
+  "fm-5-2": {
+    "title": "Konfiguratsiyalar: TOML, INI, .env"
+  },
+  "fm-6-1": {
+    "title": "HTML va Markdown maʼlumot sifatida"
+  },
+  "fm-6-2": {
+    "title": "Ikkilik maʼlumotlar: baytlar, struct, Base64"
+  },
+  "fm-6-3": {
+    "title": "Ikkilik formatlar: Protocol Buffers, MessagePack, BSON, Avro"
+  },
+  "fm-6-4": {
+    "title": "Analitika uchun formatlar: Parquet va ORC"
+  },
+  "fm-7-1": {
+    "title": "Yakuniy loyiha: formatlar konvertori"
+  },
+  "rx-1-1": {
+    "title": "Muntazam ifodalar nima. Birinchi qidiruv"
+  },
+  "rx-1-2": {
+    "title": "Belgilar sinflari"
+  },
+  "rx-1-3": {
+    "title": "Kvantifikatorlar"
+  },
+  "rx-1-4": {
+    "title": "Langarlar va chegaralar"
+  },
+  "rx-2-1": {
+    "title": "Guruhlar va alternativa"
+  },
+  "rx-2-2": {
+    "title": "Nomlangan guruhlar va teskari havolalar"
+  },
+  "rx-2-3": {
+    "title": "Almashtirish va ajratish"
+  },
+  "rx-2-4": {
+    "title": "finditer, compile va bayroqlar"
+  },
+  "rx-3-1": {
+    "title": "Ochkoʻz va dangasa qidiruv"
+  },
+  "rx-3-2": {
+    "title": "Oldinga va orqaga qarash (lookahead, lookbehind)"
+  },
+  "rx-3-3": {
+    "title": "Unumdorlik va xavfsizlik"
+  },
+  "rx-3-4": {
+    "title": "Tayyor shablonlar: telefon, pochta, sana, URL, loglar"
+  },
+  "rx-3-5": {
+    "title": "Tokenizator: ifodalarni tahlil qilamiz"
+  },
+  "rx-4-1": {
+    "title": "Pythonʼdan tashqarida muntazam ifodalar"
+  },
+  "rx-5-1": {
+    "title": "Yakuniy loyiha: loglar tahlilchisi"
+  },
+  "al-1-1": {
+    "title": "Algoritm tushunchasi va qadamlarni sanash"
+  },
+  "al-1-2": {
+    "title": "Murakkablik: Big O"
+  },
+  "al-1-3": {
+    "title": "Xotira va amortizatsiyalangan murakkablik"
+  },
+  "al-2-1": {
+    "title": "Chiziqli va binar qidiruv"
+  },
+  "al-2-2": {
+    "title": "Oddiy saralashlar"
+  },
+  "al-2-3": {
+    "title": "Tez saralashlar"
+  },
+  "al-2-4": {
+    "title": "Taqqoslashsiz saralash va TimSort"
+  },
+  "al-3-1": {
+    "title": "Massivlar va bogʻlangan roʻyxatlar"
+  },
+  "al-3-2": {
+    "title": "Stek, navbat va dek"
+  },
+  "al-3-3": {
+    "title": "Uyum (heap) va ustuvor navbat"
+  },
+  "al-3-4": {
+    "title": "Xesh-jadvallar"
+  },
+  "al-3-5": {
+    "title": "Daraxtlar va qidiruv daraxtlari"
+  },
+  "al-3-6": {
+    "title": "Muvozanatlangan daraxtlar va Trie"
+  },
+  "al-3-7": {
+    "title": "Kesmalar daraxti va Fenvik daraxti"
+  },
+  "al-4-1": {
+    "title": "Massivlardagi usullar: ikki koʻrsatkich, oyna, prefiks yigʻindilar"
+  },
+  "al-4-2": {
+    "title": "Rekursiya va backtracking"
+  },
+  "al-4-3": {
+    "title": "Boʻlib tashla va hukmronlik qil, ochkoʻz algoritmlar, javob boʻyicha binar qidiruv"
+  },
+  "al-4-4": {
+    "title": "Dinamik dasturlash: asoslar"
+  },
+  "al-4-5": {
+    "title": "Dinamik dasturlash: satrlar va toʻrlar"
+  },
+  "al-5-1": {
+    "title": "Graflar: ifodalash, BFS va DFS"
+  },
+  "al-5-2": {
+    "title": "Eng qisqa yoʻllar"
+  },
+  "al-5-3": {
+    "title": "Topologik saralash, qamrovchi daraxtlar, Union-Find"
+  },
+  "al-6-1": {
+    "title": "Satr algoritmlari"
+  },
+  "al-6-2": {
+    "title": "Sonlar, bitlar va tasodifiylik"
+  },
+  "al-7-1": {
+    "title": "Suhbatda masalalarni qanday yechish kerak"
+  },
+  "ts-1-1": {
+    "title": "Nega testlash kerak: test turlari va darajalari"
+  },
+  "ts-1-2": {
+    "title": "Testlarni loyihalash"
+  },
+  "ts-1-3": {
+    "title": "Birinchi test: assert va AAA tuzilmasi"
+  },
+  "ts-2-1": {
+    "title": "unittest: birinchi testlar"
+  },
+  "ts-2-2": {
+    "title": "unittest: istisnolar, tayyorgarlik, subTest"
+  },
+  "ts-3-1": {
+    "title": "pytest: oʻrnatish va birinchi testlar"
+  },
+  "ts-3-2": {
+    "title": "pytest: parametrlash va markerlar"
+  },
+  "ts-3-3": {
+    "title": "pytest: fiksturalar"
+  },
+  "ts-3-4": {
+    "title": "pytest: ichki vositalar va plaginlar"
+  },
+  "ts-4-1": {
+    "title": "Mock obyektlar"
+  },
+  "ts-4-2": {
+    "title": "patch va bogʻliqliklarni almashtirish"
+  },
+  "ts-4-3": {
+    "title": "Test dublyorlari: fake, stub, spy"
+  },
+  "ts-5-1": {
+    "title": "Qamrov va testlar sifati"
+  },
+  "ts-5-2": {
+    "title": "Test orqali ishlab chiqish (TDD)"
+  },
+  "ts-5-3": {
+    "title": "Xossalarni tekshirish va Hypothesis"
+  },
+  "ts-5-4": {
+    "title": "Integratsion testlar: baza, API, asinxron kod"
+  },
+  "ts-5-5": {
+    "title": "Yuklama, tezlik va avtomatlashtirish"
+  },
+  "ts-6-1": {
+    "title": "Yakuniy loyiha: buyurtmalar servisi uchun testlar"
+  },
+  "wb-1-1": {
+    "title": "Internet va Web: sayt ochilganda nima sodir boʻladi"
+  },
+  "wb-1-2": {
+    "title": "Tarmoqlar va IP manzillar"
+  },
+  "wb-1-3": {
+    "title": "TCP, UDP va portlar"
+  },
+  "wb-1-4": {
+    "title": "DNS, domenlar va xosting"
+  },
+  "wb-1-5": {
+    "title": "URL va HTTP soʻrovi"
+  },
+  "wb-1-6": {
+    "title": "HTTP javobi: holat kodlari va Content-Type"
+  },
+  "wb-2-1": {
+    "title": "HTTPS, TLS va sertifikatlar"
+  },
+  "wb-2-2": {
+    "title": "Parametrlar, formalar va JSON API"
+  },
+  "wb-2-3": {
+    "title": "Cookies, sessiyalar, foydalanuvchi kirishi"
+  },
+  "wb-2-4": {
+    "title": "Keshlash va CDN"
+  },
+  "wb-3-1": {
+    "title": "urllib va http.client"
+  },
+  "wb-3-2": {
+    "title": "requests, httpx va aiohttp"
+  },
+  "wb-3-3": {
+    "title": "Ishonchli soʻrovlar: taymautlar, qayta urinishlar, limitlar"
+  },
+  "wb-4-1": {
+    "title": "Soketlar: TCP"
+  },
+  "wb-4-2": {
+    "title": "Soketlar: UDP, taymautlar, oʻz protokolimiz"
+  },
+  "wb-4-3": {
+    "title": "Proksi, yuklamani taqsimlash, fayrvol"
+  },
+  "wb-4-4": {
+    "title": "WebSockets, SSE, GraphQL, HTTP/2 va HTTP/3"
+  },
+  "wb-5-1": {
+    "title": "Yakuniy loyiha: oʻz veb-serverimiz"
+  },
+  "fl-1-1": {
+    "title": "Flaskʼni oʻrnatish va birinchi ilova"
+  },
+  "fl-1-2": {
+    "title": "Marshrutlar va URL"
+  },
+  "fl-1-3": {
+    "title": "Soʻrov va javob"
+  },
+  "fl-1-4": {
+    "title": "Jinja2 shablonlari"
+  },
+  "fl-1-5": {
+    "title": "Statik fayllar va formalar"
+  },
+  "fl-2-1": {
+    "title": "Flask-WTF va formalar himoyasi"
+  },
+  "fl-2-2": {
+    "title": "Cookies va sessiyalar"
+  },
+  "fl-2-3": {
+    "title": "Maʼlumotlar bazasi: Flask-SQLAlchemy"
+  },
+  "fl-2-4": {
+    "title": "Migratsiyalar va tuzilma: Blueprints, fabrika, konfiguratsiya"
+  },
+  "fl-2-5": {
+    "title": "Foydalanuvchilar kirishi: Flask-Login"
+  },
+  "fl-3-1": {
+    "title": "Flaskʼda REST API"
+  },
+  "fl-3-2": {
+    "title": "Middleware, xato ishlovchilari, loglash"
+  },
+  "fl-3-3": {
+    "title": "Flaskʼni testlash"
+  },
+  "fl-3-4": {
+    "title": "Kesh, fon vazifalari, xavfsizlik"
+  },
+  "fl-3-5": {
+    "title": "Flaskʼni joylashtirish"
+  },
+  "fl-4-1": {
+    "title": "Yakuniy loyiha: qisqa havolalar servisi"
+  },
+  "fa-2-1": {
+    "title": "Oʻrnatish, ishga tushirish, tuzilma, async va await"
+  },
+  "fa-2-2": {
+    "title": "Pydantic: modellar va maʼlumotlarni tekshirish"
+  },
+  "fa-3-1": {
+    "title": "CRUD: birinchi toʻlaqonli API"
+  },
+  "fa-3-2": {
+    "title": "Xatolar va yagona javob formati"
+  },
+  "fa-3-3": {
+    "title": "Bogʻliqliklar batafsil"
+  },
+  "fa-3-4": {
+    "title": "Maʼlumotlar bazasi: SQLAlchemy va migratsiyalar"
+  },
+  "fa-3-5": {
+    "title": "Parollar, OAuth2 va JWT"
+  },
+  "fa-4-1": {
+    "title": "Asinxronlik va unumdorlik"
+  },
+  "fa-4-2": {
+    "title": "WebSockets va oqimli javoblar"
+  },
+  "fa-4-3": {
+    "title": "Fon vazifalari va navbatlar"
+  },
+  "fa-4-4": {
+    "title": "FastAPIʼni testlash"
+  },
+  "fa-4-5": {
+    "title": "Xavfsizlik, loglash, monitoring"
+  },
+  "fa-4-6": {
+    "title": "FastAPIʼni joylashtirish"
+  },
+  "fa-5-1": {
+    "title": "Yakuniy loyiha: vazifalar menejeri APIʼsi"
+  },
+  "dj-1-1": {
+    "title": "Djangoʼni oʻrnatish va birinchi loyiha"
+  },
+  "dj-1-2": {
+    "title": "Ilovalar, URL va viewʼlar"
+  },
+  "dj-1-3": {
+    "title": "Shablonlar va statik fayllar"
+  },
+  "dj-1-4": {
+    "title": "Modellar va migratsiyalar"
+  },
+  "dj-1-5": {
+    "title": "Django ORM: soʻrovlar"
+  },
+  "dj-1-6": {
+    "title": "Admin panel"
+  },
+  "dj-2-1": {
+    "title": "Modellar bogʻlanishi va murakkab soʻrovlar"
+  },
+  "dj-2-2": {
+    "title": "Formalar va ModelForms"
+  },
+  "dj-2-3": {
+    "title": "Class-Based Views"
+  },
+  "dj-2-4": {
+    "title": "Foydalanuvchilar: kirish va roʻyxatdan oʻtish"
+  },
+  "dj-2-5": {
+    "title": "Huquqlar, guruhlar, sessiyalar"
+  },
+  "dj-3-1": {
+    "title": "Middleware, signallar, buyruqlar"
+  },
+  "dj-3-2": {
+    "title": "Kesh, tezlik va fon vazifalari"
+  },
+  "dj-3-3": {
+    "title": "Djangoʼni testlash"
+  },
+  "dj-4-1": {
+    "title": "DRF: serializatorlar"
+  },
+  "dj-4-2": {
+    "title": "DRF: APIView, Generic Views, ViewSets"
+  },
+  "dj-4-3": {
+    "title": "DRF: ruxsatlar va soʻrovlarni cheklash"
+  },
+  "dj-4-4": {
+    "title": "DRF: paginatsiya, filtrlar, versiyalar, hujjatlar"
+  },
+  "dj-5-1": {
+    "title": "Django xavfsizligi"
+  },
+  "dj-5-2": {
+    "title": "Djangoʼni joylashtirish"
+  },
+  "dj-6-1": {
+    "title": "Yakuniy loyiha: API bilan blog"
+  },
+  "ap-1-1": {
+    "title": "API nima: dasturlar oʻrtasidagi kelishuv"
+  },
+  "ap-1-2": {
+    "title": "REST: tamoyillar va resurslar"
+  },
+  "ap-1-3": {
+    "title": "APIʼda metodlar va javob kodlari"
+  },
+  "ap-1-4": {
+    "title": "Soʻrovni tekshirish va javob"
+  },
+  "ap-2-1": {
+    "title": "Roʻyxatlar: paginatsiya, filtrlar, saralash, qidiruv"
+  },
+  "ap-2-2": {
+    "title": "Kirish kalitlari va tokenlari"
+  },
+  "ap-2-3": {
+    "title": "JWT va OAuth 2.0"
+  },
+  "ap-2-4": {
+    "title": "Versiyalar, limitlar, idempotentlik"
+  },
+  "ap-2-5": {
+    "title": "OpenAPI, hujjatlar va API testlari"
+  },
+  "ap-3-1": {
+    "title": "Begona API uchun klient"
+  },
+  "ap-3-2": {
+    "title": "Vebxuklar"
+  },
+  "ap-4-1": {
+    "title": "GraphQL: sxema va soʻrovlar"
+  },
+  "ap-4-2": {
+    "title": "GraphQL: Pythonʼda server"
+  },
+  "ap-4-3": {
+    "title": "WebSockets: protokol va klient"
+  },
+  "ap-4-4": {
+    "title": "WebSockets: real vaqt serveri"
+  },
+  "ap-4-5": {
+    "title": "gRPC va API uslubini tanlash"
+  },
+  "ap-5-1": {
+    "title": "Telegram, WhatsApp, pochta va SMS"
+  },
+  "ap-5-2": {
+    "title": "Google, YouTube, Facebook, Instagram"
+  },
+  "ap-5-3": {
+    "title": "Toʻlovlar, bulutlar, sayohatlar"
+  },
+  "ap-5-4": {
+    "title": "API xavfsizligi"
+  },
+  "ap-6-1": {
+    "title": "Yakuniy loyiha: toʻlov va vebxukli doʻkon APIʼsi"
+  },
+  "do-1-1": {
+    "title": "Linux: tuzilishi, fayllar, navigatsiya"
+  },
+  "do-1-2": {
+    "title": "Terminalda fayllar va matn"
+  },
+  "do-1-3": {
+    "title": "Foydalanuvchilar, guruhlar va huquqlar"
+  },
+  "do-1-4": {
+    "title": "Jarayonlar, xizmatlar va systemd"
+  },
+  "do-1-5": {
+    "title": "Bash skriptlar va muhit oʻzgaruvchilari"
+  },
+  "do-1-6": {
+    "title": "Paketlar, SSH va fayl uzatish"
+  },
+  "do-2-1": {
+    "title": "Server noldan: VPSʼdan himoyagacha"
+  },
+  "do-2-2": {
+    "title": "Nginx va Apache"
+  },
+  "do-2-3": {
+    "title": "Domenlar, DNS va HTTPS"
+  },
+  "do-3-1": {
+    "title": "Pythonʼda Logging: asoslar"
+  },
+  "do-3-2": {
+    "title": "Logging: ishlovchilar, format, JSON"
+  },
+  "do-3-3": {
+    "title": "Monitoring va metrikalar"
+  },
+  "do-3-4": {
+    "title": "Xatolar va trassirovka"
+  },
+  "do-4-1": {
+    "title": "Python ilovasini joylashtirish"
+  },
+  "do-4-2": {
+    "title": "Baza, migratsiyalar, nusxalar, toʻxtovsiz yangilash"
+  },
+  "do-4-3": {
+    "title": "CI/CD: yigʻish va testlar"
+  },
+  "do-4-4": {
+    "title": "CI/CD: yetkazish va reliz strategiyalari"
+  },
+  "do-5-1": {
+    "title": "Bulutlar: asoslar va AWS"
+  },
+  "do-5-2": {
+    "title": "Bulutda Serverless, navbatlar va konteynerlar"
+  },
+  "do-5-3": {
+    "title": "Infratuzilma kod sifatida: Terraform va Ansible"
+  },
+  "do-5-4": {
+    "title": "Kubernetes amalda"
+  },
+  "do-6-1": {
+    "title": "Yakuniy loyiha: prodakshendagi ilova"
+  },
+  "se-1-1": {
+    "title": "Axborot xavfsizligi asoslari"
+  },
+  "se-1-2": {
+    "title": "Autentifikatsiya, avtorizatsiya va himoya tamoyillari"
+  },
+  "se-1-3": {
+    "title": "Tahdidlarni modellashtirish"
+  },
+  "se-2-1": {
+    "title": "Xeshlash va yaxlitlik"
+  },
+  "se-2-2": {
+    "title": "Parollarni saqlash"
+  },
+  "se-2-3": {
+    "title": "Simmetrik shifrlash"
+  },
+  "se-2-4": {
+    "title": "Asimmetrik shifrlash va imzolar"
+  },
+  "se-2-5": {
+    "title": "Sertifikatlar, TLS va maxfiy maʼlumotlarni boshqarish"
+  },
+  "se-3-1": {
+    "title": "Inyeksiyalar: SQL va buyruqlar"
+  },
+  "se-3-2": {
+    "title": "XSS va chiqishni himoyalash"
+  },
+  "se-3-3": {
+    "title": "CSRF, clickjacking va sarlavhalar"
+  },
+  "se-3-4": {
+    "title": "Ruxsatlar, sessiyalar va tizimga kirish"
+  },
+  "se-3-5": {
+    "title": "Fayllar, SSRF va deserializatsiya"
+  },
+  "se-4-1": {
+    "title": "Vositalar: statik tahlil va bogʻliqliklar"
+  },
+  "se-4-2": {
+    "title": "Server va konteynerlar xavfsizligi"
+  },
+  "se-4-3": {
+    "title": "Loglar, aniqlash va insidentga javob"
+  },
+  "se-5-1": {
+    "title": "Yakuniy loyiha: ilova auditi va himoyasi"
+  },
+  "ar-1-1": {
+    "title": "Arxitektura va talablar nima"
+  },
+  "ar-1-2": {
+    "title": "Modullar, ichki bogʻliqlik (cohesion) va oʻzaro bogʻliqlik (coupling)"
+  },
+  "ar-1-3": {
+    "title": "Bogʻliqliklarni kiritish (Dependency Injection)"
+  },
+  "ar-1-4": {
+    "title": "Qatlamlar va maʼlumotlar oqimi"
+  },
+  "ar-2-1": {
+    "title": "Yaratuvchi patternlar"
+  },
+  "ar-2-2": {
+    "title": "Strukturaviy patternlar"
+  },
+  "ar-2-3": {
+    "title": "Xulq-atvor patternlari: 1-qism"
+  },
+  "ar-2-4": {
+    "title": "Xulq-atvor patternlari: 2-qism"
+  },
+  "ar-2-5": {
+    "title": "Repository, Unit of Work va servis qatlami"
+  },
+  "ar-3-1": {
+    "title": "Monolit, modulli monolit, mikroservislar"
+  },
+  "ar-3-2": {
+    "title": "Geksagonal, toza va piyozsimon arxitektura"
+  },
+  "ar-3-3": {
+    "title": "Predmet sohasiga yoʻnaltirilgan loyihalash (DDD)"
+  },
+  "ar-3-4": {
+    "title": "Hodisalar, CQRS va Event Sourcing"
+  },
+  "ar-4-1": {
+    "title": "Keshlash: asoslar"
+  },
+  "ar-4-2": {
+    "title": "Keshlash: strategiyalar va tozalash"
+  },
+  "ar-4-3": {
+    "title": "Xabarlar navbatlari"
+  },
+  "ar-4-4": {
+    "title": "Hodisalar oqimlari: Kafka va boshqalar"
+  },
+  "ar-4-5": {
+    "title": "Fon vazifalari"
+  },
+  "ar-5-1": {
+    "title": "Masshtablash: yuklamani taqsimlash, replikalar, shardlar"
+  },
+  "ar-5-2": {
+    "title": "Taqsimlangan tizimlar va CAP"
+  },
+  "ar-5-3": {
+    "title": "Ishonchlilik: qayta urinishlar, saqlagich (circuit breaker), izolyatsiya"
+  },
+  "ar-5-4": {
+    "title": "Suhbatda System Design: qisqa havolalar servisi"
+  },
+  "ar-6-1": {
+    "title": "Yakuniy loyiha: ovqat yetkazib berish arxitekturasi"
+  },
+  "da-1-1": {
+    "title": "Maʼlumotlar tahlili nima. Vositalar"
+  },
+  "da-1-2": {
+    "title": "NumPy: massivlar"
+  },
+  "da-1-3": {
+    "title": "NumPy: indekslar, kesmalar, filtrlar"
+  },
+  "da-1-4": {
+    "title": "NumPy: hisoblashlar"
+  },
+  "da-1-5": {
+    "title": "NumPy: chiziqli algebra, tasodifiy sonlar, saralash"
+  },
+  "da-2-1": {
+    "title": "Pandas: Series va DataFrame"
+  },
+  "da-2-2": {
+    "title": "Pandas: tanlash va filtrlash"
+  },
+  "da-2-3": {
+    "title": "Pandas: yuklash va saqlash"
+  },
+  "da-2-4": {
+    "title": "Pandas: maʼlumotlarni tozalash"
+  },
+  "da-2-5": {
+    "title": "Pandas: guruhlash"
+  },
+  "da-2-6": {
+    "title": "Pandas: birlashtirish va jadvallar shakli"
+  },
+  "da-2-7": {
+    "title": "Pandas: sanalar va vaqt qatorlari"
+  },
+  "da-2-8": {
+    "title": "Pandas: apply, kategoriyalar, MultiIndex, tezlik"
+  },
+  "da-3-1": {
+    "title": "Matplotlib: asosiy grafiklar"
+  },
+  "da-3-2": {
+    "title": "Taqsimotlar va grafiklarni bezash"
+  },
+  "da-3-3": {
+    "title": "Seaborn, Plotly va dashbordlar"
+  },
+  "da-4-1": {
+    "title": "Tavsifiy statistika"
+  },
+  "da-4-2": {
+    "title": "Ehtimollik va taqsimotlar"
+  },
+  "da-4-3": {
+    "title": "Tanlanmalar, intervallar va gipotezalarni tekshirish"
+  },
+  "da-4-4": {
+    "title": "Regressiya va bogʻliqlik"
+  },
+  "da-5-1": {
+    "title": "Yakuniy loyiha: savdo tahlili"
+  },
+  "ai-1-1": {
+    "title": "SI va mashinali oʻqitish nima"
+  },
+  "ai-1-2": {
+    "title": "ML uchun matematika: vektorlar, matritsalar, hosilalar"
+  },
+  "ai-1-3": {
+    "title": "Maʼlumotlar va belgilarni tayyorlash"
+  },
+  "ai-1-4": {
+    "title": "Modelni oʻqitish va tekshirish"
+  },
+  "ai-2-1": {
+    "title": "Chiziqli regressiya va gradient tushish"
+  },
+  "ai-2-2": {
+    "title": "Tasniflash va metrikalar"
+  },
+  "ai-2-3": {
+    "title": "Eng yaqin qoʻshnilar, daraxtlar va ansambllar"
+  },
+  "ai-2-4": {
+    "title": "Oʻqituvchisiz oʻqitish"
+  },
+  "ai-2-5": {
+    "title": "Scikit-learn amalda"
+  },
+  "ai-3-1": {
+    "title": "Neyron tarmoq noldan"
+  },
+  "ai-3-2": {
+    "title": "Konvolyutsion tarmoqlar va tasvirlar"
+  },
+  "ai-3-3": {
+    "title": "Ketma-ketliklar: RNN, LSTM, diqqat mexanizmi"
+  },
+  "ai-3-4": {
+    "title": "PyTorch, TensorFlow, Keras, JAX"
+  },
+  "ai-4-1": {
+    "title": "Transformerlar va til modellari"
+  },
+  "ai-4-2": {
+    "title": "Hugging Face va qoʻshimcha oʻqitish (fine-tuning)"
+  },
+  "ai-4-3": {
+    "title": "Promptlar va koddan LLM bilan ishlash"
+  },
+  "ai-4-4": {
+    "title": "Maʼno boʻyicha qidiruv va RAG"
+  },
+  "ai-4-5": {
+    "title": "SI agentlari"
+  },
+  "ai-4-6": {
+    "title": "Modellarni ishga tushirish va baholash"
+  },
+  "ai-5-1": {
+    "title": "Etika, xavflar va modellar monitoringi"
+  },
+  "ai-6-1": {
+    "title": "Yakuniy loyiha: murojaatlar klassifikatori"
+  },
+  "au-1-1": {
+    "title": "Nimani va qanday avtomatlashtirish kerak"
+  },
+  "au-1-2": {
+    "title": "Fayllar va papkalar"
+  },
+  "au-1-3": {
+    "title": "Nomini oʻzgartirish, saralash, arxivlar"
+  },
+  "au-1-4": {
+    "title": "Matn, CSV va loglar"
+  },
+  "au-2-1": {
+    "title": "Excel"
+  },
+  "au-2-2": {
+    "title": "PDF, Word va hisobotlar"
+  },
+  "au-2-3": {
+    "title": "Elektron pochta"
+  },
+  "au-2-4": {
+    "title": "Saytlar va APIʼga soʻrovlar"
+  },
+  "au-2-5": {
+    "title": "Jadval boʻyicha ishga tushirish"
+  },
+  "au-3-1": {
+    "title": "Brauzer: Playwright"
+  },
+  "au-3-2": {
+    "title": "Brauzer: Selenium"
+  },
+  "au-3-3": {
+    "title": "Sichqoncha va klaviatura"
+  },
+  "au-3-4": {
+    "title": "Yordamchi Telegram-bot"
+  },
+  "au-3-5": {
+    "title": "n8n va servislarni bogʻlash"
+  },
+  "au-3-6": {
+    "title": "Ishonchli skriptlar"
+  },
+  "au-4-1": {
+    "title": "Yakuniy loyiha: kundalik hisobot"
   }
 });

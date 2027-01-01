@@ -1,0 +1,168 @@
+# Git и GitHub: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## git-126-1 | Git — часть 1
+- Version Control
+- Git Installation
+- Git Configuration
+- Git Repository
+- `git init`
+- `git clone`
+- `git status`
+- `git add`
+- `git commit`
+- `git log`
+- `git diff`
+## git-126-2 | Git — часть 2
+- `git show`
+- `git branch`
+- `git checkout`
+- `git switch`
+- `git merge`
+- `git rebase`
+- `git cherry-pick`
+- `git stash`
+- `git reset`
+- `git revert`
+- `git fetch`
+## git-126-3 | Git — часть 3
+- `git pull`
+- `git push`
+- `git remote`
+- `git tag`
+- Merge Conflicts
+- Pull Requests
+- Code Reviews
+- Git Workflows
+- Git Flow
+- Trunk-Based Development
+- `.gitignore`
+## git-127-1 | GitHub — часть 1
+- GitHub Repositories
+- Public Repositories
+- Private Repositories
+- README.md
+- Issues
+- Pull Requests
+- Discussions
+- Projects
+- Releases
+## git-127-2 | GitHub — часть 2
+- Tags
+- Branch Protection
+- GitHub Actions
+- GitHub Secrets
+- GitHub Pages
+- GitHub Packages
+- GitHub Codespaces
+- GitHub Security
+## git-2-1 | Терминал и настройка Git с нуля
+- Терминал: `pwd`, `ls`, `cd`
+- Установка на Windows, macOS, Linux
+- `git config` и уровни настроек
+- `.gitconfig` и псевдонимы
+- Окончания строк CRLF и LF
+- Справка `git help`
+## git-2-2 | Три зоны Git: рабочая папка, индекс, репозиторий
+- Состояния файла
+- `git status -s`
+- `git add -p`
+- `git restore`
+- `git rm` и `git mv`
+- `git commit --amend`
+- Хорошее сообщение коммита
+## git-2-3 | История: log, show, diff, blame подробно
+- Формат `git log`
+- Фильтры по автору, дате, файлу
+- `git diff` между чем угодно
+- HEAD~ и HEAD^
+- `git blame`
+- `git grep` и поиск `-S`
+!intermediate
+## git-3-1 | Ветки подробно: указатели, HEAD и слияние
+- Ветка как указатель
+- HEAD и detached HEAD
+- Fast-forward и merge commit
+- `--no-ff` и `--squash`
+- `git branch -d`
+- Имена веток
+## git-3-2 | Конфликты слияния: разбираем и предотвращаем
+- Маркеры конфликта
+- Стиль diff3
+- `--ours` и `--theirs`
+- `git merge --abort`
+- Инструменты слияния
+- `git rerere`
+## git-3-3 | Rebase и интерактивный rebase
+- Зачем нужен rebase
+- Конфликты при rebase
+- `rebase -i`: squash, fixup, reword, drop
+- `--autosquash`
+- `rebase --onto`
+- Золотое правило rebase
+## git-3-4 | Отмена и спасение: reset, revert, reflog, stash
+- `reset` soft, mixed, hard
+- `git revert`
+- `git reflog`
+- Восстановление ветки
+- `git stash` подробно
+- `git clean`
+- Таблица «что случилось — что делать»
+## git-4-1 | Удалённые репозитории и SSH-ключи
+- `origin` и upstream
+- SSH-ключи и токены
+- `fetch`, `pull`, `pull --rebase`
+- Отслеживаемые ветки
+- `--force-with-lease`
+- Удаление веток на сервере
+## git-4-2 | Командная работа: форки, Pull Request и код-ревью
+- Форк и upstream
+- Маленький PR
+- Описание PR
+- Как делать ревью
+- Ответы на замечания
+- Conventional Commits
+- CODEOWNERS и шаблоны
+!advanced
+## git-5-1 | Git изнутри: объекты, хеши и ссылки
+- Папка `.git`
+- blob, tree, commit, tag
+- Хеш SHA
+- `git cat-file`
+- Ссылки refs
+- Упаковка и `git gc`
+## git-5-2 | Поиск ошибок и сложные случаи: bisect, worktree, submodule
+- `git bisect`
+- `git worktree`
+- Подмодули
+- subtree
+- Частичное и мелкое клонирование
+- `git cherry-pick` диапазона
+## git-5-3 | Хуки, атрибуты, LFS и большие репозитории
+- Хуки `pre-commit` и `commit-msg`
+- pre-commit framework
+- `.gitattributes`
+- Git LFS
+- `sparse-checkout`
+- Очистка истории `git filter-repo`
+## git-5-4 | GitHub Actions: CI/CD подробно
+- Структура workflow
+- События и фильтры
+- Матрица
+- Кеш и артефакты
+- Секреты и окружения
+- Права `GITHUB_TOKEN`
+- Переиспользуемые workflow
+## git-5-5 | Безопасность: подпись коммитов, секреты, защита репозитория
+- Подпись GPG и SSH
+- Утёкший секрет: что делать
+- Secret scanning
+- Dependabot
+- Правила веток
+- Доступы и роли
+## git-6-1 | Итоговый проект: выпуск проекта командой
+- Стратегия веток
+- Версии SemVer и CHANGELOG
+- Релиз
+- Hotfix
+- Откат
+- Чек-лист репозитория

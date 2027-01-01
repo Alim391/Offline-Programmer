@@ -1,0 +1,151 @@
+# Анализ данных: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## da-1-1 | Что такое анализ данных. Инструменты
+- Этапы анализа
+- Типы данных
+- Jupyter Notebook
+- Библиотеки Python
+- Вопрос и вывод
+## da-1-2 | NumPy: массивы
+- NumPy Arrays
+- ndarray
+- Array Creation
+- `dtype`
+- `shape`
+- Array Reshaping
+## da-1-3 | NumPy: индексы, срезы, фильтры
+- Array Indexing
+- Array Slicing
+- Array Filtering
+- Views
+- Copies
+- Маски
+## da-1-4 | NumPy: вычисления
+- Array Operations
+- Universal Functions
+- Vectorization
+- Array Broadcasting
+- Array Aggregation
+- Оси
+## da-1-5 | NumPy: линейная алгебра, случайные числа, сортировка
+- Linear Algebra
+- Random Sampling
+- Array Sorting
+- Memory Layout
+- Masked Arrays
+## da-2-1 | Pandas: Series и DataFrame
+- Series
+- DataFrame
+- Index
+- Первый взгляд на данные
+- Типы столбцов
+## da-2-2 | Pandas: выборка и фильтрация
+- Data Selection
+- `loc` и `iloc`
+- Data Filtering
+- `query`
+- Новые столбцы
+- Сортировка
+!intermediate
+## da-2-3 | Pandas: загрузка и сохранение
+- Data Import
+- Data Export
+- CSV Reading
+- Excel Reading
+- JSON Reading
+- Даты и типы при чтении
+## da-2-4 | Pandas: очистка данных
+- Data Cleaning
+- Missing Values
+- Duplicate Values
+- Выбросы
+- Исправление типов
+- String Processing
+## da-2-5 | Pandas: группировка
+- GroupBy
+- Aggregation
+- `transform`
+- Pivot Tables
+- Доли и рейтинги
+## da-2-6 | Pandas: объединение и форма таблиц
+- Merge
+- Join
+- Concatenation
+- Melt
+- Data Transformation
+- Проверка соединения
+## da-2-7 | Pandas: даты и временные ряды
+- Datetime Processing
+- Resampling
+- Rolling Windows
+- Сдвиги
+- Сезонность
+## da-2-8 | Pandas: apply, категории, MultiIndex, скорость
+- Apply
+- Map
+- Vectorized Operations
+- Categorical Data
+- MultiIndex
+- Performance Optimization
+## da-3-1 | Matplotlib: основные графики
+- Matplotlib
+- Pyplot
+- Figure
+- Axes
+- Line Charts
+- Bar Charts
+- Pie Charts
+- Какой график выбрать
+## da-3-2 | Распределения и оформление графиков
+- Histograms
+- Scatter Plots
+- Box Plots
+- Heatmaps
+- Subplots
+- Plot Styling
+- Обманчивые графики
+## da-3-3 | Seaborn, Plotly и панели
+- Seaborn
+- Plotly
+- Bokeh
+- Altair
+- Interactive Visualization
+- Dash
+- Streamlit
+!advanced
+## da-4-1 | Описательная статистика
+- Descriptive Statistics
+- Mean
+- Median
+- Mode
+- Variance
+- Standard Deviation
+- Percentiles
+- Correlation
+## da-4-2 | Вероятность и распределения
+- Probability
+- Probability Distributions
+- Normal Distribution
+- Binomial Distribution
+- Условная вероятность
+- Bayesian Statistics
+## da-4-3 | Выборки, интервалы и проверка гипотез
+- Sampling
+- Confidence Intervals
+- Hypothesis Testing
+- Statistical Significance
+- A/B-тест
+- Ошибки первого и второго рода
+## da-4-4 | Регрессия и зависимость
+- Regression
+- Линейная регрессия
+- Качество модели
+- Корреляция и причина
+- Остатки
+## da-5-1 | Итоговый проект: анализ продаж
+- Постановка вопроса
+- Очистка
+- Показатели
+- Когорты и ABC-анализ
+- Графики
+- Выводы

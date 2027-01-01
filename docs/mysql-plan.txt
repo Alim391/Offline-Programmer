@@ -1,0 +1,128 @@
+# MySQL: полный курс — план уроков. Формат: "## id | название", затем темы ("- тема"); строка "!level" задаёт уровень следующих уроков.
+!beginner
+## my-1 | Базы данных и SQL. Первые таблицы
+## my-2 | SELECT: выборка и фильтрация
+## my-2-1 | Установка MySQL, клиент mysql и Workbench
+- Сервер и клиент
+- Установка на Windows, macOS, Linux
+- Команды клиента
+- MySQL Workbench
+- Файл my.cnf
+- MySQL и MariaDB
+## my-2-2 | Типы данных и создание таблиц
+- Целые числа и UNSIGNED
+- DECIMAL и FLOAT
+- CHAR, VARCHAR, TEXT
+- DATE, DATETIME, TIMESTAMP
+- ENUM и JSON
+- NULL и DEFAULT
+- `AUTO_INCREMENT`
+## my-2-3 | INSERT, UPDATE, DELETE: изменение данных
+- Вставка нескольких строк
+- `UPDATE` с условием
+- `DELETE` и `TRUNCATE`
+- `INSERT ... ON DUPLICATE KEY UPDATE`
+- `REPLACE`
+- Безопасное изменение данных
+## my-3-1 | Функции: строки, числа, даты, CASE
+- `CONCAT`, `SUBSTRING`, `TRIM`
+- `ROUND`, `CEIL`, `MOD`
+- Работа с датами
+- `IFNULL` и `COALESCE`
+- `CASE`
+- Преобразование типов
+## my-3-2 | Группировка: COUNT, SUM, GROUP BY, HAVING
+- Агрегатные функции
+- `GROUP BY`
+- `HAVING`
+- `COUNT(DISTINCT)`
+- `GROUP_CONCAT`
+- Режим ONLY_FULL_GROUP_BY
+!intermediate
+## my-3-3 | Связи и JOIN
+- Первичный и внешний ключ
+- `INNER JOIN`
+- `LEFT JOIN`
+- Соединение трёх таблиц
+- Соединение таблицы с собой
+- `ON DELETE`
+- Частые ошибки JOIN
+## my-3-4 | Подзапросы, UNION и CTE
+- Подзапрос в WHERE
+- `IN` и `EXISTS`
+- Подзапрос в FROM
+- `UNION` и `UNION ALL`
+- `WITH`
+- Рекурсивный CTE
+## my-3-5 | Оконные функции
+- `OVER` и `PARTITION BY`
+- `ROW_NUMBER`, `RANK`, `DENSE_RANK`
+- `LAG` и `LEAD`
+- Накопительный итог
+- Лучшие N в группе
+## my-4-1 | Проектирование базы и нормализация
+- Сущности и связи
+- Один ко многим, многие ко многим
+- 1НФ, 2НФ, 3НФ
+- Ограничения
+- Денормализация
+- Кодировка utf8mb4
+## mysql-89 | MySQL из Python и обзор возможностей
+- MySQL
+- MySQL Connector
+- PyMySQL
+- Подключение
+- CRUD
+- Transactions
+- Indexes
+- Joins
+- Stored Procedures
+- Query Optimization
+- Connection Pooling
+## my-4-2 | Представления, процедуры, функции, триггеры, события
+- Views
+- Хранимые процедуры
+- Функции
+- Триггеры
+- События по расписанию
+- Когда логику держать в базе
+!advanced
+## my-5-1 | Транзакции, блокировки и InnoDB
+- ACID
+- `COMMIT` и `ROLLBACK`
+- Уровни изоляции
+- Блокировки строк
+- `SELECT ... FOR UPDATE`
+- Deadlock
+- InnoDB и MyISAM
+## my-5-2 | Индексы и EXPLAIN: ускоряем запросы
+- B-дерево
+- Составной индекс
+- Правило левого префикса
+- Покрывающий индекс
+- `EXPLAIN`
+- Журнал медленных запросов
+- Пагинация
+## my-5-3 | Пользователи, права и безопасность
+- `CREATE USER`
+- `GRANT` и `REVOKE`
+- Роли
+- SQL-инъекции
+- TLS
+- Принцип наименьших прав
+## my-5-4 | Резервные копии, репликация, масштабирование
+- `mysqldump`
+- Binary log
+- Восстановление на момент времени
+- Репликация
+- Партиционирование
+- Мониторинг
+- Обновление версии
+## my-6-1 | Итоговый проект: база интернет-магазина
+- Требования
+- Схема
+- Наполнение
+- Отчёты
+- Индексы
+- Транзакция заказа
+- Чек-лист

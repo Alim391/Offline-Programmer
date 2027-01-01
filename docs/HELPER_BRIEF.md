@@ -1,49 +1,75 @@
 # Brief for lesson-writing helpers
 
-You write lesson content for "Offline Programmer", an offline web app for learning programming
-(plain HTML/CSS/JS, no build). Project root: /home/user/op. Learners are Russian-speaking; ALL learner-facing
-text must be in Russian.
+You write lessons for "Offline Programmer", an offline web app that teaches programming. Repository:
+/home/user/offline-programmer. All learner-facing text is in **Russian**, simple and friendly, full sentences.
+The user's request: every course must be as detailed as possible, from absolute zero to professional.
 
-Read first, carefully:
-- docs/LESSON_FORMAT.md — exact lesson format and quality bar. Follow it strictly.
-- content/catalog.js — course plans. For each of your lesson ids take the title and the `topics` the lesson MUST
-  cover (every topic gets its own `##`/`###` section). Lessons with an empty topic list: cover the title's subject
-  thoroughly. Look at the ids BEFORE yours in the same course to know what the learner already studied, and
-  only rely on that (introduce anything new briefly in the theory before tasks use it).
-- content/registry.js — how markdown-lite `body` is rendered (only the listed syntax works).
-- Optionally look at an existing finished lesson file of the same course in content/lessons/ for style.
+## Read first
+- `docs/LESSON_FORMAT.md` — quality bar, task statement standard, how each kind of task is checked.
+- `docs/<course>-plan.txt` — the course plan. Every topic listed for your lesson gets its own `##`/`###` section with an
+  explanation and an example. The learner has done only the EARLIER lessons of this plan (plus the prerequisite courses
+  named in your assignment). Never use anything untaught in theory, tasks, solutions or quiz; if it is unavoidable,
+  teach it first in a short section.
+- `/tmp/src/basics/3-2.txt` — a finished lesson in the source format. Match its quality, tone and depth.
 
-The user's rules (2026-12-17, strict):
-- The learner starts from ABSOLUTE ZERO. Never use in theory examples, tasks, starter code, solutions or quiz
-  anything that is not taught in an earlier lesson of the course plan (catalog order) or in this lesson's own
-  theory. Read the topic lists of all earlier lessons of the course to know what is allowed.
-- Course «python» = «Python с нуля до Junior» (plan: docs/python-junior-plan.txt, 20 blocks, ids pyj-B-N, the user's
-  own topic order — follow it strictly). The very first lessons teach what programming is, print(), input()...;
-  a lesson may only use topics of EARLIER pyj lessons and its own topics. Example: string methods (block 5) come
-  before if/else (block 7) and loops (block 8), so block 5 tasks print results directly (True/False, numbers,
-  strings) without if or loops; «Перебор строки» (pyj-5-3) introduces a minimal `for ch in s` itself.
-  Course «python-pro» = «Продвинутый Python» (plan: docs/python-advanced-plan.txt, ids pya-B-N): everything from
-  the junior course is allowed, plus earlier pya lessons.
-- Old Python/OOP lessons (an earlier plan) are kept in docs/drafts/old-python/*.js. You MAY reuse their theory
-  text, examples, tasks and quiz questions when the topic matches — but adapt them to the new order and rules.
-- Every task statement follows the «Task statement standard» in docs/LESSON_FORMAT.md («Входные данные:» and
-  «Выходные данные:» parts, etc.). The validator enforces it.
+## Source format (tools/build_from_text.js)
+One lesson = one file `/tmp/src/<course>/<lesson id>.txt`. Markers stand alone on a line:
+```
+@@LESSON <id>
+theory in markdown-lite: ## / ###, paragraphs, "- " lists, "> " one-line tip, fenced code with a language, `code`, **bold**.
+NO tables, NO numbered lists, NO links, NO images.
+@@TASK
+statement (plain text, no backticks or **; «…» for names)
+@@LANG python            optional; python | javascript | sql | html | bash | dockerfile | yaml | text
+@@STARTER                optional
+@@SOLUTION
+@@METHOD                 plain text: the idea, why, what to watch for
+@@CASES                  python/javascript/sql: exactly 3 inputs separated by a line "---"; "(пусто)" = no input.
+input                    After a line "=>" write the expected output worked out BY HAND from the statement. The builder
+=>                       runs the solution and reports a mismatch. Give "=>" for every case. For sql the input is the
+expected                 setup script (CREATE TABLE + INSERT). The 3 outputs must not all be equal.
+@@TESTS                  html/bash/dockerfile/yaml/text: 3 lines "label :: JS check" (helpers: js/textcheck.js)
+@@NOCHECK                task checked by the learner; then the statement needs «Что сделать:» and «Результат:»
+@@QUIZ
+? question               10 blocks separated by a blank line, one "+", three "-", one "!"
++ right
+- wrong
+! why
+```
+The statement must contain: python/javascript «Входные данные:» and «Выходные данные:» (types, ranges, exact format);
+sql «Таблицы:» and «Выходные данные:»; html «Что должно быть на странице:»; bash/dockerfile/yaml/text «Что нужно написать:».
 
-Lessons learned from earlier helpers:
-- Task `q`, `method`, `solution` and all quiz text are shown as plain escaped text (newlines kept), NOT markdown.
-  Don't use backticks/bold there; use «…» for inline code names.
-- Writing the JS file through a small generator script kept OUTSIDE the project (e.g. /tmp/<name>/) is the easiest
-  way to get escaping right (template literal: escape \ ` and ${). Compute `expected` outputs by running the
-  reference solutions, and make the 3 tests produce different outputs so hard-coded answers fail.
-- JavaScript checker prints non-strings with JSON.stringify (NaN → null): print via template strings when needed.
-- SQL checker shows the rows of the last statement that returned rows; make the final SELECT return ≥ 1 row,
-  avoid float results, always ORDER BY.
-- HTML checks are not run by the validator; verify them yourself (e.g. jsdom installed under /tmp, not in the project).
-- Auto-checked Python tasks use only the standard library (sqlite3, decimal, hashlib, lzma and the rest of the
-  stdlib work offline in the browser). Exception: numpy and pandas are bundled and may be used in the data/AI courses.
+Write files with a quoted heredoc whose end marker cannot occur in the text (`<<'END_OF_LESSON'`, never `E` or `EOF`),
+one or two lessons per command.
 
-Rules:
-- Create only the file(s) named in your assignment (and delete an old file only if the assignment says so).
-  Do not edit any other file. Do not run git commands.
-- Run `node tools/validate_lessons.js <your files>` from /home/user/op and fix everything until it reports 0 problems.
-- Reply briefly: files written, lesson ids, body length per lesson, auto-checked tasks per lesson, validator summary line.
+## Quality bar for each lesson
+- Theory 7 000–12 000 characters (hard minimum 6 000): what it is, why it is needed, how it works, several runnable
+  examples with the real output in comments, typical mistakes, tips, a short «## Итоги» list. No filler, no repetition.
+- Exactly 10 tasks from easy to hard, at least 8 auto-checked. In framework/tool courses (Flask, Docker, AWS…) the
+  third-party library is not available offline: check the logic with small standard-library python programs that model
+  what the lesson teaches, or use `text`/`bash`/`yaml` answers. Vary the tasks: no two of the same shape in a lesson.
+  numpy and pandas ARE bundled and may be used in the data/ai courses. The app runs Python 3.12.
+- For bash/text/yaml checks accept every correct spelling (flag order, short/long flags, quotes, spaces), and make sure
+  that a wrong answer fails. The starter must not already pass.
+- Exactly 10 quiz questions about this lesson; wrong options are plausible; options have similar length.
+- Facts must be right and current. If you are not sure of a flag, function, default or version, check it: run it,
+  or look at the installed package. Do not write invented output.
+- Security topics are taught for defence: show the vulnerable pattern, why it is dangerous and the fix.
+
+## Check your work (cheap, from the repo root)
+```bash
+node tools/build_from_text.js <course> /tmp/build/<your name>.js /tmp/src/<course>/<id>.txt ...   # builds, runs all solutions
+cd /tmp/build && node /home/user/offline-programmer/tools/validate_lessons.js /tmp/build/<your name>.js  # must say 0 problems
+/tmp/venv/bin/python tools/check_examples.py /tmp/src/<course>/<id>.txt ...    # runs the theory examples
+```
+`/tmp/venv` has Flask, FastAPI, Django, DRF, SQLAlchemy, pytest, hypothesis, pandas, scikit-learn, matplotlib and more; do not
+install into it. Fix everything they report; an «✗» for an example is fine only when the text itself explains the difference.
+When a mistake is in a few lines, edit those lines, do not rewrite the file. Check the files you changed, not all of them.
+
+## Rules
+- Write only your own `/tmp/src/<course>/*.txt` and `/tmp/build/*`. Do not edit the repository, do not run git writes,
+  do not start other agents, stop any server you start.
+- Work through the lessons in order, finish each one completely before the next. If a source file of yours already
+  exists and is complete, keep it and go on.
+- Reply in at most 8 lines: lessons done, theory length and auto-checked tasks per lesson, the validator's summary line,
+  and anything you could not verify.
