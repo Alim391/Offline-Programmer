@@ -26,8 +26,10 @@ idx.write_text(html, encoding="utf-8")
 
 sw = ROOT / "sw.js"
 js = sw.read_text(encoding="utf-8")
-VENDOR = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "vendor").rglob("*") if p.is_file() and p.suffix in (".js", ".css", ".wasm", ".zip", ".json", ".whl"))
+VENDOR = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "vendor").rglob("*") if p.is_file() and "engines" not in p.parts and p.suffix in (".js", ".css", ".wasm", ".zip", ".json", ".whl"))
 lst = ",\n".join(f'  "{f}"' for f in ["content/catalog.js", "content/i18n-index.js"] + files + tr_files + VENDOR)
 js = re.sub(r"  // content:start\n.*?  // content:end\n", "  // content:start\n" + lst + ",\n  // content:end\n", js, flags=re.S)
+ENGINES = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "vendor" / "engines").rglob("*") if p.suffix in (".js", ".gz"))
+js = re.sub(r"  // engines:start\n.*?  // engines:end\n", lambda m: "  // engines:start\n" + "".join(f'  "{f}",\n' for f in ENGINES) + "  // engines:end\n", js, flags=re.S)
 sw.write_text(js, encoding="utf-8")
 print(len(files), "lesson files")

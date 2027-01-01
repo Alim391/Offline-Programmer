@@ -1,5 +1,5 @@
 {
-  "version": "0.14.1",
+  "version": "0.15.0",
   "date": "2027-01-01",
-  "notes": "90 новых уроков: Flask, FastAPI, Django, REST API и безопасность с нуля до профи."
+  "notes": "Новый раздел «Редактор кода»: пишите и запускайте программы на Python, JavaScript, TypeScript, HTML/CSS, SQL, C++, C# и Go без интернета."
 }

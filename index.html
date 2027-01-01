@@ -23,6 +23,7 @@
     </a>
     <nav>
       <a href="#/" data-route="home"><span class="ico">⌂</span><span data-i18n="courses">Courses</span></a>
+      <a href="#/code" data-route="code"><span class="ico">⌨</span><span data-i18n="codeEditor">Code editor</span></a>
       <a href="#/profile" data-route="profile"><span class="ico">☺</span><span data-i18n="profile">Profile</span></a>
       <a href="#/settings" data-route="settings"><span class="ico">⚙</span><span data-i18n="settings">Settings</span></a>
     </nav>
@@ -53,6 +54,8 @@
   <script src="vendor/codemirror/simple.js"></script>
   <script src="vendor/codemirror/mode/dockerfile.js"></script>
   <script src="vendor/codemirror/mode/yaml.js"></script>
+  <script src="vendor/codemirror/mode/clike.js"></script>
+  <script src="vendor/codemirror/mode/go.js"></script>
   <script src="vendor/jsyaml/js-yaml.min.js"></script>
   <script src="vendor/codemirror/closebrackets.js"></script>
   <script src="vendor/codemirror/matchbrackets.js"></script>
@@ -61,6 +64,7 @@
   <script src="js/i18n.js"></script>
   <script src="js/i18n-extra.js"></script>
   <script src="js/i18n-activity.js"></script>
+  <script src="js/i18n-workspace.js"></script>
   <script src="js/db.js"></script>
   <script src="content/registry.js"></script>
   <!-- content:start -->
@@ -253,6 +257,7 @@
   <script src="js/editor.js"></script>
   <script src="js/textcheck.js"></script>
   <script src="js/runner.js"></script>
+  <script src="js/workspace.js"></script>
   <script src="js/cert-data.js"></script>
   <script src="js/app.js"></script>
 </body>
