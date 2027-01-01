@@ -70,6 +70,12 @@ async function runPython(code, input) {
     const msg = String(e.message || e);
     // Keep only the user-relevant tail of the traceback.
     const tb = msg.split("\n");
+    // sys.exit() ends a program normally; its text argument goes to stderr, as in CPython.
+    if (e.type === "SystemExit") {
+      const arg = (msg.split(/^SystemExit(?:: )?/m).pop() || "").trim();
+      if (arg && !/^(-?\d+|None)$/.test(arg)) out += arg + "\n";
+      return { ok: true, stdout: out };
+    }
     const start = tb.findIndex((l) => l.includes('File "<exec>"'));
     return { ok: false, stdout: out, error: (start >= 0 ? ["Traceback (most recent call last):"].concat(tb.slice(start)) : tb).join("\n").trim() };
   } finally {
