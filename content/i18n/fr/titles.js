@@ -476,7 +476,7 @@ addCatalogTranslations("fr", {
     "title": "SELECT : sélection et filtrage"
   },
   "mysql-89": {
-    "title": "MySQL"
+    "title": "MySQL depuis Python et tour d'horizon des fonctionnalités"
   },
   "postgresql": {
     "title": "PostgreSQL",
@@ -489,10 +489,10 @@ addCatalogTranslations("fr", {
     "title": "Types de données PostgreSQL"
   },
   "postgresql-88-1": {
-    "title": "PostgreSQL — partie 1"
+    "title": "PostgreSQL depuis Python : psycopg, transactions, index, JSONB"
   },
   "postgresql-88-2": {
-    "title": "PostgreSQL — partie 2"
+    "title": "Tableaux, vues, recherche, EXPLAIN, migrations"
   },
   "python-pro": {
     "title": "Python avancé",
@@ -724,145 +724,25 @@ addCatalogTranslations("fr", {
     "title": "Formats de données",
     "description": "JSON, CSV, XML, YAML, TOML et autres formats : lecture, écriture et traitement en Python."
   },
-  "formats-80": {
-    "title": "JSON"
-  },
-  "formats-81": {
-    "title": "CSV"
-  },
-  "formats-82": {
-    "title": "XML"
-  },
-  "formats-83": {
-    "title": "YAML"
-  },
-  "formats-84": {
-    "title": "Autres formats"
-  },
   "regex": {
     "title": "Expressions régulières",
     "description": "Rechercher et traiter du texte avec des motifs : le module re et la syntaxe des expressions régulières."
-  },
-  "regex-78": {
-    "title": "Le module re"
-  },
-  "regex-79-1": {
-    "title": "Syntaxe des expressions régulières — partie 1"
-  },
-  "regex-79-2": {
-    "title": "Syntaxe des expressions régulières — partie 2"
-  },
-  "regex-79-3": {
-    "title": "Syntaxe des expressions régulières — partie 3"
   },
   "algorithms": {
     "title": "Algorithmes et structures de données",
     "description": "Complexité algorithmique, recherche, tri, structures de données, graphes et approches algorithmiques."
   },
-  "algorithms-69": {
-    "title": "Fondamentaux des algorithmes"
-  },
-  "algorithms-70": {
-    "title": "Recherche"
-  },
-  "algorithms-71": {
-    "title": "Tri"
-  },
-  "algorithms-72": {
-    "title": "Structures de données linéaires"
-  },
-  "algorithms-73": {
-    "title": "Structures de données non linéaires"
-  },
-  "algorithms-74": {
-    "title": "Structures de hachage"
-  },
-  "algorithms-75-1": {
-    "title": "Graphes — partie 1"
-  },
-  "algorithms-75-2": {
-    "title": "Graphes — partie 2"
-  },
-  "algorithms-76-1": {
-    "title": "Approches algorithmiques — partie 1"
-  },
-  "algorithms-76-2": {
-    "title": "Approches algorithmiques — partie 2"
-  },
-  "algorithms-77": {
-    "title": "Problèmes algorithmiques pratiques"
-  },
   "testing": {
     "title": "Tests",
     "description": "unittest, pytest, mocks, couverture et autres types de tests."
-  },
-  "testing-92-1": {
-    "title": "Fondamentaux des tests — partie 1"
-  },
-  "testing-92-2": {
-    "title": "Fondamentaux des tests — partie 2"
-  },
-  "testing-93-1": {
-    "title": "Le module unittest — partie 1"
-  },
-  "testing-93-2": {
-    "title": "Le module unittest — partie 2"
-  },
-  "testing-94-1": {
-    "title": "Pytest — partie 1"
-  },
-  "testing-94-2": {
-    "title": "Pytest — partie 2"
-  },
-  "testing-94-3": {
-    "title": "Pytest — partie 3"
-  },
-  "testing-95-1": {
-    "title": "Mocking — partie 1"
-  },
-  "testing-95-2": {
-    "title": "Mocking — partie 2"
-  },
-  "testing-96": {
-    "title": "Tests complémentaires"
   },
   "web": {
     "title": "Réseaux et fondamentaux du Web",
     "description": "Comment fonctionnent les réseaux et Internet : TCP/IP, HTTP, sockets et bibliothèques HTTP de Python."
   },
-  "web-106-1": {
-    "title": "Fondamentaux des réseaux — partie 1"
-  },
-  "web-106-2": {
-    "title": "Fondamentaux des réseaux — partie 2"
-  },
-  "web-107-1": {
-    "title": "Travailler avec HTTP — partie 1"
-  },
-  "web-107-2": {
-    "title": "Travailler avec HTTP — partie 2"
-  },
-  "web-110-1": {
-    "title": "Fondamentaux du Web — partie 1"
-  },
-  "web-110-2": {
-    "title": "Fondamentaux du Web — partie 2"
-  },
-  "web-108": {
-    "title": "Bibliothèques HTTP de Python"
-  },
-  "web-109": {
-    "title": "Programmation de sockets"
-  },
   "flask": {
     "title": "Flask",
     "description": "Un framework web Python léger : routes, templates, formulaires et extensions."
-  },
-  "flask-111-1": {
-    "title": "Flask — partie 1"
-  },
-  "flask-111-2": {
-    "title": "Flask — partie 2"
   },
   "fastapi": {
     "title": "FastAPI",
@@ -875,60 +755,21 @@ addCatalogTranslations("fr", {
     "title": "Paramètres de chemin et de requête"
   },
   "fastapi-113-1": {
-    "title": "FastAPI — partie 1"
+    "title": "Corps de la requête, en-têtes, fichiers, modèles de réponse"
   },
   "fastapi-113-2": {
-    "title": "FastAPI — partie 2"
+    "title": "Validation, dépendances, middleware, OAuth2"
   },
   "fastapi-113-3": {
-    "title": "FastAPI — partie 3"
+    "title": "CORS, WebSockets, OpenAPI, lifespan : vue d'ensemble"
   },
   "django": {
     "title": "Django et DRF",
     "description": "Le framework web complet Django et Django REST Framework."
   },
-  "django-112-1": {
-    "title": "Django — partie 1"
-  },
-  "django-112-2": {
-    "title": "Django — partie 2"
-  },
-  "django-112-3": {
-    "title": "Django — partie 3"
-  },
-  "django-114-1": {
-    "title": "Django REST Framework — partie 1"
-  },
-  "django-114-2": {
-    "title": "Django REST Framework — partie 2"
-  },
   "api": {
     "title": "API REST et intégrations",
     "description": "Conception d'API REST, GraphQL, WebSockets et intégration avec des services externes."
-  },
-  "api-115-1": {
-    "title": "Développement d'API REST — partie 1"
-  },
-  "api-115-2": {
-    "title": "Développement d'API REST — partie 2"
-  },
-  "api-116": {
-    "title": "GraphQL"
-  },
-  "api-117": {
-    "title": "WebSockets"
-  },
-  "api-118-1": {
-    "title": "Intégration d'API — partie 1"
-  },
-  "api-118-2": {
-    "title": "Intégration d'API — partie 2"
-  },
-  "api-119-1": {
-    "title": "Intégrations populaires — partie 1"
-  },
-  "api-119-2": {
-    "title": "Intégrations populaires — partie 2"
   },
   "docker": {
     "title": "Docker",
@@ -1034,177 +875,1065 @@ addCatalogTranslations("fr", {
     "title": "DevOps et déploiement",
     "description": "Linux, serveurs, journalisation, monitoring, CI/CD, déploiement et cloud."
   },
-  "devops-140-1": {
-    "title": "Bases de Linux — partie 1"
-  },
-  "devops-140-2": {
-    "title": "Bases de Linux — partie 2"
-  },
-  "devops-141-1": {
-    "title": "Travailler avec des serveurs — partie 1"
-  },
-  "devops-141-2": {
-    "title": "Travailler avec des serveurs — partie 2"
-  },
-  "devops-124-1": {
-    "title": "Journalisation — partie 1"
-  },
-  "devops-124-2": {
-    "title": "Journalisation — partie 2"
-  },
-  "devops-125": {
-    "title": "Monitoring"
-  },
-  "devops-143-1": {
-    "title": "CI/CD — partie 1"
-  },
-  "devops-143-2": {
-    "title": "CI/CD — partie 2"
-  },
-  "devops-144-1": {
-    "title": "Déploiement d'applications Python — partie 1"
-  },
-  "devops-144-2": {
-    "title": "Déploiement d'applications Python — partie 2"
-  },
-  "devops-145-1": {
-    "title": "Technologies cloud — partie 1"
-  },
-  "devops-145-2": {
-    "title": "Technologies cloud — partie 2"
-  },
   "security": {
     "title": "Sécurité",
     "description": "Fondamentaux de la sécurité de l'information, cryptographie et protection des applications web."
-  },
-  "security-120": {
-    "title": "Fondamentaux de la sécurité de l'information"
-  },
-  "security-121-1": {
-    "title": "Cryptographie — partie 1"
-  },
-  "security-121-2": {
-    "title": "Cryptographie — partie 2"
-  },
-  "security-122-1": {
-    "title": "Sécurité web — partie 1"
-  },
-  "security-122-2": {
-    "title": "Sécurité web — partie 2"
-  },
-  "security-123": {
-    "title": "Outils de sécurité Python"
   },
   "architecture": {
     "title": "Architecture et System Design",
     "description": "Architecture d'applications, design patterns, system design, mise en cache et files d'attente."
   },
-  "architecture-133-1": {
-    "title": "Fondamentaux de l'architecture — partie 1"
-  },
-  "architecture-133-2": {
-    "title": "Fondamentaux de l'architecture — partie 2"
-  },
-  "architecture-134-1": {
-    "title": "Conception d'applications — partie 1"
-  },
-  "architecture-134-2": {
-    "title": "Conception d'applications — partie 2"
-  },
-  "architecture-135-1": {
-    "title": "Design patterns — partie 1"
-  },
-  "architecture-135-2": {
-    "title": "Design patterns — partie 2"
-  },
-  "architecture-137-1": {
-    "title": "Mise en cache — partie 1"
-  },
-  "architecture-137-2": {
-    "title": "Mise en cache — partie 2"
-  },
-  "architecture-138-1": {
-    "title": "Files de messages — partie 1"
-  },
-  "architecture-138-2": {
-    "title": "Files de messages — partie 2"
-  },
-  "architecture-139": {
-    "title": "Tâches en arrière-plan"
-  },
-  "architecture-136-1": {
-    "title": "System Design — partie 1"
-  },
-  "architecture-136-2": {
-    "title": "System Design — partie 2"
-  },
   "data": {
     "title": "Analyse de données",
     "description": "NumPy, Pandas, visualisation de données et statistiques."
-  },
-  "data-153-1": {
-    "title": "NumPy — partie 1"
-  },
-  "data-153-2": {
-    "title": "NumPy — partie 2"
-  },
-  "data-154-1": {
-    "title": "Pandas — partie 1"
-  },
-  "data-154-2": {
-    "title": "Pandas — partie 2"
-  },
-  "data-154-3": {
-    "title": "Pandas — partie 3"
-  },
-  "data-155-1": {
-    "title": "Visualisation de données — partie 1"
-  },
-  "data-155-2": {
-    "title": "Visualisation de données — partie 2"
-  },
-  "data-156-1": {
-    "title": "Statistiques — partie 1"
-  },
-  "data-156-2": {
-    "title": "Statistiques — partie 2"
   },
   "ai": {
     "title": "Machine learning et IA",
     "description": "Machine learning, scikit-learn, deep learning, frameworks d'IA et LLM."
   },
-  "ai-157-1": {
-    "title": "Fondamentaux du machine learning — partie 1"
-  },
-  "ai-157-2": {
-    "title": "Fondamentaux du machine learning — partie 2"
-  },
-  "ai-158": {
-    "title": "Scikit-learn"
-  },
-  "ai-159-1": {
-    "title": "Deep learning — partie 1"
-  },
-  "ai-159-2": {
-    "title": "Deep learning — partie 2"
-  },
-  "ai-160": {
-    "title": "Frameworks d'IA"
-  },
-  "ai-161-1": {
-    "title": "IA générative et LLM — partie 1"
-  },
-  "ai-161-2": {
-    "title": "IA générative et LLM — partie 2"
-  },
   "automation": {
     "title": "Automatisation avec Python",
     "description": "Automatisation des fichiers, du navigateur, des tâches, des rapports, des e-mails et d'Excel."
   },
-  "automation-162-1": {
-    "title": "Automatisation — partie 1"
+  "basics-2-1": {
+    "title": "Comment fonctionne un ordinateur : processeur, mémoire, disque, système"
   },
-  "automation-162-2": {
-    "title": "Automatisation — partie 2"
+  "basics-2-2": {
+    "title": "Systèmes de numération : binaire et hexadécimal"
+  },
+  "basics-2-3": {
+    "title": "Comment l'ordinateur stocke le texte, les images et le son"
+  },
+  "basics-3-1": {
+    "title": "Algorithmes : du problème aux étapes"
+  },
+  "basics-3-2": {
+    "title": "Logique : tables de vérité et conditions complexes"
+  },
+  "basics-3-3": {
+    "title": "Les boucles en détail : compteur, accumulateur, drapeau, boucles imbriquées"
+  },
+  "basics-4-1": {
+    "title": "Fonctions : découper un programme en parties"
+  },
+  "basics-4-2": {
+    "title": "Listes : stocker et traiter des ensembles de données"
+  },
+  "basics-4-3": {
+    "title": "Chaînes : traitement du texte"
+  },
+  "basics-4-4": {
+    "title": "Dictionnaires, ensembles, pile et file"
+  },
+  "basics-5-1": {
+    "title": "Recherche, tri et vitesse des algorithmes"
+  },
+  "basics-5-2": {
+    "title": "Récursivité : une fonction qui s'appelle elle-même"
+  },
+  "basics-6-1": {
+    "title": "Erreurs, débogage et tests"
+  },
+  "basics-6-2": {
+    "title": "Code propre et travail sur un projet"
+  },
+  "basics-6-3": {
+    "title": "Terminal, fichiers et Internet en mots simples"
+  },
+  "basics-6-4": {
+    "title": "Le métier de programmeur : domaines, outils, étapes d'un projet"
+  },
+  "basics-7-1": {
+    "title": "Projet final : suivi des dépenses, de l'idée au programme fini"
+  },
+  "git-2-1": {
+    "title": "Terminal et configuration de Git à partir de zéro"
+  },
+  "git-2-2": {
+    "title": "Les trois zones de Git : répertoire de travail, index, dépôt"
+  },
+  "git-2-3": {
+    "title": "Historique : log, show, diff, blame en détail"
+  },
+  "git-3-1": {
+    "title": "Les branches en détail : pointeurs, HEAD et fusion"
+  },
+  "git-3-2": {
+    "title": "Conflits de fusion : les résoudre et les prévenir"
+  },
+  "git-3-3": {
+    "title": "Rebase et rebase interactif"
+  },
+  "git-3-4": {
+    "title": "Annuler et récupérer : reset, revert, reflog, stash"
+  },
+  "git-4-1": {
+    "title": "Dépôts distants et clés SSH"
+  },
+  "git-4-2": {
+    "title": "Travail en équipe : forks, Pull Requests et revue de code"
+  },
+  "git-5-1": {
+    "title": "Git de l'intérieur : objets, hachages et références"
+  },
+  "git-5-2": {
+    "title": "Recherche de bugs et cas complexes : bisect, worktree, submodule"
+  },
+  "git-5-3": {
+    "title": "Hooks, attributs, LFS et gros dépôts"
+  },
+  "git-5-4": {
+    "title": "GitHub Actions : CI/CD en détail"
+  },
+  "git-5-5": {
+    "title": "Sécurité : signature des commits, secrets, protection du dépôt"
+  },
+  "git-6-1": {
+    "title": "Projet final : publier un projet en équipe"
+  },
+  "my-2-1": {
+    "title": "Installer MySQL, le client mysql et Workbench"
+  },
+  "my-2-2": {
+    "title": "Types de données et création de tables"
+  },
+  "my-2-3": {
+    "title": "INSERT, UPDATE, DELETE : modifier les données"
+  },
+  "my-3-1": {
+    "title": "Fonctions : chaînes, nombres, dates, CASE"
+  },
+  "my-3-2": {
+    "title": "Regroupement : COUNT, SUM, GROUP BY, HAVING"
+  },
+  "my-3-3": {
+    "title": "Relations et JOIN"
+  },
+  "my-3-4": {
+    "title": "Sous-requêtes, UNION et CTE"
+  },
+  "my-3-5": {
+    "title": "Fonctions de fenêtrage"
+  },
+  "my-4-1": {
+    "title": "Conception de base de données et normalisation"
+  },
+  "my-4-2": {
+    "title": "Vues, procédures, fonctions, déclencheurs, événements"
+  },
+  "my-5-1": {
+    "title": "Transactions, verrous et InnoDB"
+  },
+  "my-5-2": {
+    "title": "Index et EXPLAIN : accélérer les requêtes"
+  },
+  "my-5-3": {
+    "title": "Utilisateurs, privilèges et sécurité"
+  },
+  "my-5-4": {
+    "title": "Sauvegardes, réplication, mise à l'échelle"
+  },
+  "my-6-1": {
+    "title": "Projet final : base de données d'une boutique en ligne"
+  },
+  "pg-2-1": {
+    "title": "Création de tables et contraintes"
+  },
+  "pg-2-2": {
+    "title": "Sélection : SELECT, WHERE, ORDER BY"
+  },
+  "pg-2-3": {
+    "title": "Modifier les données : INSERT, UPDATE, DELETE, RETURNING"
+  },
+  "pg-3-1": {
+    "title": "Fonctions, dates et expressions"
+  },
+  "pg-3-2": {
+    "title": "Regroupement et agrégats"
+  },
+  "pg-3-3": {
+    "title": "JOIN et sous-requêtes"
+  },
+  "pg-3-4": {
+    "title": "CTE, récursivité et fonctions de fenêtrage"
+  },
+  "pg-4-1": {
+    "title": "JSONB en détail"
+  },
+  "pg-4-2": {
+    "title": "Les index en détail : B-tree, GIN, GiST, BRIN"
+  },
+  "pg-4-3": {
+    "title": "Le planificateur et les requêtes lentes"
+  },
+  "pg-5-1": {
+    "title": "Transactions, MVCC, verrous et VACUUM"
+  },
+  "pg-5-2": {
+    "title": "Fonctions, procédures et déclencheurs PL/pgSQL"
+  },
+  "pg-5-3": {
+    "title": "Rôles, privilèges et sécurité au niveau des lignes"
+  },
+  "pg-5-4": {
+    "title": "Administration : sauvegardes, réplication, partitions, extensions"
+  },
+  "pg-6-1": {
+    "title": "Projet final : base de données d'un service de réservation"
+  },
+  "fm-1-1": {
+    "title": "À quoi servent les formats de données : texte, octets, encodages"
+  },
+  "fm-2-1": {
+    "title": "JSON : syntaxe et lecture"
+  },
+  "fm-2-2": {
+    "title": "JSON : écriture et affichage formaté"
+  },
+  "fm-2-3": {
+    "title": "JSON : traiter des données complexes"
+  },
+  "fm-2-4": {
+    "title": "JSON Schema et fichiers volumineux"
+  },
+  "fm-3-1": {
+    "title": "CSV : lecture"
+  },
+  "fm-3-2": {
+    "title": "CSV : écriture, validation et fichiers volumineux"
+  },
+  "fm-4-1": {
+    "title": "XML : structure et lecture"
+  },
+  "fm-4-2": {
+    "title": "XML : écriture, espaces de noms, XPath"
+  },
+  "fm-4-3": {
+    "title": "XML : dom, sax et sécurité"
+  },
+  "fm-5-1": {
+    "title": "YAML"
+  },
+  "fm-5-2": {
+    "title": "Configuration : TOML, INI, .env"
+  },
+  "fm-6-1": {
+    "title": "HTML et Markdown en tant que données"
+  },
+  "fm-6-2": {
+    "title": "Données binaires : octets, struct, Base64"
+  },
+  "fm-6-3": {
+    "title": "Formats binaires : Protocol Buffers, MessagePack, BSON, Avro"
+  },
+  "fm-6-4": {
+    "title": "Formats pour l'analytique : Parquet et ORC"
+  },
+  "fm-7-1": {
+    "title": "Projet final : convertisseur de formats"
+  },
+  "rx-1-1": {
+    "title": "Que sont les expressions régulières ? Première recherche"
+  },
+  "rx-1-2": {
+    "title": "Classes de caractères"
+  },
+  "rx-1-3": {
+    "title": "Quantificateurs"
+  },
+  "rx-1-4": {
+    "title": "Ancres et limites"
+  },
+  "rx-2-1": {
+    "title": "Groupes et alternance"
+  },
+  "rx-2-2": {
+    "title": "Groupes nommés et références arrière"
+  },
+  "rx-2-3": {
+    "title": "Remplacement et découpage"
+  },
+  "rx-2-4": {
+    "title": "finditer, compile et drapeaux"
+  },
+  "rx-3-1": {
+    "title": "Recherche gourmande et paresseuse"
+  },
+  "rx-3-2": {
+    "title": "Lookahead et lookbehind"
+  },
+  "rx-3-3": {
+    "title": "Performance et sécurité"
+  },
+  "rx-3-4": {
+    "title": "Modèles prêts à l'emploi : téléphone, e-mail, date, URL, logs"
+  },
+  "rx-3-5": {
+    "title": "Tokenizer : analyser des expressions"
+  },
+  "rx-4-1": {
+    "title": "Les expressions régulières hors de Python"
+  },
+  "rx-5-1": {
+    "title": "Projet final : analyseur de logs"
+  },
+  "al-1-1": {
+    "title": "Notion d'algorithme et comptage des étapes"
+  },
+  "al-1-2": {
+    "title": "Complexité : Big O"
+  },
+  "al-1-3": {
+    "title": "Mémoire et complexité amortie"
+  },
+  "al-2-1": {
+    "title": "Recherche linéaire et binaire"
+  },
+  "al-2-2": {
+    "title": "Tris simples"
+  },
+  "al-2-3": {
+    "title": "Tris rapides"
+  },
+  "al-2-4": {
+    "title": "Tris sans comparaison et TimSort"
+  },
+  "al-3-1": {
+    "title": "Tableaux et listes chaînées"
+  },
+  "al-3-2": {
+    "title": "Pile, file et deque"
+  },
+  "al-3-3": {
+    "title": "Tas et file de priorité"
+  },
+  "al-3-4": {
+    "title": "Tables de hachage"
+  },
+  "al-3-5": {
+    "title": "Arbres et arbres de recherche"
+  },
+  "al-3-6": {
+    "title": "Arbres équilibrés et Trie"
+  },
+  "al-3-7": {
+    "title": "Arbre de segments et arbre de Fenwick"
+  },
+  "al-4-1": {
+    "title": "Techniques sur les tableaux : deux pointeurs, fenêtre glissante, sommes préfixes"
+  },
+  "al-4-2": {
+    "title": "Récursivité et backtracking"
+  },
+  "al-4-3": {
+    "title": "Diviser pour régner, algorithmes gloutons, recherche binaire sur la réponse"
+  },
+  "al-4-4": {
+    "title": "Programmation dynamique : les bases"
+  },
+  "al-4-5": {
+    "title": "Programmation dynamique : chaînes et grilles"
+  },
+  "al-5-1": {
+    "title": "Graphes : représentation, BFS et DFS"
+  },
+  "al-5-2": {
+    "title": "Plus courts chemins"
+  },
+  "al-5-3": {
+    "title": "Tri topologique, arbres couvrants, Union-Find"
+  },
+  "al-6-1": {
+    "title": "Algorithmes sur les chaînes"
+  },
+  "al-6-2": {
+    "title": "Nombres, bits et hasard"
+  },
+  "al-7-1": {
+    "title": "Comment résoudre les problèmes en entretien"
+  },
+  "ts-1-1": {
+    "title": "Pourquoi tester : types et niveaux de tests"
+  },
+  "ts-1-2": {
+    "title": "Conception des tests"
+  },
+  "ts-1-3": {
+    "title": "Premier test : assert et la structure AAA"
+  },
+  "ts-2-1": {
+    "title": "unittest : premiers tests"
+  },
+  "ts-2-2": {
+    "title": "unittest : exceptions, préparation, subTest"
+  },
+  "ts-3-1": {
+    "title": "pytest : installation et premiers tests"
+  },
+  "ts-3-2": {
+    "title": "pytest : paramétrisation et marqueurs"
+  },
+  "ts-3-3": {
+    "title": "pytest : fixtures"
+  },
+  "ts-3-4": {
+    "title": "pytest : outils intégrés et plugins"
+  },
+  "ts-4-1": {
+    "title": "Objets mock"
+  },
+  "ts-4-2": {
+    "title": "patch et remplacement des dépendances"
+  },
+  "ts-4-3": {
+    "title": "Doublures de test : fake, stub, spy"
+  },
+  "ts-5-1": {
+    "title": "Couverture et qualité des tests"
+  },
+  "ts-5-2": {
+    "title": "Développement piloté par les tests"
+  },
+  "ts-5-3": {
+    "title": "Tests basés sur les propriétés et Hypothesis"
+  },
+  "ts-5-4": {
+    "title": "Tests d'intégration : base de données, API, code asynchrone"
+  },
+  "ts-5-5": {
+    "title": "Charge, vitesse et automatisation"
+  },
+  "ts-6-1": {
+    "title": "Projet final : tests pour un service de commandes"
+  },
+  "wb-1-1": {
+    "title": "Internet et le Web : ce qui se passe quand vous ouvrez un site"
+  },
+  "wb-1-2": {
+    "title": "Réseaux et adresses IP"
+  },
+  "wb-1-3": {
+    "title": "TCP, UDP et ports"
+  },
+  "wb-1-4": {
+    "title": "DNS, domaines et hébergement"
+  },
+  "wb-1-5": {
+    "title": "L'URL et la requête HTTP"
+  },
+  "wb-1-6": {
+    "title": "La réponse HTTP : codes d'état et Content-Type"
+  },
+  "wb-2-1": {
+    "title": "HTTPS, TLS et certificats"
+  },
+  "wb-2-2": {
+    "title": "Paramètres, formulaires et API JSON"
+  },
+  "wb-2-3": {
+    "title": "Cookies, sessions, connexion de l'utilisateur"
+  },
+  "wb-2-4": {
+    "title": "Mise en cache et CDN"
+  },
+  "wb-3-1": {
+    "title": "urllib et http.client"
+  },
+  "wb-3-2": {
+    "title": "requests, httpx et aiohttp"
+  },
+  "wb-3-3": {
+    "title": "Requêtes fiables : délais d'expiration, nouvelles tentatives, limites"
+  },
+  "wb-4-1": {
+    "title": "Sockets : TCP"
+  },
+  "wb-4-2": {
+    "title": "Sockets : UDP, délais d'expiration, votre propre protocole"
+  },
+  "wb-4-3": {
+    "title": "Proxy, équilibrage de charge, pare-feu"
+  },
+  "wb-4-4": {
+    "title": "WebSockets, SSE, GraphQL, HTTP/2 et HTTP/3"
+  },
+  "wb-5-1": {
+    "title": "Projet final : votre propre serveur web"
+  },
+  "fl-1-1": {
+    "title": "Installer Flask et première application"
+  },
+  "fl-1-2": {
+    "title": "Routes et URL"
+  },
+  "fl-1-3": {
+    "title": "Requête et réponse"
+  },
+  "fl-1-4": {
+    "title": "Templates Jinja2"
+  },
+  "fl-1-5": {
+    "title": "Fichiers statiques et formulaires"
+  },
+  "fl-2-1": {
+    "title": "Flask-WTF et protection des formulaires"
+  },
+  "fl-2-2": {
+    "title": "Cookies et sessions"
+  },
+  "fl-2-3": {
+    "title": "Base de données : Flask-SQLAlchemy"
+  },
+  "fl-2-4": {
+    "title": "Migrations et structure : Blueprints, fabrique, configuration"
+  },
+  "fl-2-5": {
+    "title": "Connexion des utilisateurs : Flask-Login"
+  },
+  "fl-3-1": {
+    "title": "API REST avec Flask"
+  },
+  "fl-3-2": {
+    "title": "Middleware, gestionnaires d'erreurs, journalisation"
+  },
+  "fl-3-3": {
+    "title": "Tester Flask"
+  },
+  "fl-3-4": {
+    "title": "Cache, tâches en arrière-plan, sécurité"
+  },
+  "fl-3-5": {
+    "title": "Déployer Flask"
+  },
+  "fl-4-1": {
+    "title": "Projet final : raccourcisseur de liens"
+  },
+  "fa-2-1": {
+    "title": "Installation, lancement, structure, async et await"
+  },
+  "fa-2-2": {
+    "title": "Pydantic : modèles et validation des données"
+  },
+  "fa-3-1": {
+    "title": "CRUD : première API complète"
+  },
+  "fa-3-2": {
+    "title": "Erreurs et format de réponse unifié"
+  },
+  "fa-3-3": {
+    "title": "Les dépendances en détail"
+  },
+  "fa-3-4": {
+    "title": "Base de données : SQLAlchemy et migrations"
+  },
+  "fa-3-5": {
+    "title": "Mots de passe, OAuth2 et JWT"
+  },
+  "fa-4-1": {
+    "title": "Asynchronisme et performance"
+  },
+  "fa-4-2": {
+    "title": "WebSockets et réponses en streaming"
+  },
+  "fa-4-3": {
+    "title": "Tâches en arrière-plan et files d'attente"
+  },
+  "fa-4-4": {
+    "title": "Tester FastAPI"
+  },
+  "fa-4-5": {
+    "title": "Sécurité, journalisation, supervision"
+  },
+  "fa-4-6": {
+    "title": "Déployer FastAPI"
+  },
+  "fa-5-1": {
+    "title": "Projet final : API d'un gestionnaire de tâches"
+  },
+  "dj-1-1": {
+    "title": "Installer Django et premier projet"
+  },
+  "dj-1-2": {
+    "title": "Applications, URL et vues"
+  },
+  "dj-1-3": {
+    "title": "Templates et fichiers statiques"
+  },
+  "dj-1-4": {
+    "title": "Modèles et migrations"
+  },
+  "dj-1-5": {
+    "title": "Django ORM : requêtes"
+  },
+  "dj-1-6": {
+    "title": "Panneau d'administration"
+  },
+  "dj-2-1": {
+    "title": "Relations entre modèles et requêtes complexes"
+  },
+  "dj-2-2": {
+    "title": "Formulaires et ModelForms"
+  },
+  "dj-2-3": {
+    "title": "Class-Based Views"
+  },
+  "dj-2-4": {
+    "title": "Utilisateurs : connexion et inscription"
+  },
+  "dj-2-5": {
+    "title": "Permissions, groupes, sessions"
+  },
+  "dj-3-1": {
+    "title": "Middleware, signaux, commandes"
+  },
+  "dj-3-2": {
+    "title": "Cache, vitesse et tâches en arrière-plan"
+  },
+  "dj-3-3": {
+    "title": "Tester Django"
+  },
+  "dj-4-1": {
+    "title": "DRF : sérialiseurs"
+  },
+  "dj-4-2": {
+    "title": "DRF : APIView, Generic Views, ViewSets"
+  },
+  "dj-4-3": {
+    "title": "DRF : accès et limitation des requêtes"
+  },
+  "dj-4-4": {
+    "title": "DRF : pagination, filtres, versions, documentation"
+  },
+  "dj-5-1": {
+    "title": "Sécurité de Django"
+  },
+  "dj-5-2": {
+    "title": "Déployer Django"
+  },
+  "dj-6-1": {
+    "title": "Projet final : blog avec API"
+  },
+  "ap-1-1": {
+    "title": "Qu'est-ce qu'une API : un contrat entre programmes"
+  },
+  "ap-1-2": {
+    "title": "REST : principes et ressources"
+  },
+  "ap-1-3": {
+    "title": "Méthodes et codes de réponse d'une API"
+  },
+  "ap-1-4": {
+    "title": "Validation de la requête et réponse"
+  },
+  "ap-2-1": {
+    "title": "Listes : pagination, filtres, tri, recherche"
+  },
+  "ap-2-2": {
+    "title": "Clés et jetons d'accès"
+  },
+  "ap-2-3": {
+    "title": "JWT et OAuth 2.0"
+  },
+  "ap-2-4": {
+    "title": "Versions, limites, idempotence"
+  },
+  "ap-2-5": {
+    "title": "OpenAPI, documentation et tests d'API"
+  },
+  "ap-3-1": {
+    "title": "Client d'une API tierce"
+  },
+  "ap-3-2": {
+    "title": "Webhooks"
+  },
+  "ap-4-1": {
+    "title": "GraphQL : schéma et requêtes"
+  },
+  "ap-4-2": {
+    "title": "GraphQL : serveur en Python"
+  },
+  "ap-4-3": {
+    "title": "WebSockets : protocole et client"
+  },
+  "ap-4-4": {
+    "title": "WebSockets : serveur temps réel"
+  },
+  "ap-4-5": {
+    "title": "gRPC et choix du style d'API"
+  },
+  "ap-5-1": {
+    "title": "Telegram, WhatsApp, e-mail et SMS"
+  },
+  "ap-5-2": {
+    "title": "Google, YouTube, Facebook, Instagram"
+  },
+  "ap-5-3": {
+    "title": "Paiements, cloud, voyages"
+  },
+  "ap-5-4": {
+    "title": "Sécurité des API"
+  },
+  "ap-6-1": {
+    "title": "Projet final : API de boutique avec paiement et webhook"
+  },
+  "do-1-1": {
+    "title": "Linux : structure, fichiers, navigation"
+  },
+  "do-1-2": {
+    "title": "Fichiers et texte dans le terminal"
+  },
+  "do-1-3": {
+    "title": "Utilisateurs, groupes et permissions"
+  },
+  "do-1-4": {
+    "title": "Processus, services et systemd"
+  },
+  "do-1-5": {
+    "title": "Scripts Bash et variables d'environnement"
+  },
+  "do-1-6": {
+    "title": "Paquets, SSH et transfert de fichiers"
+  },
+  "do-2-1": {
+    "title": "Un serveur à partir de zéro : du VPS à la protection"
+  },
+  "do-2-2": {
+    "title": "Nginx et Apache"
+  },
+  "do-2-3": {
+    "title": "Domaines, DNS et HTTPS"
+  },
+  "do-3-1": {
+    "title": "Logging en Python : les bases"
+  },
+  "do-3-2": {
+    "title": "Logging : gestionnaires, format, JSON"
+  },
+  "do-3-3": {
+    "title": "Supervision et métriques"
+  },
+  "do-3-4": {
+    "title": "Erreurs et traçage"
+  },
+  "do-4-1": {
+    "title": "Déployer une application Python"
+  },
+  "do-4-2": {
+    "title": "Base de données, migrations, sauvegardes, mise à jour sans interruption"
+  },
+  "do-4-3": {
+    "title": "CI/CD : build et tests"
+  },
+  "do-4-4": {
+    "title": "CI/CD : livraison et stratégies de mise en production"
+  },
+  "do-5-1": {
+    "title": "Cloud : les bases et AWS"
+  },
+  "do-5-2": {
+    "title": "Serverless, files d'attente et conteneurs dans le cloud"
+  },
+  "do-5-3": {
+    "title": "Infrastructure as code : Terraform et Ansible"
+  },
+  "do-5-4": {
+    "title": "Kubernetes en pratique"
+  },
+  "do-6-1": {
+    "title": "Projet final : une application en production"
+  },
+  "se-1-1": {
+    "title": "Bases de la sécurité de l'information"
+  },
+  "se-1-2": {
+    "title": "Authentification, autorisation et principes de protection"
+  },
+  "se-1-3": {
+    "title": "Modélisation des menaces"
+  },
+  "se-2-1": {
+    "title": "Hachage et intégrité"
+  },
+  "se-2-2": {
+    "title": "Stockage des mots de passe"
+  },
+  "se-2-3": {
+    "title": "Chiffrement symétrique"
+  },
+  "se-2-4": {
+    "title": "Chiffrement asymétrique et signatures"
+  },
+  "se-2-5": {
+    "title": "Certificats, TLS et gestion des secrets"
+  },
+  "se-3-1": {
+    "title": "Injections : SQL et commandes"
+  },
+  "se-3-2": {
+    "title": "XSS et protection de la sortie"
+  },
+  "se-3-3": {
+    "title": "CSRF, clickjacking et en-têtes"
+  },
+  "se-3-4": {
+    "title": "Accès, sessions et connexion"
+  },
+  "se-3-5": {
+    "title": "Fichiers, SSRF et désérialisation"
+  },
+  "se-4-1": {
+    "title": "Outils : analyse statique et dépendances"
+  },
+  "se-4-2": {
+    "title": "Sécurité du serveur et des conteneurs"
+  },
+  "se-4-3": {
+    "title": "Journaux, détection et réponse aux incidents"
+  },
+  "se-5-1": {
+    "title": "Projet final : audit et protection d'une application"
+  },
+  "ar-1-1": {
+    "title": "Qu'est-ce que l'architecture et les exigences"
+  },
+  "ar-1-2": {
+    "title": "Modules, cohésion et couplage"
+  },
+  "ar-1-3": {
+    "title": "Injection de dépendances"
+  },
+  "ar-1-4": {
+    "title": "Couches et flux de données"
+  },
+  "ar-2-1": {
+    "title": "Patrons de création"
+  },
+  "ar-2-2": {
+    "title": "Patrons structurels"
+  },
+  "ar-2-3": {
+    "title": "Patrons comportementaux : partie 1"
+  },
+  "ar-2-4": {
+    "title": "Patrons comportementaux : partie 2"
+  },
+  "ar-2-5": {
+    "title": "Repository, Unit of Work et couche de services"
+  },
+  "ar-3-1": {
+    "title": "Monolithe, monolithe modulaire, microservices"
+  },
+  "ar-3-2": {
+    "title": "Architecture hexagonale, propre et en oignon"
+  },
+  "ar-3-3": {
+    "title": "Conception pilotée par le domaine"
+  },
+  "ar-3-4": {
+    "title": "Événements, CQRS et Event Sourcing"
+  },
+  "ar-4-1": {
+    "title": "Mise en cache : les bases"
+  },
+  "ar-4-2": {
+    "title": "Mise en cache : stratégies et invalidation"
+  },
+  "ar-4-3": {
+    "title": "Files de messages"
+  },
+  "ar-4-4": {
+    "title": "Flux d'événements : Kafka et autres"
+  },
+  "ar-4-5": {
+    "title": "Tâches en arrière-plan"
+  },
+  "ar-5-1": {
+    "title": "Mise à l'échelle : équilibrage de charge, réplicas, shards"
+  },
+  "ar-5-2": {
+    "title": "Systèmes distribués et CAP"
+  },
+  "ar-5-3": {
+    "title": "Fiabilité : nouvelles tentatives, circuit breaker, isolation"
+  },
+  "ar-5-4": {
+    "title": "System Design en entretien : raccourcisseur de liens"
+  },
+  "ar-6-1": {
+    "title": "Projet final : architecture d'un service de livraison de repas"
+  },
+  "da-1-1": {
+    "title": "Qu'est-ce que l'analyse de données ? Les outils"
+  },
+  "da-1-2": {
+    "title": "NumPy : tableaux"
+  },
+  "da-1-3": {
+    "title": "NumPy : indices, tranches, filtres"
+  },
+  "da-1-4": {
+    "title": "NumPy : calculs"
+  },
+  "da-1-5": {
+    "title": "NumPy : algèbre linéaire, nombres aléatoires, tri"
+  },
+  "da-2-1": {
+    "title": "Pandas : Series et DataFrame"
+  },
+  "da-2-2": {
+    "title": "Pandas : sélection et filtrage"
+  },
+  "da-2-3": {
+    "title": "Pandas : chargement et enregistrement"
+  },
+  "da-2-4": {
+    "title": "Pandas : nettoyage des données"
+  },
+  "da-2-5": {
+    "title": "Pandas : regroupement"
+  },
+  "da-2-6": {
+    "title": "Pandas : fusion et remodelage des tableaux"
+  },
+  "da-2-7": {
+    "title": "Pandas : dates et séries temporelles"
+  },
+  "da-2-8": {
+    "title": "Pandas : apply, catégories, MultiIndex, vitesse"
+  },
+  "da-3-1": {
+    "title": "Matplotlib : graphiques de base"
+  },
+  "da-3-2": {
+    "title": "Distributions et mise en forme des graphiques"
+  },
+  "da-3-3": {
+    "title": "Seaborn, Plotly et tableaux de bord"
+  },
+  "da-4-1": {
+    "title": "Statistiques descriptives"
+  },
+  "da-4-2": {
+    "title": "Probabilités et distributions"
+  },
+  "da-4-3": {
+    "title": "Échantillons, intervalles et tests d'hypothèses"
+  },
+  "da-4-4": {
+    "title": "Régression et dépendance"
+  },
+  "da-5-1": {
+    "title": "Projet final : analyse des ventes"
+  },
+  "ai-1-1": {
+    "title": "Que sont l'IA et l'apprentissage automatique"
+  },
+  "ai-1-2": {
+    "title": "Mathématiques pour le ML : vecteurs, matrices, dérivées"
+  },
+  "ai-1-3": {
+    "title": "Préparation des données et des variables"
+  },
+  "ai-1-4": {
+    "title": "Entraînement et validation du modèle"
+  },
+  "ai-2-1": {
+    "title": "Régression linéaire et descente de gradient"
+  },
+  "ai-2-2": {
+    "title": "Classification et métriques"
+  },
+  "ai-2-3": {
+    "title": "Plus proches voisins, arbres et ensembles"
+  },
+  "ai-2-4": {
+    "title": "Apprentissage non supervisé"
+  },
+  "ai-2-5": {
+    "title": "Scikit-learn en pratique"
+  },
+  "ai-3-1": {
+    "title": "Un réseau de neurones à partir de zéro"
+  },
+  "ai-3-2": {
+    "title": "Réseaux convolutifs et images"
+  },
+  "ai-3-3": {
+    "title": "Séquences : RNN, LSTM, attention"
+  },
+  "ai-3-4": {
+    "title": "PyTorch, TensorFlow, Keras, JAX"
+  },
+  "ai-4-1": {
+    "title": "Transformers et modèles de langage"
+  },
+  "ai-4-2": {
+    "title": "Hugging Face et fine-tuning"
+  },
+  "ai-4-3": {
+    "title": "Prompts et utilisation des LLM depuis le code"
+  },
+  "ai-4-4": {
+    "title": "Recherche sémantique et RAG"
+  },
+  "ai-4-5": {
+    "title": "Agents IA"
+  },
+  "ai-4-6": {
+    "title": "Exécution et évaluation des modèles"
+  },
+  "ai-5-1": {
+    "title": "Éthique, risques et supervision des modèles"
+  },
+  "ai-6-1": {
+    "title": "Projet final : classificateur de demandes"
+  },
+  "au-1-1": {
+    "title": "Quoi automatiser et comment"
+  },
+  "au-1-2": {
+    "title": "Fichiers et dossiers"
+  },
+  "au-1-3": {
+    "title": "Renommage, tri, archives"
+  },
+  "au-1-4": {
+    "title": "Texte, CSV et logs"
+  },
+  "au-2-1": {
+    "title": "Excel"
+  },
+  "au-2-2": {
+    "title": "PDF, Word et rapports"
+  },
+  "au-2-3": {
+    "title": "E-mail"
+  },
+  "au-2-4": {
+    "title": "Requêtes vers des sites et des API"
+  },
+  "au-2-5": {
+    "title": "Exécution planifiée"
+  },
+  "au-3-1": {
+    "title": "Navigateur : Playwright"
+  },
+  "au-3-2": {
+    "title": "Navigateur : Selenium"
+  },
+  "au-3-3": {
+    "title": "Souris et clavier"
+  },
+  "au-3-4": {
+    "title": "Bot assistant Telegram"
+  },
+  "au-3-5": {
+    "title": "n8n et connexion de services"
+  },
+  "au-3-6": {
+    "title": "Scripts fiables"
+  },
+  "au-4-1": {
+    "title": "Projet final : rapport quotidien"
   }
 });
