@@ -17,6 +17,10 @@ const ASSETS = [
   "js/i18n-extra.js",
   "js/i18n-activity.js",
   "js/editor.js",
+  "js/i18n-workspace.js",
+  "js/workspace.js",
+  "js/workspace-worker.js",
+  "js/wasi.js",
   "js/textcheck.js",
   "js/runner.js",
   "js/runner-worker.js",
@@ -238,8 +242,10 @@ const ASSETS = [
   "vendor/codemirror/codemirror.js",
   "vendor/codemirror/comment.js",
   "vendor/codemirror/matchbrackets.js",
+  "vendor/codemirror/mode/clike.js",
   "vendor/codemirror/mode/css.js",
   "vendor/codemirror/mode/dockerfile.js",
+  "vendor/codemirror/mode/go.js",
   "vendor/codemirror/mode/htmlmixed.js",
   "vendor/codemirror/mode/javascript.js",
   "vendor/codemirror/mode/python.js",
@@ -280,10 +286,219 @@ const ASSETS = [
 // the old version until every app tab is closed. On a website the update settings decide.
 const LOCAL = ["localhost", "127.0.0.1", "[::1]"].includes(self.location.hostname);
 
+// Compilers of the code editor (about 60 MB). The learner's own computer already has them on disk next to
+// the app, so a second copy in the browser is needed only when the app is opened from a website.
+const ENGINES = [
+  // engines:start
+  "vendor/engines/cpp/bundle.js",
+  "vendor/engines/cpp/llvm-resources.tar.gz",
+  "vendor/engines/cpp/llvm.core.wasm.gz",
+  "vendor/engines/cpp/llvm.core2.wasm.gz",
+  "vendor/engines/cpp/llvm.core3.wasm.gz",
+  "vendor/engines/cpp/llvm.core4.wasm.gz",
+  "vendor/engines/csharp/Microsoft.CSharp.wasm.gz",
+  "vendor/engines/csharp/Microsoft.CodeAnalysis.CSharp.wasm.gz",
+  "vendor/engines/csharp/Microsoft.CodeAnalysis.wasm.gz",
+  "vendor/engines/csharp/Microsoft.VisualBasic.Core.wasm.gz",
+  "vendor/engines/csharp/Microsoft.VisualBasic.wasm.gz",
+  "vendor/engines/csharp/Microsoft.Win32.Primitives.wasm.gz",
+  "vendor/engines/csharp/Microsoft.Win32.Registry.wasm.gz",
+  "vendor/engines/csharp/System.AppContext.wasm.gz",
+  "vendor/engines/csharp/System.Buffers.wasm.gz",
+  "vendor/engines/csharp/System.Collections.Concurrent.wasm.gz",
+  "vendor/engines/csharp/System.Collections.Immutable.wasm.gz",
+  "vendor/engines/csharp/System.Collections.NonGeneric.wasm.gz",
+  "vendor/engines/csharp/System.Collections.Specialized.wasm.gz",
+  "vendor/engines/csharp/System.Collections.wasm.gz",
+  "vendor/engines/csharp/System.ComponentModel.Annotations.wasm.gz",
+  "vendor/engines/csharp/System.ComponentModel.DataAnnotations.wasm.gz",
+  "vendor/engines/csharp/System.ComponentModel.EventBasedAsync.wasm.gz",
+  "vendor/engines/csharp/System.ComponentModel.Primitives.wasm.gz",
+  "vendor/engines/csharp/System.ComponentModel.TypeConverter.wasm.gz",
+  "vendor/engines/csharp/System.ComponentModel.wasm.gz",
+  "vendor/engines/csharp/System.Configuration.wasm.gz",
+  "vendor/engines/csharp/System.Console.wasm.gz",
+  "vendor/engines/csharp/System.Core.wasm.gz",
+  "vendor/engines/csharp/System.Data.Common.wasm.gz",
+  "vendor/engines/csharp/System.Data.DataSetExtensions.wasm.gz",
+  "vendor/engines/csharp/System.Data.wasm.gz",
+  "vendor/engines/csharp/System.Diagnostics.Contracts.wasm.gz",
+  "vendor/engines/csharp/System.Diagnostics.Debug.wasm.gz",
+  "vendor/engines/csharp/System.Diagnostics.DiagnosticSource.wasm.gz",
+  "vendor/engines/csharp/System.Diagnostics.FileVersionInfo.wasm.gz",
+  "vendor/engines/csharp/System.Diagnostics.Process.wasm.gz",
+  "vendor/engines/csharp/System.Diagnostics.StackTrace.wasm.gz",
+  "vendor/engines/csharp/System.Diagnostics.TextWriterTraceListener.wasm.gz",
+  "vendor/engines/csharp/System.Diagnostics.Tools.wasm.gz",
+  "vendor/engines/csharp/System.Diagnostics.TraceSource.wasm.gz",
+  "vendor/engines/csharp/System.Diagnostics.Tracing.wasm.gz",
+  "vendor/engines/csharp/System.Drawing.Primitives.wasm.gz",
+  "vendor/engines/csharp/System.Drawing.wasm.gz",
+  "vendor/engines/csharp/System.Dynamic.Runtime.wasm.gz",
+  "vendor/engines/csharp/System.Formats.Asn1.wasm.gz",
+  "vendor/engines/csharp/System.Formats.Tar.wasm.gz",
+  "vendor/engines/csharp/System.Globalization.Calendars.wasm.gz",
+  "vendor/engines/csharp/System.Globalization.Extensions.wasm.gz",
+  "vendor/engines/csharp/System.Globalization.wasm.gz",
+  "vendor/engines/csharp/System.IO.Compression.Brotli.wasm.gz",
+  "vendor/engines/csharp/System.IO.Compression.FileSystem.wasm.gz",
+  "vendor/engines/csharp/System.IO.Compression.ZipFile.wasm.gz",
+  "vendor/engines/csharp/System.IO.Compression.wasm.gz",
+  "vendor/engines/csharp/System.IO.FileSystem.AccessControl.wasm.gz",
+  "vendor/engines/csharp/System.IO.FileSystem.DriveInfo.wasm.gz",
+  "vendor/engines/csharp/System.IO.FileSystem.Primitives.wasm.gz",
+  "vendor/engines/csharp/System.IO.FileSystem.Watcher.wasm.gz",
+  "vendor/engines/csharp/System.IO.FileSystem.wasm.gz",
+  "vendor/engines/csharp/System.IO.IsolatedStorage.wasm.gz",
+  "vendor/engines/csharp/System.IO.MemoryMappedFiles.wasm.gz",
+  "vendor/engines/csharp/System.IO.Pipelines.wasm.gz",
+  "vendor/engines/csharp/System.IO.Pipes.AccessControl.wasm.gz",
+  "vendor/engines/csharp/System.IO.Pipes.wasm.gz",
+  "vendor/engines/csharp/System.IO.UnmanagedMemoryStream.wasm.gz",
+  "vendor/engines/csharp/System.IO.wasm.gz",
+  "vendor/engines/csharp/System.Linq.AsyncEnumerable.wasm.gz",
+  "vendor/engines/csharp/System.Linq.Expressions.wasm.gz",
+  "vendor/engines/csharp/System.Linq.Parallel.wasm.gz",
+  "vendor/engines/csharp/System.Linq.Queryable.wasm.gz",
+  "vendor/engines/csharp/System.Linq.wasm.gz",
+  "vendor/engines/csharp/System.Memory.wasm.gz",
+  "vendor/engines/csharp/System.Net.Http.Json.wasm.gz",
+  "vendor/engines/csharp/System.Net.Http.wasm.gz",
+  "vendor/engines/csharp/System.Net.HttpListener.wasm.gz",
+  "vendor/engines/csharp/System.Net.Mail.wasm.gz",
+  "vendor/engines/csharp/System.Net.NameResolution.wasm.gz",
+  "vendor/engines/csharp/System.Net.NetworkInformation.wasm.gz",
+  "vendor/engines/csharp/System.Net.Ping.wasm.gz",
+  "vendor/engines/csharp/System.Net.Primitives.wasm.gz",
+  "vendor/engines/csharp/System.Net.Quic.wasm.gz",
+  "vendor/engines/csharp/System.Net.Requests.wasm.gz",
+  "vendor/engines/csharp/System.Net.Security.wasm.gz",
+  "vendor/engines/csharp/System.Net.ServerSentEvents.wasm.gz",
+  "vendor/engines/csharp/System.Net.ServicePoint.wasm.gz",
+  "vendor/engines/csharp/System.Net.Sockets.wasm.gz",
+  "vendor/engines/csharp/System.Net.WebClient.wasm.gz",
+  "vendor/engines/csharp/System.Net.WebHeaderCollection.wasm.gz",
+  "vendor/engines/csharp/System.Net.WebProxy.wasm.gz",
+  "vendor/engines/csharp/System.Net.WebSockets.Client.wasm.gz",
+  "vendor/engines/csharp/System.Net.WebSockets.wasm.gz",
+  "vendor/engines/csharp/System.Net.wasm.gz",
+  "vendor/engines/csharp/System.Numerics.Vectors.wasm.gz",
+  "vendor/engines/csharp/System.Numerics.wasm.gz",
+  "vendor/engines/csharp/System.ObjectModel.wasm.gz",
+  "vendor/engines/csharp/System.Private.CoreLib.wasm.gz",
+  "vendor/engines/csharp/System.Private.DataContractSerialization.wasm.gz",
+  "vendor/engines/csharp/System.Private.Uri.wasm.gz",
+  "vendor/engines/csharp/System.Private.Xml.Linq.wasm.gz",
+  "vendor/engines/csharp/System.Private.Xml.wasm.gz",
+  "vendor/engines/csharp/System.Reflection.DispatchProxy.wasm.gz",
+  "vendor/engines/csharp/System.Reflection.Emit.ILGeneration.wasm.gz",
+  "vendor/engines/csharp/System.Reflection.Emit.Lightweight.wasm.gz",
+  "vendor/engines/csharp/System.Reflection.Emit.wasm.gz",
+  "vendor/engines/csharp/System.Reflection.Extensions.wasm.gz",
+  "vendor/engines/csharp/System.Reflection.Metadata.wasm.gz",
+  "vendor/engines/csharp/System.Reflection.Primitives.wasm.gz",
+  "vendor/engines/csharp/System.Reflection.TypeExtensions.wasm.gz",
+  "vendor/engines/csharp/System.Reflection.wasm.gz",
+  "vendor/engines/csharp/System.Resources.Reader.wasm.gz",
+  "vendor/engines/csharp/System.Resources.ResourceManager.wasm.gz",
+  "vendor/engines/csharp/System.Resources.Writer.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.CompilerServices.Unsafe.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.CompilerServices.VisualC.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.Extensions.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.Handles.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.InteropServices.JavaScript.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.InteropServices.RuntimeInformation.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.InteropServices.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.Intrinsics.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.Loader.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.Numerics.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.Serialization.Formatters.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.Serialization.Json.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.Serialization.Primitives.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.Serialization.Xml.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.Serialization.wasm.gz",
+  "vendor/engines/csharp/System.Runtime.wasm.gz",
+  "vendor/engines/csharp/System.Security.AccessControl.wasm.gz",
+  "vendor/engines/csharp/System.Security.Claims.wasm.gz",
+  "vendor/engines/csharp/System.Security.Cryptography.Algorithms.wasm.gz",
+  "vendor/engines/csharp/System.Security.Cryptography.Cng.wasm.gz",
+  "vendor/engines/csharp/System.Security.Cryptography.Csp.wasm.gz",
+  "vendor/engines/csharp/System.Security.Cryptography.Encoding.wasm.gz",
+  "vendor/engines/csharp/System.Security.Cryptography.OpenSsl.wasm.gz",
+  "vendor/engines/csharp/System.Security.Cryptography.Primitives.wasm.gz",
+  "vendor/engines/csharp/System.Security.Cryptography.X509Certificates.wasm.gz",
+  "vendor/engines/csharp/System.Security.Cryptography.wasm.gz",
+  "vendor/engines/csharp/System.Security.Principal.Windows.wasm.gz",
+  "vendor/engines/csharp/System.Security.Principal.wasm.gz",
+  "vendor/engines/csharp/System.Security.SecureString.wasm.gz",
+  "vendor/engines/csharp/System.Security.wasm.gz",
+  "vendor/engines/csharp/System.ServiceModel.Web.wasm.gz",
+  "vendor/engines/csharp/System.ServiceProcess.wasm.gz",
+  "vendor/engines/csharp/System.Text.Encoding.CodePages.wasm.gz",
+  "vendor/engines/csharp/System.Text.Encoding.Extensions.wasm.gz",
+  "vendor/engines/csharp/System.Text.Encoding.wasm.gz",
+  "vendor/engines/csharp/System.Text.Encodings.Web.wasm.gz",
+  "vendor/engines/csharp/System.Text.Json.wasm.gz",
+  "vendor/engines/csharp/System.Text.RegularExpressions.wasm.gz",
+  "vendor/engines/csharp/System.Threading.AccessControl.wasm.gz",
+  "vendor/engines/csharp/System.Threading.Channels.wasm.gz",
+  "vendor/engines/csharp/System.Threading.Overlapped.wasm.gz",
+  "vendor/engines/csharp/System.Threading.Tasks.Dataflow.wasm.gz",
+  "vendor/engines/csharp/System.Threading.Tasks.Extensions.wasm.gz",
+  "vendor/engines/csharp/System.Threading.Tasks.Parallel.wasm.gz",
+  "vendor/engines/csharp/System.Threading.Tasks.wasm.gz",
+  "vendor/engines/csharp/System.Threading.Thread.wasm.gz",
+  "vendor/engines/csharp/System.Threading.ThreadPool.wasm.gz",
+  "vendor/engines/csharp/System.Threading.Timer.wasm.gz",
+  "vendor/engines/csharp/System.Threading.wasm.gz",
+  "vendor/engines/csharp/System.Transactions.Local.wasm.gz",
+  "vendor/engines/csharp/System.Transactions.wasm.gz",
+  "vendor/engines/csharp/System.ValueTuple.wasm.gz",
+  "vendor/engines/csharp/System.Web.HttpUtility.wasm.gz",
+  "vendor/engines/csharp/System.Web.wasm.gz",
+  "vendor/engines/csharp/System.Windows.wasm.gz",
+  "vendor/engines/csharp/System.Xml.Linq.wasm.gz",
+  "vendor/engines/csharp/System.Xml.ReaderWriter.wasm.gz",
+  "vendor/engines/csharp/System.Xml.Serialization.wasm.gz",
+  "vendor/engines/csharp/System.Xml.XDocument.wasm.gz",
+  "vendor/engines/csharp/System.Xml.XPath.XDocument.wasm.gz",
+  "vendor/engines/csharp/System.Xml.XPath.wasm.gz",
+  "vendor/engines/csharp/System.Xml.XmlDocument.wasm.gz",
+  "vendor/engines/csharp/System.Xml.XmlSerializer.wasm.gz",
+  "vendor/engines/csharp/System.Xml.wasm.gz",
+  "vendor/engines/csharp/System.wasm.gz",
+  "vendor/engines/csharp/WindowsBase.wasm.gz",
+  "vendor/engines/csharp/csrun.wasm.gz",
+  "vendor/engines/csharp/dotnet.js",
+  "vendor/engines/csharp/dotnet.native.js",
+  "vendor/engines/csharp/dotnet.native.wasm.gz",
+  "vendor/engines/csharp/dotnet.runtime.js",
+  "vendor/engines/csharp/mscorlib.wasm.gz",
+  "vendor/engines/csharp/netstandard.wasm.gz",
+  "vendor/engines/csharp/refs.tar.gz",
+  "vendor/engines/go/compile.wasm.gz",
+  "vendor/engines/go/link.wasm.gz",
+  "vendor/engines/go/pkg.tar.gz",
+  "vendor/engines/typescript/lib.tar.gz",
+  "vendor/engines/typescript/typescript.js.gz",
+  // engines:end
+];
+const FILES = LOCAL ? ASSETS : ASSETS.concat(ENGINES);
+
+// The terminal of the code editor passes typed text to a running program through shared memory, which browsers
+// allow only on isolated pages. Safari knows only the strict value; the other one keeps pictures from other sites working.
+const COEP = /Safari/.test(self.navigator.userAgent) && !/Chrom/.test(self.navigator.userAgent) ? "require-corp" : "credentialless";
+function isolated(r) {
+  if (!r || r.type === "opaque" || r.type === "error" || !r.status) return r;
+  const headers = new Headers(r.headers);
+  headers.set("Cross-Origin-Opener-Policy", "same-origin"); headers.set("Cross-Origin-Embedder-Policy", COEP);
+  return new Response([204, 304].includes(r.status) ? null : r.body, { status: r.status, statusText: r.statusText, headers });
+}
+
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => c.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" }))))
+      .then((c) => c.addAll(FILES.map((u) => new Request(u, { cache: "reload" }))))
       .then(() => { if (LOCAL) self.skipWaiting(); })
   );
 });
@@ -305,7 +520,7 @@ self.addEventListener("message", async (e) => {
   if (e.data === "refresh") {
     // Re-download every file from the network into the cache (used by the in-app updater).
     const c = await caches.open(CACHE);
-    await Promise.all(ASSETS.map(async (u) => {
+    await Promise.all(FILES.map(async (u) => {
       try { const r = await fetch(u, { cache: "reload" }); if (r.ok) await c.put(u, r); } catch (_) {}
     }));
     e.source && e.source.postMessage("refreshed");
@@ -320,10 +535,11 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(fetch(e.request, { cache: "no-store" }).catch(() => new Response("{}", { headers: { "Content-Type": "application/json" } })));
     return;
   }
+  const engine = url.pathname.includes("/vendor/engines/");
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request).then((r) => {
-      if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
+      if (r.ok && !(engine && LOCAL)) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
       return r;
-    }).catch(() => caches.match("index.html")))
+    }).catch(() => (engine ? Response.error() : caches.match("index.html")))).then(isolated)
   );
 });

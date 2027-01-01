@@ -341,6 +341,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Cache-Control", "no-cache")
+        # Shared memory for the terminal of the code editor; the same headers as in sw.js.
+        agent = self.headers.get("User-Agent", "") if getattr(self, "headers", None) else ""
+        safari = "Safari" in agent and "Chrom" not in agent
+        self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+        self.send_header("Cross-Origin-Embedder-Policy", "require-corp" if safari else "credentialless")
         super().end_headers()
 
     def do_POST(self):

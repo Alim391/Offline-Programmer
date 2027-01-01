@@ -720,11 +720,11 @@
       <span class="muted">${esc(t("totalTime"))}: <b>${esc(fmtDur(totalS))}</b></span></div>
       <div class="time-chart"><div class="axis">${axis}</div><div class="bars">${bars}</div></div><small class="muted">${esc(t("last30"))}</small>
       <div class="heat">${heat}</div>${legend}</div>`;
-    const icons = { start: "📖", pass: "✅", fail: "🎯", quiz: "🎯", check: "🧪", solution: "👁", cert: "🏆", join: "🌱", endday: "🌙" };
+    const icons = { start: "📖", pass: "✅", fail: "🎯", quiz: "🎯", check: "🧪", solution: "👁", cert: "🏆", join: "🌱", endday: "🌙", code: "⌨" };
     const actList = acts.slice(0, 30).map((a) => {
       const c = a.data.course && course(a.data.course);
       const l = c && c.plan.find((x) => x.id === a.data.lesson);
-      const what = [c && c.title, l && l.title].filter(Boolean).join(" · ");
+      const what = [c && c.title, l && l.title, a.data.lang].filter(Boolean).join(" · ");
       const extra = a.data.score !== undefined ? ` — ${a.data.score}/10` : a.data.task ? ` — #${a.data.task}${a.type === "check" ? (a.data.ok ? " ✓" : " ✗") : ""}` : "";
       return `<li><div class="ai">${icons[a.type] || "•"}</div><div><b>${esc(t("act_" + a.type))}</b>${extra}<small>${esc(what)}</small><small>${fmtDateTime(a.ts)}</small></div></li>`;
     }).join("");
@@ -812,7 +812,7 @@
       if (!(await modal({ icon: "🗑️", title: t("resetNoRestore"), text: t("resetNoRestoreText"), ok: t("next"), danger: true }))) return;
       if (!(await modal({ icon: "⛔", title: t("resetFinal"), text: t("resetFinalText", { name: profile ? profile.name : "" }), ok: t("deleteForever"), danger: true, delay: 5 }))) return;
       const lang = I18N.lang;
-      await DB.resetAll(); await DB.setSetting("lang", lang);
+      Workspace.forget(); await DB.resetAll(); await DB.setSetting("lang", lang);
       profile = null; progress = {}; location.hash = "#/"; route();
     });
   }
@@ -823,12 +823,14 @@
     $("#topbar").classList.remove("hidden");
     const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
     $("#modal-root").innerHTML = "";
+    if (parts[0] !== "code") Workspace.leave();
     switch (parts[0]) {
       case "course": return viewCourse(parts[1]);
       case "lesson": return viewLesson(parts[1], parts[2]);
       case "cert": return viewCert(parts[1]);
       case "profile": return viewProfile();
       case "settings": return viewSettings();
+      case "code": return Workspace.open(render);
       default: return viewHome();
     }
   }
@@ -873,6 +875,6 @@
     ping();
   }
 
-  window.App = { toast };
+  window.App = { toast, modal };
   init();
 })();
