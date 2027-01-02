@@ -97,3 +97,8 @@ How checking works (offline, in the browser):
 node tools/validate_lessons.js content/lessons/<your-file>.js
 ```
 Fix everything it reports. It checks counts, lengths, and runs every solution against its tests.
+
+## C++, C#, Go tasks
+`lang: "cpp" | "csharp" | "go"`, tests as for python (`input`, `expected`). The answer is compiled once by the compilers in `vendor/engines`
+(`js/workspace-worker.js`, message `check`) and runs on every example. `tools/engine_run.js` does the same in headless Chromium for the
+builder and the validator. Limits and rules: docs/HELPER_BRIEF.md, section about these courses.

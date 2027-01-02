@@ -7,7 +7,7 @@
 //   @@TASK                 statement follows; optional "@@LANG x" line right after (default: html; docker course: bash)
 //   @@STARTER / @@SOLUTION / @@METHOD
 //   @@TESTS                one per line:  label :: JS check        (html, bash, dockerfile, yaml, text)
-//   @@CASES                python / javascript / sql: three inputs (for sql: setup scripts) separated by a line "---".
+//   @@CASES                python / javascript / cpp / csharp / go / sql: three inputs (for sql: setup scripts) separated by a line "---".
 //                          The expected output is computed by running @@SOLUTION. Write it by hand after a line "=>"
 //                          to have it compared with the real output. "(пусто)" means no input.
 //   @@NOCHECK              task without auto-check
@@ -17,11 +17,22 @@ const { spawnSync } = require("child_process");
 const [course, out, ...srcs] = process.argv.slice(2);
 const lessons = [];
 let seed = 7;
-const DEFAULT_LANG = { docker: "bash", html: "html", git: "bash", mysql: "sql", postgresql: "sql", databases: "sql", javascript: "javascript" }[course] || "python";
+const DEFAULT_LANG = { docker: "bash", html: "html", git: "bash", mysql: "sql", postgresql: "sql", databases: "sql", javascript: "javascript", cpp: "cpp", csharp: "csharp", go: "go" }[course] || "python";
 const PY = "import builtins,sys\ndef _i(p=''):\n    l=sys.stdin.readline()\n    if l=='': raise EOFError('EOF')\n    return l.rstrip('\\n')\nbuiltins.input=_i\n";
+const ENGINE = ["cpp", "csharp", "go"]; // run by the app's own compilers, all programs of one build together
+const ready = new Map();
+const split = (text) => text.split(/\n---\n/).map((c) => { let [input, want] = c.split(/\n=>\n/); input = input.replace(/^\n+|\s+$/g, ""); return [input === "(пусто)" ? "" : input, want]; });
+function prepare(tasks) {
+  const jobs = tasks.filter((t) => t.cases !== undefined && ENGINE.includes(t.lang)).map((t) => ({ lang: t.lang, code: t.solution, inputs: split(t.cases).map((x) => x[0]) }));
+  if (!jobs.length) return;
+  const r = spawnSync("node", [require("path").join(__dirname, "engine_run.js")], { input: JSON.stringify(jobs), encoding: "utf8", maxBuffer: 1 << 28 });
+  if (r.status !== 0) throw new Error(r.stderr);
+  JSON.parse(r.stdout).forEach((res, i) => jobs[i].inputs.forEach((x, k) => ready.set(JSON.stringify([jobs[i].lang, jobs[i].code, x]), res[k] || res[res.length - 1])));
+}
 const SQL = "import sqlite3,sys,json\nd=json.load(sys.stdin)\nc=sqlite3.connect(':memory:')\nc.executescript(d['s'])\nrows=None\nb=''\nfor ch in d['q']+'\\n;':\n    b+=ch\n    if ch==';' and sqlite3.complete_statement(b):\n        q,b=b,''\n        if not q.strip(' \\n;'): continue\n        cur=c.execute(q)\n        r=cur.fetchall() if cur.description else None\n        if r: rows=r\nprint('\\n'.join('|'.join('NULL' if v is None else str(v) for v in r) for r in rows or []))\n";
 const JS = "const L=require('fs').readFileSync(0,'utf8'),a=L.split('\\n');let p=0;const o=console.log.bind(console),f=v=>typeof v==='string'?v:JSON.stringify(v);const c={log:(...x)=>o(x.map(f).join(' '))};c.error=c.warn=c.info=c.log;new Function('console','prompt','input','\"use strict\";return(async()=>{\\n'+process.argv[1]+'\\n})()')(c,()=>p<a.length?a[p++]:null,L)";
 function runCase(lang, code, input) {
+  if (ENGINE.includes(lang)) { const r = ready.get(JSON.stringify([lang, code, input])); if (!r.ok) throw new Error(r.error); return r.stdout.replace(/\s+$/, ""); }
   const r = lang === "sql" ? spawnSync("python3", ["-I", "-c", SQL], { input: JSON.stringify({ s: input, q: code }), encoding: "utf8", timeout: 10000 })
     : lang === "javascript" ? spawnSync("node", ["-e", JS, code], { input, encoding: "utf8", timeout: 10000 })
     : spawnSync("python3", ["-I", "-c", PY + "exec(compile(" + "sys.argv[1]" + ",'<exec>','exec'),{'__name__':'__main__'})", code], { input, encoding: "utf8", timeout: 10000, cwd: require("os").tmpdir() });
@@ -31,8 +42,7 @@ function runCase(lang, code, input) {
 let problems = 0;
 function cases(id, n, task) {
   const seen = new Set();
-  task.tests = task.cases.split(/\n---\n/).map((c) => {
-    let [input, want] = c.split(/\n=>\n/); input = input.replace(/^\n+|\s+$/g, ""); if (input === "(пусто)") input = "";
+  task.tests = split(task.cases).map(([input, want]) => {
     let expected = "";
     try { expected = runCase(task.lang, task.solution, input); } catch (e) { problems++; console.log(`✗ ${id} task ${n}: ${e.message}`); }
     if (want !== undefined && want.trim() !== expected.trim()) { problems++; console.log(`✗ ${id} task ${n}: по условию ${JSON.stringify(want)}, решение вывело ${JSON.stringify(expected)}`); }
@@ -76,6 +86,7 @@ for (const f of srcs) {
   }
   flush();
 }
+prepare(lessons.flatMap((l) => l.tasks));
 lessons.forEach((l) => l.tasks.forEach((t, i) => { if (t.cases !== undefined) cases(l.id, i + 1, t); }));
 fs.writeFileSync(out, `addLessons(${JSON.stringify(course)}, ${JSON.stringify(lessons, null, 1)});\n`);
 console.log(`${out}: ${lessons.map((l) => `${l.id} (${l.body.length})`).join(", ")}`);

@@ -451,7 +451,7 @@
       rec.code[i] = code;
       b.disabled = true; st.textContent = lang === "python" ? t("loadingPython") : t("checking");
       if (lang === "python") { await Runner.warmup(); st.textContent = t("checking"); }
-      const res = await Runner.check(tk, lang, code);
+      const res = await Runner.check(tk, lang, code, (s) => { st.textContent = s; });
       b.disabled = false;
       const okCount = res.filter((r) => r.pass).length;
       const all = okCount === tk.tests.length;
@@ -534,7 +534,7 @@
   }
 
   function langOf(cid) {
-    return { html: "html", javascript: "javascript", databases: "sql", mysql: "sql", postgresql: "sql", git: "bash", devops: "bash", docker: "bash" }[cid] || "python";
+    return { html: "html", javascript: "javascript", databases: "sql", mysql: "sql", postgresql: "sql", git: "bash", devops: "bash", docker: "bash", cpp: "cpp", csharp: "csharp", go: "go" }[cid] || "python";
   }
 
   // ---------- Certificate ----------

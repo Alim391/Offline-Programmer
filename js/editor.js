@@ -1,7 +1,8 @@
 // Code editor (CodeMirror 5, bundled offline): syntax highlighting, auto-indent (Python: after ":" adds a level),
 // Tab = 4 spaces, Shift+Tab = dedent, auto-closing brackets/quotes, bracket matching, Ctrl+/ comments.
 (function () {
-  const MODES = { python: "python", javascript: "javascript", sql: "text/x-sqlite", html: "htmlmixed", bash: "shell", dockerfile: "dockerfile", yaml: "yaml", text: "text/plain" };
+  const MODES = { python: "python", javascript: "javascript", sql: "text/x-sqlite", html: "htmlmixed", bash: "shell", dockerfile: "dockerfile", yaml: "yaml", text: "text/plain",
+    cpp: "text/x-c++src", csharp: "text/x-csharp", go: "text/x-go" };
 
   function create(host, lang, value) {
     const unit = lang === "yaml" ? 2 : 4;
@@ -12,7 +13,7 @@
       lineNumbers: true,
       indentUnit: unit,
       tabSize: unit,
-      indentWithTabs: false,
+      indentWithTabs: lang === "go",
       smartIndent: true,
       electricChars: true,
       autoCloseBrackets: true,
@@ -23,7 +24,7 @@
       extraKeys: {
         Tab: (ed) => {
           if (ed.somethingSelected()) ed.indentSelection("add");
-          else ed.replaceSelection(" ".repeat(unit), "end");
+          else ed.replaceSelection(lang === "go" ? "\t" : " ".repeat(unit), "end");
         },
         "Shift-Tab": (ed) => ed.indentSelection("subtract"),
         "Ctrl-/": "toggleComment",
