@@ -1,4 +1,4 @@
-# Offline Programmer — MVP 0.1.0
+# Offline Programmer — MVP 0.18.0
 
 Офлайн веб-приложение (PWA) для изучения программирования: Python, HTML, JavaScript, FastAPI, Docker, MySQL, PostgreSQL.
 Без сборки и зависимостей: чистые HTML/CSS/JS.
