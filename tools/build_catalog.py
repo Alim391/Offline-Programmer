@@ -32,6 +32,9 @@ COURSES = [
     ("postgresql", "PostgreSQL", "Pg", "#8fa8ff", "Мощная открытая СУБД: SQL, JSONB, индексы и работа из Python."),
     ("html", "HTML", "</>", "#ff8a5b", "Полный курс HTML с нуля до продвинутого уровня: текст, медиа, таблицы, формы, семантика, SEO, доступность, безопасность и готовый сайт в конце."),
     ("javascript", "JavaScript", "JS", "#f7d64a", "Язык браузера: интерактивные сайты, веб-приложения и сервер на Node.js."),
+    ("cpp", "C++", "C++", "#6fa8ff", "Полный курс C++ с нуля до профессионала: основы, память и указатели, классы, STL, шаблоны, move-семантика, многопоточность и современный C++23."),
+    ("csharp", "C#", "C#", "#b388ff", "Полный курс C# и .NET с нуля до профессионала: основы, ООП, коллекции, LINQ, асинхронность, ASP.NET Core, Entity Framework и архитектура."),
+    ("go", "Go", "Go", "#5ce1e6", "Полный курс Go с нуля до профессионала: основы, срезы и словари, интерфейсы, горутины и каналы, REST API, базы данных и производительность."),
     ("web", "Сети и основы Web", "🌐", "#6ec6ff", "Как устроены сети и интернет: TCP/IP, HTTP, сокеты и HTTP-библиотеки Python."),
     ("flask", "Flask", "Fl", "#e6e6e6", "Лёгкий веб-фреймворк Python: маршруты, шаблоны, формы и расширения."),
     ("django", "Django и DRF", "Dj", "#44b78b", "Полноценный веб-фреймворк Django и Django REST Framework."),
@@ -88,7 +91,7 @@ PRELUDE = {
 PLAN_FILES = {"python": ("python-junior-plan.txt", 8), "python-pro": ("python-advanced-plan.txt", 6), "html": ("html-plan.txt", 5), "docker": ("docker-plan.txt", 3)}
 # Plans with their own "!level" lines. Lessons without content are shown as "coming soon".
 for _c in ("basics", "git", "mysql", "postgresql", "formats", "regex", "algorithms", "testing", "web", "flask", "fastapi", "django", "api",
-           "security", "architecture", "devops", "data", "ai", "automation"):
+           "security", "architecture", "devops", "data", "ai", "automation", "cpp", "csharp", "go"):
     PLAN_FILES[_c] = (f"{_c}-plan.txt", 0)
 
 
@@ -119,7 +122,7 @@ def parse_plan_file(name, beginner_blocks):
     return plan
 
 
-COURSE_ORDER = ["basics", "python", "html", "javascript", "git", "databases", "mysql", "postgresql", "python-pro",
+COURSE_ORDER = ["basics", "python", "html", "javascript", "csharp", "go", "cpp", "git", "databases", "mysql", "postgresql", "python-pro",
                 "formats", "regex", "algorithms", "testing", "web", "flask", "fastapi", "django", "api", "docker",
                 "devops", "security", "architecture", "data", "ai", "automation"]
 

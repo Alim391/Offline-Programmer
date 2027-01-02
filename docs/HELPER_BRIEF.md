@@ -73,3 +73,35 @@ When a mistake is in a few lines, edit those lines, do not rewrite the file. Che
   exists and is complete, keep it and go on.
 - Reply in at most 8 lines: lessons done, theory length and auto-checked tasks per lesson, the validator's summary line,
   and anything you could not verify.
+
+## C++, C# and Go courses (cpp, csharp, go)
+- The learner starts from absolute zero: no other course is required and no other language may be assumed.
+- Default language of a task is the language of the course. The learner writes a complete program (Go: `package main`;
+  C++: with its own `#include` lines and `main`; C#: top-level statements). `@@STARTER` = a skeleton that helps, in the first
+  lessons always; it must compile or be obviously unfinished. Statements still need «Входные данные:»/«Выходные данные:».
+- Tasks run on the app's own compilers (Clang C++23, .NET 10 / C# 14, Go 1.27) inside the browser, one file per program:
+  - C++: no `std::thread`, `std::async`, no network; model threads with a simulation. Exceptions work. `<generator>` and some
+    very new headers may be missing: try them.
+  - C#: `Thread.Start`, `lock` contention, `Parallel.*`, `.Result`/`.Wait()` do not work (one thread); `async`/`await`, `Task.Run`,
+    `Task.Delay`, `Channel`, `SemaphoreSlim.WaitAsync` do. Numbers print in the invariant culture. No ASP.NET, EF Core, DI container: model them.
+  - Go: goroutines, channels, `sync`, `context`, `time` work. No `net`, `net/http`, `os/exec`, `testing`, `database/sql`, `embed`: model them.
+  - Output to stderr is not compared. Any exit code is fine; an unhandled exception or panic fails the test.
+- Theory code: use ```cpp / ```csharp / ```go for code that compiles here, ```text for everything that does not (several files, servers,
+  libraries that are not available, pseudo-code). Fragments without `main` are allowed and are checked inside `main`.
+  Show the output in comments (`// 5`). Input for an example: a comment `// Ввод: 5 7` (lines separated by ` / `).
+  An example that must not compile contains the words «ошибка компиляции» in a comment.
+- Check:
+```bash
+node tools/build_from_text.js go /tmp/build/<name>.js /tmp/src/go/<id>.txt ...
+cd /tmp/build && node /home/user/offline-programmer/tools/validate_lessons.js /tmp/build/<name>.js
+node tools/check_code_examples.js /tmp/src/go/<id>.txt ...
+```
+  The first two share a cache, so checking an unchanged lesson again costs nothing.
+- A task without input has ONE case: `(пусто)`, `=>`, output. It is allowed only in the very first lesson of a course; elsewhere give input.
+- Shorthand that saves typing (`/tmp/pp.py <course> <<'END_OF_LESSON'` reads one or more lessons and writes /tmp/src/<course>/<id>.txt):
+  `@T @S @A @H @C @Q @N` = TASK, STARTER, SOLUTION, METHOD, CASES, QUIZ, NOCHECK (each alone on its line); `IN: text`, `OUT: text` =
+  the two parts of a statement; `IN0` = no input; `%M fmt os` = header + imports/includes + the opening line of main
+  (close the brace yourself), `%I fmt os` = the same without main. Go code is indented with real tabs.
+- Model lessons for these courses: `/tmp/src/go/go-1-2.txt`, `/tmp/src/go/go-1-3.txt`. Theory length 7 000–10 000 characters.
+- All checks in one command: `/tmp/ck.sh <course> <id> [<id> ...]` (build, validator, examples; must end with 0 problems and 0 замечаний).
+  Check the lessons together after writing two or three of them. To fix a mistake edit the lines in /tmp/src/<course>/<id>.txt.

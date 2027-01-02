@@ -1935,5 +1935,341 @@ addCatalogTranslations("uz", {
   },
   "au-4-1": {
     "title": "Yakuniy loyiha: kundalik hisobot"
+  },
+  "cpp": {
+    "title": "C++",
+    "description": "C++ boʻyicha noldan professionalgacha toʻliq kurs: asoslar, xotira va koʻrsatkichlar, klasslar, STL, shablonlar, move-semantika, koʻp oqimlilik va zamonaviy C++23."
+  },
+  "cpp-1-1": {
+    "title": "C++ bilan tanishuv va birinchi dastur"
+  },
+  "cpp-1-2": {
+    "title": "Oʻzgaruvchilar, butun sonlar va kiritish"
+  },
+  "cpp-1-3": {
+    "title": "Maʼlumot turlari: kasr sonlar, belgilar, bool"
+  },
+  "cpp-1-4": {
+    "title": "Satrlar: std::string"
+  },
+  "cpp-2-1": {
+    "title": "Shartlar: if, else, switch"
+  },
+  "cpp-2-2": {
+    "title": "Sikllar: while, for, do-while"
+  },
+  "cpp-2-3": {
+    "title": "Funksiyalar"
+  },
+  "cpp-2-4": {
+    "title": "Massivlar va std::vector"
+  },
+  "cpp-3-1": {
+    "title": "Havolalar va parametrlarni uzatish"
+  },
+  "cpp-3-2": {
+    "title": "Koʻrsatkichlar va xotira"
+  },
+  "cpp-3-3": {
+    "title": "Strukturalar, enum class va nomlar fazosi"
+  },
+  "cpp-3-4": {
+    "title": "Klasslar: maʼlumotlar, metodlar, konstruktorlar"
+  },
+  "cpp-3-5": {
+    "title": "Obyektning hayot sikli va RAII"
+  },
+  "cpp-3-6": {
+    "title": "Operatorlarni qayta yuklash"
+  },
+  "cpp-3-7": {
+    "title": "Vorislik va polimorfizm"
+  },
+  "cpp-4-1": {
+    "title": "Istisnolar va xatolarni qayta ishlash"
+  },
+  "cpp-4-2": {
+    "title": "Konteynerlar: map, set va unordered"
+  },
+  "cpp-4-3": {
+    "title": "Stek, navbat, dek, roʻyxat va uyum (heap)"
+  },
+  "cpp-4-4": {
+    "title": "Iteratorlar va algoritmlar"
+  },
+  "cpp-4-5": {
+    "title": "Lambda-funksiyalar va std::function"
+  },
+  "cpp-4-6": {
+    "title": "Oqimlar, fayllar va formatlash"
+  },
+  "cpp-5-1": {
+    "title": "Funksiya va klass shablonlari"
+  },
+  "cpp-5-2": {
+    "title": "Aqlli koʻrsatkichlar"
+  },
+  "cpp-5-3": {
+    "title": "Koʻchirish: move-semantika"
+  },
+  "cpp-5-4": {
+    "title": "optional, variant, string_view, span"
+  },
+  "cpp-5-5": {
+    "title": "Variativ shablonlar, constexpr va kompilyatsiya vaqtidagi hisoblashlar"
+  },
+  "cpp-5-6": {
+    "title": "Konseptlar va ranges"
+  },
+  "cpp-5-7": {
+    "title": "C++ da patternlar va yaxshi dizayn"
+  },
+  "cpp-6-1": {
+    "title": "Koʻp oqimlilik"
+  },
+  "cpp-6-2": {
+    "title": "Xotira va unumdorlik"
+  },
+  "cpp-6-3": {
+    "title": "Yigʻish: kompilyator, linker, CMake"
+  },
+  "cpp-6-4": {
+    "title": "Nosozliklarni tuzatish, sanitayzerlar va testlar"
+  },
+  "cpp-6-5": {
+    "title": "Korutinlar va zamonaviy C++"
+  },
+  "cpp-7-1": {
+    "title": "C++ da algoritmik masalalar"
+  },
+  "cpp-7-2": {
+    "title": "Yakuniy loyiha: mini-bank va buyruqlar interpretatori"
+  },
+  "cpp-7-3": {
+    "title": "Kasb: suhbat va keyingi yoʻl"
+  },
+  "csharp": {
+    "title": "C#",
+    "description": "C# va .NET boʻyicha noldan professionalgacha toʻliq kurs: asoslar, OYD, kolleksiyalar, LINQ, asinxronlik, ASP.NET Core, Entity Framework va arxitektura."
+  },
+  "cs-1-1": {
+    "title": "C# va .NET bilan tanishuv. Birinchi dastur"
+  },
+  "cs-1-2": {
+    "title": "Oʻzgaruvchilar, kiritish va butun sonlar"
+  },
+  "cs-1-3": {
+    "title": "Maʼlumot turlari: double, decimal, char, bool"
+  },
+  "cs-1-4": {
+    "title": "Satrlar"
+  },
+  "cs-2-1": {
+    "title": "Shartlar: if, else, switch"
+  },
+  "cs-2-2": {
+    "title": "Sikllar"
+  },
+  "cs-2-3": {
+    "title": "Massivlar"
+  },
+  "cs-2-4": {
+    "title": "Metodlar"
+  },
+  "cs-3-1": {
+    "title": "Klasslar va obyektlar"
+  },
+  "cs-3-2": {
+    "title": "Kolleksiyalar: List, Dictionary, HashSet"
+  },
+  "cs-3-3": {
+    "title": "Qiymat va havola turlari. struct, enum, kortejlar"
+  },
+  "cs-3-4": {
+    "title": "null va xavfsizlik"
+  },
+  "cs-3-5": {
+    "title": "Vorislik va polimorfizm"
+  },
+  "cs-3-6": {
+    "title": "Interfeyslar"
+  },
+  "cs-3-7": {
+    "title": "Istisnolar"
+  },
+  "cs-4-1": {
+    "title": "Umumlashmalar (generics)"
+  },
+  "cs-4-2": {
+    "title": "Delegatlar, lambdalar va hodisalar"
+  },
+  "cs-4-3": {
+    "title": "LINQ: tanlash va oʻzgartirish"
+  },
+  "cs-4-4": {
+    "title": "LINQ: guruhlash va birlashtirish"
+  },
+  "cs-4-5": {
+    "title": "record va andozaga moslashtirish"
+  },
+  "cs-4-6": {
+    "title": "Iteratorlar va kengaytma metodlar"
+  },
+  "cs-4-7": {
+    "title": "Fayllar, sanalar va JSON"
+  },
+  "cs-5-1": {
+    "title": "Asinxronlik: async va await"
+  },
+  "cs-5-2": {
+    "title": "Oqimlar va parallellik"
+  },
+  "cs-5-3": {
+    "title": "Xotira va unumdorlik"
+  },
+  "cs-5-4": {
+    "title": "Refleksiya, atributlar va kod generatorlari"
+  },
+  "cs-5-5": {
+    "title": "SOLID va patternlar"
+  },
+  "cs-5-6": {
+    "title": "Bogʻliqliklarni kiritish (DI), sozlamalar va loglar"
+  },
+  "cs-6-1": {
+    "title": "Loyihalar: dotnet CLI, yechimlar (solution) va NuGet"
+  },
+  "cs-6-2": {
+    "title": "Testlash"
+  },
+  "cs-6-3": {
+    "title": "ASP.NET Core: birinchi veb-API"
+  },
+  "cs-6-4": {
+    "title": "ASP.NET Core: avtorizatsiya va ishga tayyorlik"
+  },
+  "cs-6-5": {
+    "title": "Maʼlumotlar bazalari: Entity Framework Core"
+  },
+  "cs-6-6": {
+    "title": ".NET ilovalari arxitekturasi"
+  },
+  "cs-6-7": {
+    "title": "C# qayerda qoʻllanadi: Unity, WPF, MAUI, Blazor"
+  },
+  "cs-7-1": {
+    "title": "C# da algoritmik masalalar"
+  },
+  "cs-7-2": {
+    "title": "Yakuniy loyiha: buyurtmalar tizimi"
+  },
+  "cs-7-3": {
+    "title": ".NET dasturchisi kasbi"
+  },
+  "go": {
+    "title": "Go",
+    "description": "Go boʻyicha noldan professionalgacha toʻliq kurs: asoslar, kesmalar va lugʻatlar, interfeyslar, gorutinlar va kanallar, REST API, maʼlumotlar bazalari va unumdorlik."
+  },
+  "go-1-1": {
+    "title": "Go bilan tanishuv va birinchi dastur"
+  },
+  "go-1-2": {
+    "title": "Oʻzgaruvchilar, sonlar va kiritish"
+  },
+  "go-1-3": {
+    "title": "Maʼlumot turlari va fmt.Printf"
+  },
+  "go-1-4": {
+    "title": "Shartlar: if va switch"
+  },
+  "go-1-5": {
+    "title": "for sikli"
+  },
+  "go-2-1": {
+    "title": "Funksiyalar"
+  },
+  "go-2-2": {
+    "title": "Massivlar va kesmalar"
+  },
+  "go-2-3": {
+    "title": "Satrlar, baytlar va runalar"
+  },
+  "go-2-4": {
+    "title": "map lugʻatlari"
+  },
+  "go-3-1": {
+    "title": "Koʻrsatkichlar va strukturalar"
+  },
+  "go-3-2": {
+    "title": "Metodlar va ichki joylash (embedding)"
+  },
+  "go-3-3": {
+    "title": "Interfeyslar"
+  },
+  "go-3-4": {
+    "title": "Xatolar"
+  },
+  "go-3-5": {
+    "title": "Paketlar, modullar va loyiha tuzilmasi"
+  },
+  "go-3-6": {
+    "title": "Umumlashmalar (generics)"
+  },
+  "go-3-7": {
+    "title": "Saralash, iteratorlar va maʼlumotlar tuzilmalari"
+  },
+  "go-4-1": {
+    "title": "Gorutinlar va WaitGroup"
+  },
+  "go-4-2": {
+    "title": "Kanallar"
+  },
+  "go-4-3": {
+    "title": "select, context va bekor qilish"
+  },
+  "go-4-4": {
+    "title": "Maʼlumotlar poygasi va sync paketi"
+  },
+  "go-4-5": {
+    "title": "Konkurentlik patternlari"
+  },
+  "go-4-6": {
+    "title": "Fayllar, JSON va vaqt"
+  },
+  "go-5-1": {
+    "title": "Testlash"
+  },
+  "go-5-2": {
+    "title": "HTTP-server va REST API"
+  },
+  "go-5-3": {
+    "title": "HTTP-mijoz, taymautlar va ishonchlilik"
+  },
+  "go-5-4": {
+    "title": "Maʼlumotlar bazalari"
+  },
+  "go-5-5": {
+    "title": "Go servisi arxitekturasi"
+  },
+  "go-5-6": {
+    "title": "gRPC, navbatlar va mikroservislar"
+  },
+  "go-6-1": {
+    "title": "Xotira va unumdorlik"
+  },
+  "go-6-2": {
+    "title": "Yigʻish, Docker va CI"
+  },
+  "go-6-3": {
+    "title": "Refleksiya, unsafe va kod generatsiyasi"
+  },
+  "go-7-1": {
+    "title": "Go da algoritmik masalalar"
+  },
+  "go-7-2": {
+    "title": "Yakuniy loyiha: qisqa havolalar servisi"
+  },
+  "go-7-3": {
+    "title": "Go dasturchisi kasbi"
   }
 });

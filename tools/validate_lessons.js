@@ -63,7 +63,13 @@ let errors = 0, checked = 0, lessons = 0;
 const err = (id, msg) => { errors++; console.log(`✗ ${id}: ${msg}`); };
 const isText = (v) => typeof v === "string" || (v && typeof v === "object" && typeof v.ru === "string");
 
+// C++, C# and Go run on the app's own compilers in headless Chromium, all programs together.
+const engine = require("./engine_run.js");
 (async () => {
+const jobs = [], compiled = new Map();
+for (const l of Object.values(ctx.window.LESSONS)) for (const t of l.tasks || [])
+  if (t.check !== false && engine.LANGS.includes(t.lang) && Array.isArray(t.tests)) jobs.push([t, { lang: t.lang, code: t.solution, inputs: t.tests.map((x) => x.input || "") }]);
+if (jobs.length) (await engine.runAll(jobs.map((j) => j[1]))).forEach((r, i) => compiled.set(jobs[i][0], r));
 for (const [id, l] of Object.entries(ctx.window.LESSONS)) {
   lessons++;
   if (!plan[id]) { err(id, "id is not in content/catalog.js"); continue; }
@@ -86,7 +92,7 @@ for (const [id, l] of Object.entries(ctx.window.LESSONS)) {
     const need = lang === "sql" ? ["Таблицы:", "Выходные данные:"] : TC.langs.includes(lang) ? ["Что нужно написать:"] : lang === "html" ? ["Что должно быть на странице:"] : ["Входные данные:", "Выходные данные:"];
     const lacking = need.filter((w) => !qt.includes(w));
     if (lacking.length) err(tag, `statement standard: q must contain ${lacking.map((w) => "«" + w + "»").join(" and ")} (see docs/LESSON_FORMAT.md)`);
-    if (!["python", "javascript", "sql", "html", ...TC.langs].includes(lang)) { err(tag, `auto-check task needs lang python|javascript|sql|html (or check:false), got ${lang}`); continue; }
+    if (!["python", "javascript", "sql", "html", ...engine.LANGS, ...TC.langs].includes(lang)) { err(tag, `auto-check task needs lang python|javascript|sql|html|cpp|csharp|go (or check:false), got ${lang}`); continue; }
     if (!Array.isArray(t.tests) || t.tests.length !== 3) { err(tag, "needs exactly 3 tests"); continue; }
     if (lang === "html") { t.tests.forEach((x, k) => { if (typeof x.check !== "string") err(tag, `test ${k + 1}: html test needs check`); }); continue; }
     if (TC.langs.includes(lang)) {
@@ -99,6 +105,12 @@ for (const [id, l] of Object.entries(ctx.window.LESSONS)) {
     for (const [k, x] of t.tests.entries()) {
       checked++;
       if (typeof x.expected !== "string") { err(tag, `test ${k + 1}: expected must be a string`); continue; }
+      if (compiled.has(t)) {
+        const rs = compiled.get(t), r = rs[k] || rs[rs.length - 1];
+        if (!r.ok) err(tag, `test ${k + 1}: solution failed: ${r.error.slice(0, 300)}`);
+        else if (norm(r.stdout) !== norm(x.expected)) err(tag, `test ${k + 1}: expected ${JSON.stringify(norm(x.expected))}, solution printed ${JSON.stringify(norm(r.stdout))}`);
+        continue;
+      }
       const r = lang === "python" ? runPython(t.solution, x.input) : lang === "sql" ? runSQL(t.solution, x.setup) : await runJS(t.solution, x.input);
       if (!r.ok) { err(tag, `test ${k + 1}: solution crashed: ${(r.err || "").trim().split("\n").pop()}`); continue; }
       if (norm(r.out) !== norm(x.expected)) err(tag, `test ${k + 1}: expected ${JSON.stringify(norm(x.expected))}, solution printed ${JSON.stringify(norm(r.out))}`);

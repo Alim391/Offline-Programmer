@@ -1935,5 +1935,341 @@ addCatalogTranslations("es", {
   },
   "au-4-1": {
     "title": "Proyecto final: informe diario"
+  },
+  "cpp": {
+    "title": "C++",
+    "description": "Curso completo de C++ de cero a profesional: fundamentos, memoria y punteros, clases, STL, plantillas, semántica de movimiento, multihilo y C++23 moderno."
+  },
+  "cpp-1-1": {
+    "title": "Introducción a C++ y primer programa"
+  },
+  "cpp-1-2": {
+    "title": "Variables, números enteros y entrada de datos"
+  },
+  "cpp-1-3": {
+    "title": "Tipos de datos: números decimales, caracteres, bool"
+  },
+  "cpp-1-4": {
+    "title": "Cadenas: std::string"
+  },
+  "cpp-2-1": {
+    "title": "Condicionales: if, else, switch"
+  },
+  "cpp-2-2": {
+    "title": "Bucles: while, for, do-while"
+  },
+  "cpp-2-3": {
+    "title": "Funciones"
+  },
+  "cpp-2-4": {
+    "title": "Arrays y std::vector"
+  },
+  "cpp-3-1": {
+    "title": "Referencias y paso de parámetros"
+  },
+  "cpp-3-2": {
+    "title": "Punteros y memoria"
+  },
+  "cpp-3-3": {
+    "title": "Estructuras, enum class y espacios de nombres"
+  },
+  "cpp-3-4": {
+    "title": "Clases: datos, métodos, constructores"
+  },
+  "cpp-3-5": {
+    "title": "Ciclo de vida del objeto y RAII"
+  },
+  "cpp-3-6": {
+    "title": "Sobrecarga de operadores"
+  },
+  "cpp-3-7": {
+    "title": "Herencia y polimorfismo"
+  },
+  "cpp-4-1": {
+    "title": "Excepciones y manejo de errores"
+  },
+  "cpp-4-2": {
+    "title": "Contenedores: map, set y unordered"
+  },
+  "cpp-4-3": {
+    "title": "Pila, cola, deque, lista y montículo"
+  },
+  "cpp-4-4": {
+    "title": "Iteradores y algoritmos"
+  },
+  "cpp-4-5": {
+    "title": "Funciones lambda y std::function"
+  },
+  "cpp-4-6": {
+    "title": "Flujos, archivos y formato"
+  },
+  "cpp-5-1": {
+    "title": "Plantillas de funciones y clases"
+  },
+  "cpp-5-2": {
+    "title": "Punteros inteligentes"
+  },
+  "cpp-5-3": {
+    "title": "Semántica de movimiento (move)"
+  },
+  "cpp-5-4": {
+    "title": "optional, variant, string_view, span"
+  },
+  "cpp-5-5": {
+    "title": "Plantillas variádicas, constexpr y cálculo en tiempo de compilación"
+  },
+  "cpp-5-6": {
+    "title": "Conceptos y ranges"
+  },
+  "cpp-5-7": {
+    "title": "Patrones y buen diseño en C++"
+  },
+  "cpp-6-1": {
+    "title": "Multihilo"
+  },
+  "cpp-6-2": {
+    "title": "Memoria y rendimiento"
+  },
+  "cpp-6-3": {
+    "title": "Compilación: compilador, enlazador, CMake"
+  },
+  "cpp-6-4": {
+    "title": "Depuración, sanitizers y pruebas"
+  },
+  "cpp-6-5": {
+    "title": "Corrutinas y C++ moderno"
+  },
+  "cpp-7-1": {
+    "title": "Problemas de algoritmos en C++"
+  },
+  "cpp-7-2": {
+    "title": "Proyecto final: minibanco e intérprete de comandos"
+  },
+  "cpp-7-3": {
+    "title": "La profesión: entrevista y próximos pasos"
+  },
+  "csharp": {
+    "title": "C#",
+    "description": "Curso completo de C# y .NET de cero a profesional: fundamentos, POO, colecciones, LINQ, asincronía, ASP.NET Core, Entity Framework y arquitectura."
+  },
+  "cs-1-1": {
+    "title": "Introducción a C# y .NET. Primer programa"
+  },
+  "cs-1-2": {
+    "title": "Variables, entrada de datos y números enteros"
+  },
+  "cs-1-3": {
+    "title": "Tipos de datos: double, decimal, char, bool"
+  },
+  "cs-1-4": {
+    "title": "Cadenas"
+  },
+  "cs-2-1": {
+    "title": "Condicionales: if, else, switch"
+  },
+  "cs-2-2": {
+    "title": "Bucles"
+  },
+  "cs-2-3": {
+    "title": "Arrays"
+  },
+  "cs-2-4": {
+    "title": "Métodos"
+  },
+  "cs-3-1": {
+    "title": "Clases y objetos"
+  },
+  "cs-3-2": {
+    "title": "Colecciones: List, Dictionary, HashSet"
+  },
+  "cs-3-3": {
+    "title": "Tipos de valor y de referencia. struct, enum, tuplas"
+  },
+  "cs-3-4": {
+    "title": "null y seguridad"
+  },
+  "cs-3-5": {
+    "title": "Herencia y polimorfismo"
+  },
+  "cs-3-6": {
+    "title": "Interfaces"
+  },
+  "cs-3-7": {
+    "title": "Excepciones"
+  },
+  "cs-4-1": {
+    "title": "Genéricos (generics)"
+  },
+  "cs-4-2": {
+    "title": "Delegados, lambdas y eventos"
+  },
+  "cs-4-3": {
+    "title": "LINQ: selección y transformación"
+  },
+  "cs-4-4": {
+    "title": "LINQ: agrupación y unión"
+  },
+  "cs-4-5": {
+    "title": "record y coincidencia de patrones"
+  },
+  "cs-4-6": {
+    "title": "Iteradores y métodos de extensión"
+  },
+  "cs-4-7": {
+    "title": "Archivos, fechas y JSON"
+  },
+  "cs-5-1": {
+    "title": "Asincronía: async y await"
+  },
+  "cs-5-2": {
+    "title": "Hilos y paralelismo"
+  },
+  "cs-5-3": {
+    "title": "Memoria y rendimiento"
+  },
+  "cs-5-4": {
+    "title": "Reflexión, atributos y generadores de código"
+  },
+  "cs-5-5": {
+    "title": "SOLID y patrones"
+  },
+  "cs-5-6": {
+    "title": "Inyección de dependencias, configuración y logs"
+  },
+  "cs-6-1": {
+    "title": "Proyectos: dotnet CLI, soluciones y NuGet"
+  },
+  "cs-6-2": {
+    "title": "Pruebas"
+  },
+  "cs-6-3": {
+    "title": "ASP.NET Core: primera API web"
+  },
+  "cs-6-4": {
+    "title": "ASP.NET Core: autorización y preparación para producción"
+  },
+  "cs-6-5": {
+    "title": "Bases de datos: Entity Framework Core"
+  },
+  "cs-6-6": {
+    "title": "Arquitectura de aplicaciones .NET"
+  },
+  "cs-6-7": {
+    "title": "Dónde aplicar C#: Unity, WPF, MAUI, Blazor"
+  },
+  "cs-7-1": {
+    "title": "Problemas de algoritmos en C#"
+  },
+  "cs-7-2": {
+    "title": "Proyecto final: sistema de pedidos"
+  },
+  "cs-7-3": {
+    "title": "La profesión de desarrollador .NET"
+  },
+  "go": {
+    "title": "Go",
+    "description": "Curso completo de Go de cero a profesional: fundamentos, slices y maps, interfaces, gorrutinas y canales, REST API, bases de datos y rendimiento."
+  },
+  "go-1-1": {
+    "title": "Introducción a Go y primer programa"
+  },
+  "go-1-2": {
+    "title": "Variables, números y entrada de datos"
+  },
+  "go-1-3": {
+    "title": "Tipos de datos y fmt.Printf"
+  },
+  "go-1-4": {
+    "title": "Condicionales: if y switch"
+  },
+  "go-1-5": {
+    "title": "El bucle for"
+  },
+  "go-2-1": {
+    "title": "Funciones"
+  },
+  "go-2-2": {
+    "title": "Arrays y slices"
+  },
+  "go-2-3": {
+    "title": "Cadenas, bytes y runas"
+  },
+  "go-2-4": {
+    "title": "Diccionarios map"
+  },
+  "go-3-1": {
+    "title": "Punteros y estructuras"
+  },
+  "go-3-2": {
+    "title": "Métodos y embebido (embedding)"
+  },
+  "go-3-3": {
+    "title": "Interfaces"
+  },
+  "go-3-4": {
+    "title": "Errores"
+  },
+  "go-3-5": {
+    "title": "Paquetes, módulos y estructura del proyecto"
+  },
+  "go-3-6": {
+    "title": "Genéricos (generics)"
+  },
+  "go-3-7": {
+    "title": "Ordenación, iteradores y estructuras de datos"
+  },
+  "go-4-1": {
+    "title": "Gorrutinas y WaitGroup"
+  },
+  "go-4-2": {
+    "title": "Canales"
+  },
+  "go-4-3": {
+    "title": "select, context y cancelación"
+  },
+  "go-4-4": {
+    "title": "Condiciones de carrera y el paquete sync"
+  },
+  "go-4-5": {
+    "title": "Patrones de concurrencia"
+  },
+  "go-4-6": {
+    "title": "Archivos, JSON y tiempo"
+  },
+  "go-5-1": {
+    "title": "Pruebas"
+  },
+  "go-5-2": {
+    "title": "Servidor HTTP y REST API"
+  },
+  "go-5-3": {
+    "title": "Cliente HTTP, timeouts y fiabilidad"
+  },
+  "go-5-4": {
+    "title": "Bases de datos"
+  },
+  "go-5-5": {
+    "title": "Arquitectura de un servicio en Go"
+  },
+  "go-5-6": {
+    "title": "gRPC, colas y microservicios"
+  },
+  "go-6-1": {
+    "title": "Memoria y rendimiento"
+  },
+  "go-6-2": {
+    "title": "Compilación, Docker y CI"
+  },
+  "go-6-3": {
+    "title": "Reflexión, unsafe y generación de código"
+  },
+  "go-7-1": {
+    "title": "Problemas de algoritmos en Go"
+  },
+  "go-7-2": {
+    "title": "Proyecto final: servicio de enlaces cortos"
+  },
+  "go-7-3": {
+    "title": "La profesión de desarrollador Go"
   }
 });

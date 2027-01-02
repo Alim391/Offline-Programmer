@@ -151,6 +151,9 @@
     bash: "docker|run|pull|ps|exec|logs|stop|start|rm|rmi|images|pip|install|python|fastapi|dev|psql|system|prune|compose|build|push|network|volume|inspect|stats|cp|buildx|swarm|service|stack|kubectl|sudo|curl|cd|mkdir|cat|echo",
     dockerfile: "FROM|AS|RUN|CMD|LABEL|EXPOSE|ENV|ADD|COPY|ENTRYPOINT|VOLUME|USER|WORKDIR|ARG|ONBUILD|STOPSIGNAL|HEALTHCHECK|SHELL",
     yaml: "true|false|null|services|image|build|ports|volumes|networks|environment|env_file|depends_on|command|healthcheck|restart|deploy|profiles|secrets|configs|name|apiVersion|kind|metadata|spec|on|jobs|steps|uses|with",
+    cpp: "alignas|alignof|auto|bool|break|case|catch|char|class|concept|const|consteval|constexpr|continue|co_await|co_return|co_yield|default|delete|do|double|else|enum|explicit|export|false|final|float|for|friend|if|import|inline|int|long|module|mutable|namespace|new|noexcept|nullptr|operator|override|private|protected|public|requires|return|short|signed|sizeof|static|static_assert|static_cast|dynamic_cast|struct|switch|template|this|throw|true|try|typename|unsigned|using|virtual|void|while|#include|#pragma|#define|#ifndef|#ifdef|#endif",
+    csharp: "abstract|as|async|await|base|bool|break|byte|case|catch|char|class|const|continue|decimal|default|delegate|do|double|else|enum|event|explicit|extension|false|finally|float|for|foreach|get|if|implicit|in|init|int|interface|internal|is|lock|long|namespace|new|not|null|object|operator|out|override|params|partial|private|protected|public|readonly|record|ref|required|return|sealed|set|static|string|struct|switch|this|throw|true|try|typeof|using|value|var|virtual|void|when|where|while|with|yield",
+    go: "any|bool|break|byte|case|chan|const|continue|default|defer|else|error|fallthrough|false|float64|for|func|go|if|import|int|int64|interface|iota|make|map|nil|package|range|return|rune|select|string|struct|switch|true|type|uint8|var|append|len|cap|new|copy|close|delete|panic|recover",
     html: ""
   };
   function highlight(root) {
@@ -167,8 +170,8 @@
         return;
       }
       if (!KW[key]) return;
-      const comment = key === "sql" ? "--[^\\n]*" : (key === "javascript" ? "\\/\\/[^\\n]*" : "#[^\\n]*");
-      re = new RegExp(`(${comment})|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*'|\`[^\`]*\`)|(\\b\\d+(?:\\.\\d+)?\\b)|(\\b(?:${KW[key]})\\b)`, key === "sql" ? "gi" : "g");
+      const comment = key === "sql" ? "--[^\\n]*" : (["javascript", "cpp", "csharp", "go"].includes(key) ? "\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/" : "#[^\\n]*");
+      re = new RegExp(`(${comment})|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*'|\`[^\`]*\`)|(\\b\\d+(?:\\.\\d+)?\\b)|((?:\\b|(?=#))(?:${KW[key]})\\b)`, key === "sql" ? "gi" : "g");
       code.innerHTML = tokenize(src, re, ["tok-c", "tok-s", "tok-n", "tok-k"], esc);
     });
   }

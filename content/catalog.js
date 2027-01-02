@@ -1823,6 +1823,1637 @@ window.CATALOG = [
   ]
  },
  {
+  "id": "csharp",
+  "title": "C#",
+  "icon": "C#",
+  "color": "#b388ff",
+  "description": "Полный курс C# и .NET с нуля до профессионала: основы, ООП, коллекции, LINQ, асинхронность, ASP.NET Core, Entity Framework и архитектура.",
+  "plan": [
+   {
+    "id": "cs-1-1",
+    "title": "Знакомство с C# и .NET. Первая программа",
+    "section": "1-1",
+    "level": "beginner",
+    "topics": [
+     "Что такое C# и .NET",
+     "Где применяют C#",
+     "`Console.WriteLine` и `Console.Write`",
+     "Как программа запускается",
+     "Операторы верхнего уровня",
+     "Комментарии",
+     "Ошибки компиляции"
+    ]
+   },
+   {
+    "id": "cs-1-2",
+    "title": "Переменные, ввод и целые числа",
+    "section": "1-2",
+    "level": "beginner",
+    "topics": [
+     "Переменная и тип",
+     "`int` и арифметика",
+     "Деление и остаток",
+     "`Console.ReadLine` и `int.Parse`",
+     "Интерполяция строк",
+     "`+=`, `++`",
+     "`var`"
+    ]
+   },
+   {
+    "id": "cs-1-3",
+    "title": "Типы данных: double, decimal, char, bool",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
+     "`double` и `decimal`",
+     "`long` и переполнение",
+     "`char`",
+     "`bool`",
+     "Преобразование типов",
+     "`const`",
+     "Форматирование чисел `:F2`",
+     "Класс `Math`"
+    ]
+   },
+   {
+    "id": "cs-1-4",
+    "title": "Строки",
+    "section": "1-4",
+    "level": "beginner",
+    "topics": [
+     "Соединение и длина",
+     "Символы по индексу",
+     "`Substring`, `IndexOf`, `Replace`",
+     "`ToUpper`, `Trim`",
+     "`Split` и `string.Join`",
+     "Неизменяемость и `StringBuilder`",
+     "Специальные и «сырые» строки"
+    ]
+   },
+   {
+    "id": "cs-2-1",
+    "title": "Условия: if, else, switch",
+    "section": "2-1",
+    "level": "beginner",
+    "topics": [
+     "Сравнения",
+     "`if`, `else if`, `else`",
+     "`&&`, `||`, `!`",
+     "Тернарная операция",
+     "Оператор `switch`",
+     "Выражение `switch`",
+     "Область видимости"
+    ]
+   },
+   {
+    "id": "cs-2-2",
+    "title": "Циклы",
+    "section": "2-2",
+    "level": "beginner",
+    "topics": [
+     "`while`",
+     "`for`",
+     "`do-while`",
+     "`break` и `continue`",
+     "Вложенные циклы",
+     "Накопитель и счётчик",
+     "Чтение до конца ввода"
+    ]
+   },
+   {
+    "id": "cs-2-3",
+    "title": "Массивы",
+    "section": "2-3",
+    "level": "beginner",
+    "topics": [
+     "Создание массива",
+     "Индексы и длина",
+     "`foreach`",
+     "Индексы с конца и диапазоны",
+     "`Array.Sort`, `Array.IndexOf`",
+     "Двумерные и ступенчатые массивы",
+     "Выход за границы"
+    ]
+   },
+   {
+    "id": "cs-2-4",
+    "title": "Методы",
+    "section": "2-4",
+    "level": "beginner",
+    "topics": [
+     "Объявление и вызов",
+     "Параметры и `return`",
+     "Значения по умолчанию и именованные аргументы",
+     "Перегрузка",
+     "`ref` и `out`",
+     "`params`",
+     "Рекурсия",
+     "`int.TryParse`"
+    ]
+   },
+   {
+    "id": "cs-3-1",
+    "title": "Классы и объекты",
+    "section": "3-1",
+    "level": "intermediate",
+    "topics": [
+     "Класс и объект",
+     "Поля и методы",
+     "Конструктор",
+     "Свойства",
+     "`private` и `public`",
+     "`this`",
+     "`static`"
+    ]
+   },
+   {
+    "id": "cs-3-2",
+    "title": "Коллекции: List, Dictionary, HashSet",
+    "section": "3-2",
+    "level": "intermediate",
+    "topics": [
+     "`List<T>`",
+     "`Dictionary<TKey, TValue>`",
+     "`HashSet<T>`",
+     "Подсчёт частоты",
+     "Выражения коллекций",
+     "Какую коллекцию выбрать"
+    ]
+   },
+   {
+    "id": "cs-3-3",
+    "title": "Значимые и ссылочные типы. struct, enum, кортежи",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
+     "Стек и куча",
+     "Значение и ссылка",
+     "`struct`",
+     "`enum`",
+     "Кортежи",
+     "Сравнение объектов",
+     "Упаковка"
+    ]
+   },
+   {
+    "id": "cs-3-4",
+    "title": "null и безопасность",
+    "section": "3-4",
+    "level": "intermediate",
+    "topics": [
+     "`null` и `NullReferenceException`",
+     "`int?`",
+     "`string?` и предупреждения",
+     "`?.`, `??`, `??=`",
+     "Проверка аргументов",
+     "`required` и `init`"
+    ]
+   },
+   {
+    "id": "cs-3-5",
+    "title": "Наследование и полиморфизм",
+    "section": "3-5",
+    "level": "intermediate",
+    "topics": [
+     "Наследование",
+     "`base`",
+     "`virtual` и `override`",
+     "`abstract`",
+     "`sealed`",
+     "Приведение `is` и `as`",
+     "`object` и `ToString`"
+    ]
+   },
+   {
+    "id": "cs-3-6",
+    "title": "Интерфейсы",
+    "section": "3-6",
+    "level": "intermediate",
+    "topics": [
+     "Интерфейс",
+     "Несколько интерфейсов",
+     "`IComparable<T>` и `IComparer<T>`",
+     "`IEnumerable<T>`",
+     "Реализация по умолчанию",
+     "Композиция",
+     "Зависимость от интерфейса"
+    ]
+   },
+   {
+    "id": "cs-3-7",
+    "title": "Исключения",
+    "section": "3-7",
+    "level": "intermediate",
+    "topics": [
+     "`try`, `catch`, `finally`",
+     "`throw`",
+     "Типы исключений",
+     "Фильтры `when`",
+     "Свои исключения",
+     "`using` и `IDisposable`",
+     "Когда не нужны исключения"
+    ]
+   },
+   {
+    "id": "cs-4-1",
+    "title": "Обобщения (generics)",
+    "section": "4-1",
+    "level": "intermediate",
+    "topics": [
+     "Обобщённый метод",
+     "Обобщённый класс",
+     "Ограничения `where`",
+     "`default`",
+     "Ковариантность",
+     "Обобщённая математика"
+    ]
+   },
+   {
+    "id": "cs-4-2",
+    "title": "Делегаты, лямбды и события",
+    "section": "4-2",
+    "level": "intermediate",
+    "topics": [
+     "Делегат",
+     "`Func` и `Action`",
+     "Лямбда-выражения",
+     "Замыкания",
+     "События `event`",
+     "`EventHandler`"
+    ]
+   },
+   {
+    "id": "cs-4-3",
+    "title": "LINQ: выборка и преобразование",
+    "section": "4-3",
+    "level": "intermediate",
+    "topics": [
+     "`Where` и `Select`",
+     "`OrderBy` и `ThenBy`",
+     "`First`, `Any`, `All`",
+     "`Count`, `Sum`, `Average`, `Max`",
+     "Отложенное выполнение",
+     "`ToList`",
+     "Синтаксис запросов"
+    ]
+   },
+   {
+    "id": "cs-4-4",
+    "title": "LINQ: группировка и соединение",
+    "section": "4-4",
+    "level": "intermediate",
+    "topics": [
+     "`GroupBy`",
+     "`Join`",
+     "`SelectMany`",
+     "`Distinct` и `DistinctBy`",
+     "`Aggregate`",
+     "`Zip`, `Chunk`",
+     "`ToDictionary`",
+     "Производительность LINQ"
+    ]
+   },
+   {
+    "id": "cs-4-5",
+    "title": "record и сопоставление с образцом",
+    "section": "4-5",
+    "level": "intermediate",
+    "topics": [
+     "`record`",
+     "`with`",
+     "Сравнение по значению",
+     "Образцы типов и свойств",
+     "Образцы списков",
+     "Реляционные образцы",
+     "Деконструкция"
+    ]
+   },
+   {
+    "id": "cs-4-6",
+    "title": "Итераторы и методы расширения",
+    "section": "4-6",
+    "level": "intermediate",
+    "topics": [
+     "`yield return`",
+     "Ленивые последовательности",
+     "Бесконечные последовательности",
+     "Методы расширения",
+     "Члены-расширения C# 14",
+     "Индексаторы",
+     "Перегрузка операторов"
+    ]
+   },
+   {
+    "id": "cs-4-7",
+    "title": "Файлы, даты и JSON",
+    "section": "4-7",
+    "level": "intermediate",
+    "topics": [
+     "`File` и `Path`",
+     "`StreamReader` и `StreamWriter`",
+     "`DateTime`, `DateOnly`, `TimeSpan`",
+     "Форматы и культура",
+     "`JsonSerializer`",
+     "Атрибуты JSON",
+     "Кодировки"
+    ]
+   },
+   {
+    "id": "cs-5-1",
+    "title": "Асинхронность: async и await",
+    "section": "5-1",
+    "level": "advanced",
+    "topics": [
+     "Зачем нужна асинхронность",
+     "`Task` и `await`",
+     "`Task.WhenAll` и `Task.WhenAny`",
+     "Отмена `CancellationToken`",
+     "Исключения в задачах",
+     "`IAsyncEnumerable`",
+     "Ошибки: `async void`, `.Result`"
+    ]
+   },
+   {
+    "id": "cs-5-2",
+    "title": "Потоки и параллельность",
+    "section": "5-2",
+    "level": "advanced",
+    "topics": [
+     "`Thread` и пул потоков",
+     "Гонка данных и `lock`",
+     "`Interlocked`",
+     "`SemaphoreSlim`",
+     "`ConcurrentDictionary`",
+     "`Parallel.ForEachAsync`",
+     "`Channel<T>`",
+     "Взаимная блокировка"
+    ]
+   },
+   {
+    "id": "cs-5-3",
+    "title": "Память и производительность",
+    "section": "5-3",
+    "level": "advanced",
+    "topics": [
+     "Сборщик мусора и поколения",
+     "`IDisposable` и финализаторы",
+     "`Span<T>` и `Memory<T>`",
+     "`ArrayPool<T>`",
+     "`ref struct`",
+     "BenchmarkDotNet",
+     "Лишние выделения памяти"
+    ]
+   },
+   {
+    "id": "cs-5-4",
+    "title": "Рефлексия, атрибуты и генераторы кода",
+    "section": "5-4",
+    "level": "advanced",
+    "topics": [
+     "`Type` и `typeof`",
+     "Свойства через рефлексию",
+     "Свои атрибуты",
+     "`dynamic`",
+     "Генераторы исходного кода",
+     "Native AOT"
+    ]
+   },
+   {
+    "id": "cs-5-5",
+    "title": "SOLID и паттерны",
+    "section": "5-5",
+    "level": "advanced",
+    "topics": [
+     "Принципы SOLID",
+     "Strategy",
+     "Factory",
+     "Decorator",
+     "Observer",
+     "Builder",
+     "Repository"
+    ]
+   },
+   {
+    "id": "cs-5-6",
+    "title": "Внедрение зависимостей, настройки и журнал",
+    "section": "5-6",
+    "level": "advanced",
+    "topics": [
+     "Внедрение через конструктор",
+     "Контейнер `ServiceCollection`",
+     "Время жизни: Singleton, Scoped, Transient",
+     "`IConfiguration` и `IOptions`",
+     "`ILogger`",
+     "Generic Host"
+    ]
+   },
+   {
+    "id": "cs-6-1",
+    "title": "Проекты: dotnet CLI, решения и NuGet",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
+     "`dotnet new`, `build`, `run`",
+     "Файл `.csproj`",
+     "Решение и несколько проектов",
+     "NuGet",
+     "`dotnet publish`",
+     "`.editorconfig` и анализаторы",
+     "Запуск одного файла"
+    ]
+   },
+   {
+    "id": "cs-6-2",
+    "title": "Тестирование",
+    "section": "6-2",
+    "level": "advanced",
+    "topics": [
+     "xUnit: `Fact` и `Theory`",
+     "Arrange, Act, Assert",
+     "Проверка исключений",
+     "Заглушки и Moq",
+     "Покрытие",
+     "Интеграционные тесты"
+    ]
+   },
+   {
+    "id": "cs-6-3",
+    "title": "ASP.NET Core: первый веб-API",
+    "section": "6-3",
+    "level": "advanced",
+    "topics": [
+     "Minimal API",
+     "Маршруты и параметры",
+     "Тело запроса и JSON",
+     "Коды ответов",
+     "Middleware",
+     "Проверка данных",
+     "Контроллеры",
+     "OpenAPI"
+    ]
+   },
+   {
+    "id": "cs-6-4",
+    "title": "ASP.NET Core: авторизация и готовность к работе",
+    "section": "6-4",
+    "level": "advanced",
+    "topics": [
+     "JWT",
+     "Роли и политики",
+     "CORS",
+     "Кэширование",
+     "Ограничение запросов",
+     "Фоновые службы",
+     "Health checks",
+     "Docker"
+    ]
+   },
+   {
+    "id": "cs-6-5",
+    "title": "Базы данных: Entity Framework Core",
+    "section": "6-5",
+    "level": "advanced",
+    "topics": [
+     "`DbContext` и `DbSet`",
+     "Миграции",
+     "Запросы LINQ в SQL",
+     "Связи",
+     "`Include` и проблема N+1",
+     "Транзакции",
+     "Dapper и ADO.NET",
+     "SQL-инъекции"
+    ]
+   },
+   {
+    "id": "cs-6-6",
+    "title": "Архитектура приложений .NET",
+    "section": "6-6",
+    "level": "advanced",
+    "topics": [
+     "Слои",
+     "Чистая архитектура",
+     "DTO и отображение",
+     "CQRS и медиатор",
+     "Результат вместо исключений",
+     "Модульный монолит и микросервисы"
+    ]
+   },
+   {
+    "id": "cs-6-7",
+    "title": "Куда применить C#: Unity, WPF, MAUI, Blazor",
+    "section": "6-7",
+    "level": "advanced",
+    "topics": [
+     "Unity и игровой цикл",
+     "`Update` и `deltaTime`",
+     "WPF и MVVM",
+     ".NET MAUI",
+     "Blazor",
+     "Консольные утилиты"
+    ]
+   },
+   {
+    "id": "cs-7-1",
+    "title": "Алгоритмические задачи на C#",
+    "section": "7-1",
+    "level": "advanced",
+    "topics": [
+     "`Stack<T>` и `Queue<T>`",
+     "`PriorityQueue`",
+     "Два указателя",
+     "Бинарный поиск",
+     "Обход графа",
+     "Динамическое программирование",
+     "Быстрый ввод"
+    ]
+   },
+   {
+    "id": "cs-7-2",
+    "title": "Итоговый проект: система заказов",
+    "section": "7-2",
+    "level": "advanced",
+    "topics": [
+     "Постановка задачи",
+     "Модель предметной области",
+     "Разбор команд",
+     "Бизнес-правила и ошибки",
+     "Отчёты через LINQ",
+     "Тесты и развитие"
+    ]
+   },
+   {
+    "id": "cs-7-3",
+    "title": "Профессия .NET-разработчика",
+    "section": "7-3",
+    "level": "advanced",
+    "topics": [
+     "Частые вопросы собеседования",
+     "Ловушки языка",
+     "Чтение чужого кода",
+     "Code review",
+     "Чек-лист готового сервиса",
+     "План развития"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "go",
+  "title": "Go",
+  "icon": "Go",
+  "color": "#5ce1e6",
+  "description": "Полный курс Go с нуля до профессионала: основы, срезы и словари, интерфейсы, горутины и каналы, REST API, базы данных и производительность.",
+  "plan": [
+   {
+    "id": "go-1-1",
+    "title": "Знакомство с Go и первая программа",
+    "section": "1-1",
+    "level": "beginner",
+    "topics": [
+     "Что такое Go и где он нужен",
+     "`package main` и `import`",
+     "Функция `main`",
+     "`fmt.Println` и `fmt.Print`",
+     "`go run` и `go build`",
+     "Комментарии и `gofmt`",
+     "Ошибки компиляции"
+    ]
+   },
+   {
+    "id": "go-1-2",
+    "title": "Переменные, числа и ввод",
+    "section": "1-2",
+    "level": "beginner",
+    "topics": [
+     "`var` и `:=`",
+     "`int` и арифметика",
+     "Деление и остаток",
+     "`fmt.Scan`",
+     "`+=`, `++`",
+     "Нулевые значения",
+     "Неиспользуемая переменная"
+    ]
+   },
+   {
+    "id": "go-1-3",
+    "title": "Типы данных и fmt.Printf",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
+     "`float64`",
+     "`bool`",
+     "Преобразование типов",
+     "Размеры целых и переполнение",
+     "`const` и `iota`",
+     "`fmt.Printf` и глаголы",
+     "Пакет `math`"
+    ]
+   },
+   {
+    "id": "go-1-4",
+    "title": "Условия: if и switch",
+    "section": "1-4",
+    "level": "beginner",
+    "topics": [
+     "Сравнения",
+     "`if`, `else if`, `else`",
+     "`&&`, `||`, `!`",
+     "`if` с коротким объявлением",
+     "`switch`",
+     "`switch` без условия",
+     "Область видимости"
+    ]
+   },
+   {
+    "id": "go-1-5",
+    "title": "Цикл for",
+    "section": "1-5",
+    "level": "beginner",
+    "topics": [
+     "Классический `for`",
+     "`for` как `while`",
+     "`for i := range n`",
+     "`break`, `continue` и метки",
+     "Вложенные циклы",
+     "Накопитель и счётчик",
+     "Чтение до конца ввода"
+    ]
+   },
+   {
+    "id": "go-2-1",
+    "title": "Функции",
+    "section": "2-1",
+    "level": "beginner",
+    "topics": [
+     "Объявление и вызов",
+     "Несколько результатов",
+     "Именованные результаты",
+     "Переменное число аргументов",
+     "Функция как значение",
+     "Замыкания",
+     "Рекурсия",
+     "`defer`"
+    ]
+   },
+   {
+    "id": "go-2-2",
+    "title": "Массивы и срезы",
+    "section": "2-2",
+    "level": "beginner",
+    "topics": [
+     "Массив",
+     "Срез",
+     "`append`",
+     "`len` и `cap`",
+     "Срез среза",
+     "`copy` и общая память",
+     "`range`",
+     "Двумерные срезы",
+     "Пакет `slices`"
+    ]
+   },
+   {
+    "id": "go-2-3",
+    "title": "Строки, байты и руны",
+    "section": "2-3",
+    "level": "beginner",
+    "topics": [
+     "Строка и байты",
+     "`rune` и Unicode",
+     "Пакет `strings`",
+     "`strings.Builder`",
+     "`strconv`",
+     "`bufio.Scanner` и строки ввода",
+     "`[]byte` и `[]rune`"
+    ]
+   },
+   {
+    "id": "go-2-4",
+    "title": "Словари map",
+    "section": "2-4",
+    "level": "beginner",
+    "topics": [
+     "Создание и запись",
+     "Проверка наличия",
+     "`delete`",
+     "Порядок обхода",
+     "Подсчёт частоты",
+     "Множество через `map`",
+     "Пакет `maps`",
+     "Запись в `nil` map"
+    ]
+   },
+   {
+    "id": "go-3-1",
+    "title": "Указатели и структуры",
+    "section": "3-1",
+    "level": "intermediate",
+    "topics": [
+     "Указатель",
+     "`&` и `*`",
+     "`nil`",
+     "Структура",
+     "Указатель на структуру",
+     "Вложенные структуры",
+     "Сравнение структур"
+    ]
+   },
+   {
+    "id": "go-3-2",
+    "title": "Методы и встраивание",
+    "section": "3-2",
+    "level": "intermediate",
+    "topics": [
+     "Метод",
+     "Получатель-значение и получатель-указатель",
+     "Конструктор `New...`",
+     "Свой тип",
+     "Встраивание",
+     "`String()`"
+    ]
+   },
+   {
+    "id": "go-3-3",
+    "title": "Интерфейсы",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
+     "Интерфейс",
+     "Неявная реализация",
+     "`any`",
+     "Утверждение типа",
+     "`switch` по типу",
+     "`nil` в интерфейсе",
+     "Маленькие интерфейсы",
+     "`io.Reader` и `io.Writer`"
+    ]
+   },
+   {
+    "id": "go-3-4",
+    "title": "Ошибки",
+    "section": "3-4",
+    "level": "intermediate",
+    "topics": [
+     "`error` и `if err != nil`",
+     "`errors.New` и `fmt.Errorf`",
+     "Обёртка `%w`",
+     "`errors.Is` и `errors.As`",
+     "Свой тип ошибки",
+     "`panic` и `recover`",
+     "Когда паниковать"
+    ]
+   },
+   {
+    "id": "go-3-5",
+    "title": "Пакеты, модули и структура проекта",
+    "section": "3-5",
+    "level": "intermediate",
+    "topics": [
+     "Пакет и папка",
+     "Экспорт с большой буквы",
+     "`go.mod` и `go get`",
+     "`internal`",
+     "`init`",
+     "Структура проекта",
+     "Версии модулей"
+    ]
+   },
+   {
+    "id": "go-3-6",
+    "title": "Обобщения (generics)",
+    "section": "3-6",
+    "level": "intermediate",
+    "topics": [
+     "Параметры типа",
+     "Ограничения",
+     "`comparable` и `cmp.Ordered`",
+     "Обобщённые структуры",
+     "`Map`, `Filter`, `Reduce`",
+     "Когда не нужны"
+    ]
+   },
+   {
+    "id": "go-3-7",
+    "title": "Сортировка, итераторы и структуры данных",
+    "section": "3-7",
+    "level": "intermediate",
+    "topics": [
+     "`slices.SortFunc`",
+     "`sort.Slice`",
+     "`slices.BinarySearch`",
+     "Итераторы `iter.Seq`",
+     "`container/heap`",
+     "`container/list`",
+     "Стек и очередь на срезах"
+    ]
+   },
+   {
+    "id": "go-4-1",
+    "title": "Горутины и WaitGroup",
+    "section": "4-1",
+    "level": "intermediate",
+    "topics": [
+     "Горутина",
+     "Планировщик",
+     "`sync.WaitGroup`",
+     "Конкурентность и параллельность",
+     "Горутины и замыкания",
+     "Утечка горутин"
+    ]
+   },
+   {
+    "id": "go-4-2",
+    "title": "Каналы",
+    "section": "4-2",
+    "level": "intermediate",
+    "topics": [
+     "Создание канала",
+     "Отправка и получение",
+     "Буфер",
+     "`close` и `range`",
+     "Направление канала",
+     "Взаимная блокировка",
+     "Сигнальный канал"
+    ]
+   },
+   {
+    "id": "go-4-3",
+    "title": "select, context и отмена",
+    "section": "4-3",
+    "level": "intermediate",
+    "topics": [
+     "`select`",
+     "Таймаут и `time.After`",
+     "`default`",
+     "`context.Context`",
+     "`WithCancel` и `WithTimeout`",
+     "Тикер"
+    ]
+   },
+   {
+    "id": "go-4-4",
+    "title": "Гонки данных и пакет sync",
+    "section": "4-4",
+    "level": "intermediate",
+    "topics": [
+     "Гонка данных",
+     "`sync.Mutex`",
+     "`sync.RWMutex`",
+     "`sync/atomic`",
+     "`sync.Once`",
+     "`sync.Pool`",
+     "Детектор гонок"
+    ]
+   },
+   {
+    "id": "go-4-5",
+    "title": "Паттерны конкурентности",
+    "section": "4-5",
+    "level": "intermediate",
+    "topics": [
+     "Пул воркеров",
+     "Конвейер",
+     "Fan-out и fan-in",
+     "Семафор",
+     "`errgroup`",
+     "Ограничение частоты",
+     "Корректное завершение"
+    ]
+   },
+   {
+    "id": "go-4-6",
+    "title": "Файлы, JSON и время",
+    "section": "4-6",
+    "level": "intermediate",
+    "topics": [
+     "`os.ReadFile` и `os.WriteFile`",
+     "`bufio` и большие файлы",
+     "`encoding/json`",
+     "Теги структур",
+     "Пакет `time`",
+     "Формат даты Go",
+     "`flag` и аргументы",
+     "`encoding/csv`"
+    ]
+   },
+   {
+    "id": "go-5-1",
+    "title": "Тестирование",
+    "section": "5-1",
+    "level": "advanced",
+    "topics": [
+     "`go test`",
+     "Табличные тесты",
+     "Подтесты",
+     "Покрытие",
+     "Заглушки через интерфейсы",
+     "Бенчмарки",
+     "Фаззинг"
+    ]
+   },
+   {
+    "id": "go-5-2",
+    "title": "HTTP-сервер и REST API",
+    "section": "5-2",
+    "level": "advanced",
+    "topics": [
+     "`net/http`",
+     "Маршруты `ServeMux`",
+     "JSON-ответы",
+     "Коды ответов",
+     "Middleware",
+     "Проверка данных",
+     "`httptest`"
+    ]
+   },
+   {
+    "id": "go-5-3",
+    "title": "HTTP-клиент, таймауты и надёжность",
+    "section": "5-3",
+    "level": "advanced",
+    "topics": [
+     "`http.Client`",
+     "Таймауты",
+     "Закрытие тела ответа",
+     "Повторы с задержкой",
+     "Корректная остановка сервера",
+     "Circuit breaker",
+     "Ограничение запросов"
+    ]
+   },
+   {
+    "id": "go-5-4",
+    "title": "Базы данных",
+    "section": "5-4",
+    "level": "advanced",
+    "topics": [
+     "`database/sql`",
+     "Пул соединений",
+     "`Query`, `QueryRow`, `Exec`",
+     "Параметры и SQL-инъекции",
+     "Транзакции",
+     "pgx, sqlc и GORM",
+     "Миграции",
+     "Репозиторий"
+    ]
+   },
+   {
+    "id": "go-5-5",
+    "title": "Архитектура сервиса на Go",
+    "section": "5-5",
+    "level": "advanced",
+    "topics": [
+     "Слои",
+     "Внедрение зависимостей",
+     "Конфигурация",
+     "Журнал `log/slog`",
+     "Функциональные опции",
+     "Паттерны на Go"
+    ]
+   },
+   {
+    "id": "go-5-6",
+    "title": "gRPC, очереди и микросервисы",
+    "section": "5-6",
+    "level": "advanced",
+    "topics": [
+     "Protocol Buffers",
+     "gRPC",
+     "Очереди сообщений",
+     "Идемпотентность",
+     "Outbox",
+     "Трассировка и метрики"
+    ]
+   },
+   {
+    "id": "go-6-1",
+    "title": "Память и производительность",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
+     "Стек, куча и escape analysis",
+     "Сборщик мусора",
+     "pprof",
+     "Предварительное выделение",
+     "Выравнивание структур",
+     "`GOMAXPROCS` и `GOMEMLIMIT`",
+     "Устройство среза и map"
+    ]
+   },
+   {
+    "id": "go-6-2",
+    "title": "Сборка, Docker и CI",
+    "section": "6-2",
+    "level": "advanced",
+    "topics": [
+     "`go build` и флаги",
+     "Кросс-компиляция",
+     "`go vet` и golangci-lint",
+     "`embed`",
+     "Dockerfile в несколько этапов",
+     "GitHub Actions",
+     "`govulncheck`"
+    ]
+   },
+   {
+    "id": "go-6-3",
+    "title": "Рефлексия, unsafe и генерация кода",
+    "section": "6-3",
+    "level": "advanced",
+    "topics": [
+     "`reflect`",
+     "Чтение тегов",
+     "`go generate`",
+     "`unsafe`",
+     "cgo",
+     "Цена рефлексии"
+    ]
+   },
+   {
+    "id": "go-7-1",
+    "title": "Алгоритмические задачи на Go",
+    "section": "7-1",
+    "level": "advanced",
+    "topics": [
+     "Два указателя",
+     "Скользящее окно",
+     "Бинарный поиск",
+     "Обход графа",
+     "Динамическое программирование",
+     "Быстрый ввод и вывод"
+    ]
+   },
+   {
+    "id": "go-7-2",
+    "title": "Итоговый проект: сервис коротких ссылок",
+    "section": "7-2",
+    "level": "advanced",
+    "topics": [
+     "Постановка задачи",
+     "Хранилище",
+     "Генерация кода ссылки",
+     "Обработчики команд",
+     "Конкурентная безопасность",
+     "Тесты и запуск"
+    ]
+   },
+   {
+    "id": "go-7-3",
+    "title": "Профессия Go-разработчика",
+    "section": "7-3",
+    "level": "advanced",
+    "topics": [
+     "Частые вопросы собеседования",
+     "Ловушки языка",
+     "Идиоматичный код",
+     "Code review",
+     "Чек-лист сервиса",
+     "План развития"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cpp",
+  "title": "C++",
+  "icon": "C++",
+  "color": "#6fa8ff",
+  "description": "Полный курс C++ с нуля до профессионала: основы, память и указатели, классы, STL, шаблоны, move-семантика, многопоточность и современный C++23.",
+  "plan": [
+   {
+    "id": "cpp-1-1",
+    "title": "Знакомство с C++ и первая программа",
+    "section": "1-1",
+    "level": "beginner",
+    "topics": [
+     "Что такое C++ и где он нужен",
+     "Исходный код, компилятор и запуск",
+     "Функция `main`",
+     "Вывод через `std::cout`",
+     "Перевод строки `\\n`",
+     "Комментарии",
+     "Ошибки компиляции"
+    ]
+   },
+   {
+    "id": "cpp-1-2",
+    "title": "Переменные, целые числа и ввод",
+    "section": "1-2",
+    "level": "beginner",
+    "topics": [
+     "Переменная и её тип",
+     "`int` и арифметика",
+     "Деление и остаток",
+     "Ввод через `std::cin`",
+     "`+=`, `++`",
+     "Неинициализированная переменная",
+     "Имена переменных"
+    ]
+   },
+   {
+    "id": "cpp-1-3",
+    "title": "Типы данных: дробные числа, символы, bool",
+    "section": "1-3",
+    "level": "beginner",
+    "topics": [
+     "`double` и точность",
+     "`char`",
+     "`bool`",
+     "`long long` и переполнение",
+     "Преобразование типов и `static_cast`",
+     "`const` и `auto`",
+     "Вывод с точностью: `std::fixed`, `std::setprecision`"
+    ]
+   },
+   {
+    "id": "cpp-1-4",
+    "title": "Строки std::string",
+    "section": "1-4",
+    "level": "beginner",
+    "topics": [
+     "Создание и соединение строк",
+     "`std::getline` и пробелы",
+     "Длина и символы по индексу",
+     "`find`, `substr`, `replace`",
+     "Числа в строку и обратно",
+     "`getline` после `cin >>`"
+    ]
+   },
+   {
+    "id": "cpp-2-1",
+    "title": "Условия: if, else, switch",
+    "section": "2-1",
+    "level": "beginner",
+    "topics": [
+     "Сравнения",
+     "`if`, `else if`, `else`",
+     "Логические операции `&&`, `||`, `!`",
+     "Тернарная операция",
+     "`switch`",
+     "Ошибка `=` вместо `==`",
+     "Область видимости блока"
+    ]
+   },
+   {
+    "id": "cpp-2-2",
+    "title": "Циклы: while, for, do-while",
+    "section": "2-2",
+    "level": "beginner",
+    "topics": [
+     "`while`",
+     "`for`",
+     "`do-while`",
+     "`break` и `continue`",
+     "Вложенные циклы",
+     "Накопитель и счётчик",
+     "Чтение до конца ввода"
+    ]
+   },
+   {
+    "id": "cpp-2-3",
+    "title": "Функции",
+    "section": "2-3",
+    "level": "beginner",
+    "topics": [
+     "Объявление и вызов",
+     "Параметры и `return`",
+     "`void`",
+     "Значения по умолчанию",
+     "Перегрузка",
+     "Прототип функции",
+     "Рекурсия"
+    ]
+   },
+   {
+    "id": "cpp-2-4",
+    "title": "Массивы и std::vector",
+    "section": "2-4",
+    "level": "beginner",
+    "topics": [
+     "Массив и индексы",
+     "`std::array`",
+     "`std::vector`: `push_back`, `size`, `back`",
+     "Цикл по элементам",
+     "Выход за границы и `at`",
+     "Двумерный вектор",
+     "Поиск минимума и суммы"
+    ]
+   },
+   {
+    "id": "cpp-3-1",
+    "title": "Ссылки и передача параметров",
+    "section": "3-1",
+    "level": "intermediate",
+    "topics": [
+     "Ссылка",
+     "Передача по значению и по ссылке",
+     "`const` ссылка",
+     "Изменение аргументов",
+     "Ссылка в цикле",
+     "Висячая ссылка"
+    ]
+   },
+   {
+    "id": "cpp-3-2",
+    "title": "Указатели и память",
+    "section": "3-2",
+    "level": "intermediate",
+    "topics": [
+     "Адрес и указатель",
+     "Разыменование и `nullptr`",
+     "Указатели и массивы",
+     "Стек и куча",
+     "`new` и `delete`",
+     "Утечка памяти",
+     "Неопределённое поведение"
+    ]
+   },
+   {
+    "id": "cpp-3-3",
+    "title": "Структуры, enum class и пространства имён",
+    "section": "3-3",
+    "level": "intermediate",
+    "topics": [
+     "`struct`",
+     "Вектор структур",
+     "Функции со структурами",
+     "`enum class`",
+     "Структурное связывание",
+     "`namespace`",
+     "Заголовочные файлы и `#include`"
+    ]
+   },
+   {
+    "id": "cpp-3-4",
+    "title": "Классы: данные, методы, конструкторы",
+    "section": "3-4",
+    "level": "intermediate",
+    "topics": [
+     "Класс и объект",
+     "`private` и `public`",
+     "Конструктор",
+     "Список инициализации",
+     "`const`-методы",
+     "`this`",
+     "`static`-члены"
+    ]
+   },
+   {
+    "id": "cpp-3-5",
+    "title": "Жизненный цикл объекта и RAII",
+    "section": "3-5",
+    "level": "intermediate",
+    "topics": [
+     "Деструктор",
+     "RAII",
+     "Копирующий конструктор и присваивание",
+     "Глубокое копирование",
+     "Правило трёх и правило нуля",
+     "Порядок разрушения"
+    ]
+   },
+   {
+    "id": "cpp-3-6",
+    "title": "Перегрузка операторов",
+    "section": "3-6",
+    "level": "intermediate",
+    "topics": [
+     "`operator+`, `operator-`",
+     "`operator==` и `operator<=>`",
+     "`operator<<` для вывода",
+     "`operator[]` и `operator()`",
+     "`friend`",
+     "`explicit`"
+    ]
+   },
+   {
+    "id": "cpp-3-7",
+    "title": "Наследование и полиморфизм",
+    "section": "3-7",
+    "level": "intermediate",
+    "topics": [
+     "Наследование",
+     "`protected`",
+     "Виртуальные функции и `override`",
+     "Абстрактный класс",
+     "Виртуальный деструктор",
+     "Срезка объекта",
+     "Композиция вместо наследования"
+    ]
+   },
+   {
+    "id": "cpp-4-1",
+    "title": "Исключения и обработка ошибок",
+    "section": "4-1",
+    "level": "intermediate",
+    "topics": [
+     "`throw`, `try`, `catch`",
+     "Стандартные исключения",
+     "Свои исключения",
+     "Раскрутка стека",
+     "`noexcept`",
+     "Гарантии безопасности",
+     "Ошибка вместо исключения: коды и `std::optional`"
+    ]
+   },
+   {
+    "id": "cpp-4-2",
+    "title": "Контейнеры: map, set и unordered",
+    "section": "4-2",
+    "level": "intermediate",
+    "topics": [
+     "`std::map`",
+     "`std::set`",
+     "`std::unordered_map`",
+     "Подсчёт частоты",
+     "`contains`, `find`, `erase`",
+     "Какой контейнер выбрать",
+     "Сложность операций"
+    ]
+   },
+   {
+    "id": "cpp-4-3",
+    "title": "Стек, очередь, дек, список и куча",
+    "section": "4-3",
+    "level": "intermediate",
+    "topics": [
+     "`std::stack`",
+     "`std::queue`",
+     "`std::deque`",
+     "`std::list`",
+     "`std::priority_queue`",
+     "`std::pair` и `std::tuple`"
+    ]
+   },
+   {
+    "id": "cpp-4-4",
+    "title": "Итераторы и алгоритмы",
+    "section": "4-4",
+    "level": "intermediate",
+    "topics": [
+     "Итераторы `begin` и `end`",
+     "`std::sort` и компаратор",
+     "`std::find`, `std::count`",
+     "`std::accumulate`",
+     "`std::transform`",
+     "Удаление элементов и `std::erase_if`",
+     "Инвалидация итераторов",
+     "`lower_bound`"
+    ]
+   },
+   {
+    "id": "cpp-4-5",
+    "title": "Лямбда-функции и std::function",
+    "section": "4-5",
+    "level": "intermediate",
+    "topics": [
+     "Синтаксис лямбды",
+     "Захват по значению и ссылке",
+     "Лямбда в алгоритмах",
+     "`std::function`",
+     "Обобщённая лямбда",
+     "Замыкание со счётчиком"
+    ]
+   },
+   {
+    "id": "cpp-4-6",
+    "title": "Потоки, файлы и форматирование",
+    "section": "4-6",
+    "level": "intermediate",
+    "topics": [
+     "`std::stringstream`",
+     "Разбор строки на части",
+     "Манипуляторы ширины",
+     "`std::format` и `std::print`",
+     "`std::ofstream` и `std::ifstream`",
+     "`std::filesystem`",
+     "Состояние потока и проверка ввода"
+    ]
+   },
+   {
+    "id": "cpp-5-1",
+    "title": "Шаблоны функций и классов",
+    "section": "5-1",
+    "level": "advanced",
+    "topics": [
+     "Шаблон функции",
+     "Вывод типов",
+     "Шаблон класса",
+     "Параметры-значения",
+     "Специализация",
+     "Где хранить шаблоны",
+     "Ошибки шаблонов"
+    ]
+   },
+   {
+    "id": "cpp-5-2",
+    "title": "Умные указатели",
+    "section": "5-2",
+    "level": "advanced",
+    "topics": [
+     "`std::unique_ptr`",
+     "`std::make_unique`",
+     "Передача владения",
+     "`std::shared_ptr` и счётчик",
+     "`std::weak_ptr` и циклы",
+     "Полиморфизм через указатели",
+     "Какой указатель выбрать"
+    ]
+   },
+   {
+    "id": "cpp-5-3",
+    "title": "Перемещение: move-семантика",
+    "section": "5-3",
+    "level": "advanced",
+    "topics": [
+     "lvalue и rvalue",
+     "`std::move`",
+     "Перемещающий конструктор",
+     "Правило пяти",
+     "RVO и возврат по значению",
+     "Идеальная передача `std::forward`",
+     "`emplace_back`"
+    ]
+   },
+   {
+    "id": "cpp-5-4",
+    "title": "optional, variant, string_view, span",
+    "section": "5-4",
+    "level": "advanced",
+    "topics": [
+     "`std::optional`",
+     "`std::variant` и `std::visit`",
+     "`std::any`",
+     "`std::string_view`",
+     "`std::span`",
+     "`std::expected`"
+    ]
+   },
+   {
+    "id": "cpp-5-5",
+    "title": "Вариативные шаблоны, constexpr и вычисления при компиляции",
+    "section": "5-5",
+    "level": "advanced",
+    "topics": [
+     "`constexpr`",
+     "`consteval`",
+     "`if constexpr`",
+     "`static_assert`",
+     "Вариативные шаблоны",
+     "Свёртки",
+     "`type_traits`"
+    ]
+   },
+   {
+    "id": "cpp-5-6",
+    "title": "Концепты и ranges",
+    "section": "5-6",
+    "level": "advanced",
+    "topics": [
+     "`concept` и `requires`",
+     "Стандартные концепты",
+     "`std::ranges`",
+     "`views::filter` и `views::transform`",
+     "Ленивые вычисления",
+     "Проекции"
+    ]
+   },
+   {
+    "id": "cpp-5-7",
+    "title": "Паттерны и хороший дизайн на C++",
+    "section": "5-7",
+    "level": "advanced",
+    "topics": [
+     "Принципы SOLID",
+     "Strategy",
+     "Factory",
+     "Observer",
+     "Pimpl",
+     "CRTP",
+     "Visitor"
+    ]
+   },
+   {
+    "id": "cpp-6-1",
+    "title": "Многопоточность",
+    "section": "6-1",
+    "level": "advanced",
+    "topics": [
+     "`std::thread` и `std::jthread`",
+     "Гонка данных",
+     "`std::mutex` и `lock_guard`",
+     "Взаимная блокировка",
+     "`std::condition_variable`",
+     "`std::atomic`",
+     "`std::async` и `std::future`",
+     "Пул потоков"
+    ]
+   },
+   {
+    "id": "cpp-6-2",
+    "title": "Память и производительность",
+    "section": "6-2",
+    "level": "advanced",
+    "topics": [
+     "Кэш процессора и расположение данных",
+     "`reserve` и лишние копии",
+     "Размер и выравнивание структур",
+     "Сложность против констант",
+     "Профилирование и замеры",
+     "Флаги оптимизации",
+     "Битовые операции"
+    ]
+   },
+   {
+    "id": "cpp-6-3",
+    "title": "Сборка: компилятор, линковщик, CMake",
+    "section": "6-3",
+    "level": "advanced",
+    "topics": [
+     "Этапы сборки",
+     "Несколько файлов",
+     "Защита от повторного включения",
+     "Флаги предупреждений",
+     "CMake: `CMakeLists.txt`",
+     "Библиотеки статические и динамические",
+     "vcpkg и Conan",
+     "Модули C++20"
+    ]
+   },
+   {
+    "id": "cpp-6-4",
+    "title": "Отладка, санитайзеры и тесты",
+    "section": "6-4",
+    "level": "advanced",
+    "topics": [
+     "Отладчик gdb",
+     "AddressSanitizer и UBSan",
+     "Valgrind",
+     "`assert`",
+     "GoogleTest и Catch2",
+     "clang-tidy и clang-format",
+     "CI для C++"
+    ]
+   },
+   {
+    "id": "cpp-6-5",
+    "title": "Корутины и современный C++",
+    "section": "6-5",
+    "level": "advanced",
+    "topics": [
+     "Генератор",
+     "`co_yield`, `co_await`, `co_return`",
+     "`std::generator`",
+     "Как устроена корутина",
+     "Что появилось в C++20 и C++23",
+     "C++ Core Guidelines"
+    ]
+   },
+   {
+    "id": "cpp-7-1",
+    "title": "Алгоритмические задачи на C++",
+    "section": "7-1",
+    "level": "advanced",
+    "topics": [
+     "Два указателя",
+     "Префиксные суммы",
+     "Бинарный поиск по ответу",
+     "Обход графа BFS и DFS",
+     "Динамическое программирование",
+     "Быстрый ввод и вывод"
+    ]
+   },
+   {
+    "id": "cpp-7-2",
+    "title": "Итоговый проект: мини-банк и интерпретатор команд",
+    "section": "7-2",
+    "level": "advanced",
+    "topics": [
+     "Постановка задачи",
+     "Разбиение на классы",
+     "Разбор команд",
+     "Обработка ошибок",
+     "Хранение истории",
+     "Тесты и расширение"
+    ]
+   },
+   {
+    "id": "cpp-7-3",
+    "title": "Профессия: собеседование и путь дальше",
+    "section": "7-3",
+    "level": "advanced",
+    "topics": [
+     "Частые вопросы",
+     "Типичные ловушки",
+     "Чтение чужого кода",
+     "Code review",
+     "Направления: игры, системы, embedded, финансы",
+     "План развития"
+    ]
+   }
+  ]
+ },
+ {
   "id": "git",
   "title": "Git и GitHub",
   "icon": "⎇",

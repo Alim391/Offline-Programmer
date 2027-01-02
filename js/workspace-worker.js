@@ -1,5 +1,7 @@
 // Runs the programs of the code workspace, away from the page and without internet.
 // In:  { type: "run", lang, main, files: { name: text }, sab }
+//      { type: "check", lang, code, inputs: [text] } compiles a C++, C# or Go answer once and runs it on every input.
+//      Out for it: { type: "ready" }, then { type: "case", i, ok, stdout, error } per input, or { type: "failed", error }.
 // Out: { type: "status", key } | { type: "input" } | { type: "table", cols, rows } | { type: "exit", code, ms, error }
 //      Text goes through the shared buffer, or as { type: "out", fd, text } when the page has none.
 importScripts("runner-worker.js", "wasi.js"); // getPython, getSQL, fixAsyncioRun; Wasi
@@ -17,7 +19,10 @@ function attach(sab) {
   if (!sab) { ctl = null; return; }
   ctl = new Int32Array(sab, 0, 4); inp = new Uint8Array(sab, HEAD, INPUT); ring = new Uint8Array(sab, HEAD + INPUT);
 }
+// While a task is checked: { lines, pos, text: { fd: text } }. Input comes from the example, output is collected here.
+let test = null;
 function put(fd, bytes) {
+  if (test) { const d = test.dec[fd] = test.dec[fd] || new TextDecoder(); if (test.size < 2e6) { test.text[fd] = (test.text[fd] || "") + d.decode(bytes, { stream: true }); test.size += bytes.length; } return; }
   if (!ctl) { self.postMessage({ type: "out", fd, text: dec.decode(bytes) }); return; }
   const size = ring.length;
   for (let o = 0; o < bytes.length;) {
@@ -36,6 +41,7 @@ function put(fd, bytes) {
 const write = (fd, text) => { if (text) put(fd, enc.encode(text)); };
 // One line with its line break, or null at the end of input (Ctrl+D).
 function readBytes() {
+  if (test) return test.pos < test.lines.length ? enc.encode(test.lines[test.pos++] + "\n") : null;
   if (!ctl) { self.postMessage({ type: "noinput" }); return null; }
   self.postMessage({ type: "input" });
   Atomics.wait(ctl, 0, 0);
@@ -299,6 +305,7 @@ async function sql(files, main) {
 
 // ---------- C++ ----------
 const getClang = once(async () => { status("wsLoading"); return import(ENGINES + "cpp/bundle.js"); });
+// For a compiled language: returns a function that runs the program, or null when it does not compile.
 async function cpp(files, main) {
   const { commands } = await getClang();
   status("wsCompiling");
@@ -310,10 +317,9 @@ async function cpp(files, main) {
       { stdout: sink, stderr: sink, fetchProgress: () => {} });
   } catch (e) { if (!log) log = String(e.message || e) + "\n"; }
   write(2, log);
-  if (!out) return { code: 1 };
+  if (!out) return null;
   const module = await WebAssembly.compile(out["program.wasm"]);
-  status("wsRunning");
-  return runWasm(module, "program", workFS(files));
+  return () => runWasm(module, "program", workFS(files));
 }
 
 // ---------- Go ----------
@@ -335,11 +341,9 @@ async function go(files, main) {
   let code = tool(g.compile, ["compile", "-o", "/go-out/main.a", "-p", "main", "-complete", "-importcfg", "/go-out/cfg", "-pack", "./" + main]);
   if (!code) code = tool(g.link, ["link", "-o", "/go-out/main.wasm", "-importcfg", "/go-out/cfg", "-buildmode=exe", "-s", "-w", "/go-out/main.a"]);
   write(2, log.replace(/^\.\//gm, ""));
-  if (code) return { code: 1 };
+  if (code) return null;
   const module = await WebAssembly.compile(fs.read("go-out/main.wasm").slice());
-  status("wsRunning");
-  const r = runWasm(module, "main", workFS(files));
-  return r;
+  return () => runWasm(module, "main", workFS(files));
 }
 
 // ---------- C# ----------
@@ -358,13 +362,49 @@ const getCSharp = once(async () => {
 async function csharp(files, main) {
   const host = await getCSharp();
   status("wsCompiling");
-  if (!host.Compile([main], [files[main]])) return { code: 1 };
+  const compile = () => host.Compile([main], [files[main]]);
+  if (!compile()) return null;
+  let used = false;
+  return async () => {
+    if (used) compile(); // a fresh copy of the program: static fields keep their values between runs
+    used = true;
+    try { return { code: await host.Run() }; } catch (e) { return { ...crash(e), broken: true }; }
+  };
+}
+const compiled = (build) => async (files, main) => {
+  const start = await build(files, main);
+  if (!start) return { code: 1 };
   status("wsRunning");
-  try { return { code: await host.Run() }; } catch (e) { return { ...crash(e), broken: true }; }
+  return start();
+};
+
+// Checks the answer to a practice task.
+const MAIN = { cpp: [cpp, "main.cpp"], go: [go, "main.go"], csharp: [csharp, "Program.cs"] };
+async function check({ lang, code, inputs }) {
+  const begin = (input) => { test = { lines: input ? input.split("\n") : [], pos: 0, text: {}, dec: {}, size: 0 }; };
+  const [build, name] = MAIN[lang];
+  begin("");
+  const start = await build({ [name]: code }, name);
+  if (!start) { self.postMessage({ type: "failed", error: (test.text[2] || "").trim() }); return; }
+  self.postMessage({ type: "ready" });
+  for (const [i, input] of inputs.entries()) {
+    begin(input);
+    const r = await start(), err = (test.text[2] || "").trim();
+    // A program may end with any exit code; only a crash is an error.
+    const ok = !r.key && !r.error && !/^(panic: |fatal error: |Unhandled exception\. )/m.test(err);
+    self.postMessage({ type: "case", i, ok, stdout: test.text[1] || "", key: r.key, error: ok ? "" : [err, r.error].filter(Boolean).join("\n") });
+    if (r.broken) return;
+  }
 }
 
-const RUN = { python, javascript: (f, m) => script(f, m, false), typescript: (f, m) => script(f, m, true), sql, cpp, go, csharp };
+const RUN = { python, javascript: (f, m) => script(f, m, false), typescript: (f, m) => script(f, m, true), sql, cpp: compiled(cpp), go: compiled(go), csharp: compiled(csharp) };
 self.onmessage = async ({ data }) => {
+  if (data.type === "check") {
+    attach(null);
+    try { await check(data); } catch (e) { self.postMessage({ type: "failed", error: String(e && e.message || e), broken: true }); }
+    test = null;
+    return;
+  }
   if (data.type !== "run") return;
   attach(data.sab);
   let r;

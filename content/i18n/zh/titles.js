@@ -1935,5 +1935,341 @@ addCatalogTranslations("zh", {
   },
   "au-4-1": {
     "title": "结业项目：每日报告"
+  },
+  "cpp": {
+    "title": "C++",
+    "description": "从零到专业的完整 C++ 课程：基础、内存与指针、类、STL、模板、移动语义、多线程以及现代 C++23。"
+  },
+  "cpp-1-1": {
+    "title": "认识 C++ 与第一个程序"
+  },
+  "cpp-1-2": {
+    "title": "变量、整数与输入"
+  },
+  "cpp-1-3": {
+    "title": "数据类型：浮点数、字符、bool"
+  },
+  "cpp-1-4": {
+    "title": "字符串 std::string"
+  },
+  "cpp-2-1": {
+    "title": "条件语句：if、else、switch"
+  },
+  "cpp-2-2": {
+    "title": "循环：while、for、do-while"
+  },
+  "cpp-2-3": {
+    "title": "函数"
+  },
+  "cpp-2-4": {
+    "title": "数组与 std::vector"
+  },
+  "cpp-3-1": {
+    "title": "引用与参数传递"
+  },
+  "cpp-3-2": {
+    "title": "指针与内存"
+  },
+  "cpp-3-3": {
+    "title": "结构体、enum class 与命名空间"
+  },
+  "cpp-3-4": {
+    "title": "类：数据、方法、构造函数"
+  },
+  "cpp-3-5": {
+    "title": "对象生命周期与 RAII"
+  },
+  "cpp-3-6": {
+    "title": "运算符重载"
+  },
+  "cpp-3-7": {
+    "title": "继承与多态"
+  },
+  "cpp-4-1": {
+    "title": "异常与错误处理"
+  },
+  "cpp-4-2": {
+    "title": "容器：map、set 与 unordered"
+  },
+  "cpp-4-3": {
+    "title": "栈、队列、双端队列、链表与堆"
+  },
+  "cpp-4-4": {
+    "title": "迭代器与算法"
+  },
+  "cpp-4-5": {
+    "title": "Lambda 函数与 std::function"
+  },
+  "cpp-4-6": {
+    "title": "流、文件与格式化"
+  },
+  "cpp-5-1": {
+    "title": "函数模板与类模板"
+  },
+  "cpp-5-2": {
+    "title": "智能指针"
+  },
+  "cpp-5-3": {
+    "title": "移动语义（move）"
+  },
+  "cpp-5-4": {
+    "title": "optional、variant、string_view、span"
+  },
+  "cpp-5-5": {
+    "title": "可变参数模板、constexpr 与编译期计算"
+  },
+  "cpp-5-6": {
+    "title": "概念（concepts）与 ranges"
+  },
+  "cpp-5-7": {
+    "title": "C++ 设计模式与良好设计"
+  },
+  "cpp-6-1": {
+    "title": "多线程"
+  },
+  "cpp-6-2": {
+    "title": "内存与性能"
+  },
+  "cpp-6-3": {
+    "title": "构建：编译器、链接器、CMake"
+  },
+  "cpp-6-4": {
+    "title": "调试、Sanitizer 与测试"
+  },
+  "cpp-6-5": {
+    "title": "协程与现代 C++"
+  },
+  "cpp-7-1": {
+    "title": "C++ 算法题"
+  },
+  "cpp-7-2": {
+    "title": "结业项目：迷你银行与命令解释器"
+  },
+  "cpp-7-3": {
+    "title": "职业发展：面试与后续道路"
+  },
+  "csharp": {
+    "title": "C#",
+    "description": "从零到专业的完整 C# 与 .NET 课程：基础、面向对象、集合、LINQ、异步编程、ASP.NET Core、Entity Framework 与架构。"
+  },
+  "cs-1-1": {
+    "title": "认识 C# 与 .NET：第一个程序"
+  },
+  "cs-1-2": {
+    "title": "变量、输入与整数"
+  },
+  "cs-1-3": {
+    "title": "数据类型：double、decimal、char、bool"
+  },
+  "cs-1-4": {
+    "title": "字符串"
+  },
+  "cs-2-1": {
+    "title": "条件语句：if、else、switch"
+  },
+  "cs-2-2": {
+    "title": "循环"
+  },
+  "cs-2-3": {
+    "title": "数组"
+  },
+  "cs-2-4": {
+    "title": "方法"
+  },
+  "cs-3-1": {
+    "title": "类与对象"
+  },
+  "cs-3-2": {
+    "title": "集合：List、Dictionary、HashSet"
+  },
+  "cs-3-3": {
+    "title": "值类型与引用类型：struct、enum、元组"
+  },
+  "cs-3-4": {
+    "title": "null 与空值安全"
+  },
+  "cs-3-5": {
+    "title": "继承与多态"
+  },
+  "cs-3-6": {
+    "title": "接口"
+  },
+  "cs-3-7": {
+    "title": "异常"
+  },
+  "cs-4-1": {
+    "title": "泛型（generics）"
+  },
+  "cs-4-2": {
+    "title": "委托、Lambda 与事件"
+  },
+  "cs-4-3": {
+    "title": "LINQ：筛选与转换"
+  },
+  "cs-4-4": {
+    "title": "LINQ：分组与连接"
+  },
+  "cs-4-5": {
+    "title": "record 与模式匹配"
+  },
+  "cs-4-6": {
+    "title": "迭代器与扩展方法"
+  },
+  "cs-4-7": {
+    "title": "文件、日期与 JSON"
+  },
+  "cs-5-1": {
+    "title": "异步编程：async 与 await"
+  },
+  "cs-5-2": {
+    "title": "线程与并行"
+  },
+  "cs-5-3": {
+    "title": "内存与性能"
+  },
+  "cs-5-4": {
+    "title": "反射、特性与代码生成器"
+  },
+  "cs-5-5": {
+    "title": "SOLID 与设计模式"
+  },
+  "cs-5-6": {
+    "title": "依赖注入、配置与日志"
+  },
+  "cs-6-1": {
+    "title": "项目：dotnet CLI、解决方案与 NuGet"
+  },
+  "cs-6-2": {
+    "title": "测试"
+  },
+  "cs-6-3": {
+    "title": "ASP.NET Core：第一个 Web API"
+  },
+  "cs-6-4": {
+    "title": "ASP.NET Core：授权与生产就绪"
+  },
+  "cs-6-5": {
+    "title": "数据库：Entity Framework Core"
+  },
+  "cs-6-6": {
+    "title": ".NET 应用架构"
+  },
+  "cs-6-7": {
+    "title": "C# 的应用领域：Unity、WPF、MAUI、Blazor"
+  },
+  "cs-7-1": {
+    "title": "C# 算法题"
+  },
+  "cs-7-2": {
+    "title": "结业项目：订单系统"
+  },
+  "cs-7-3": {
+    "title": ".NET 开发者职业"
+  },
+  "go": {
+    "title": "Go",
+    "description": "从零到专业的完整 Go 课程：基础、切片与 map、接口、goroutine 与通道、REST API、数据库与性能。"
+  },
+  "go-1-1": {
+    "title": "认识 Go 与第一个程序"
+  },
+  "go-1-2": {
+    "title": "变量、数字与输入"
+  },
+  "go-1-3": {
+    "title": "数据类型与 fmt.Printf"
+  },
+  "go-1-4": {
+    "title": "条件语句：if 与 switch"
+  },
+  "go-1-5": {
+    "title": "for 循环"
+  },
+  "go-2-1": {
+    "title": "函数"
+  },
+  "go-2-2": {
+    "title": "数组与切片"
+  },
+  "go-2-3": {
+    "title": "字符串、字节与 rune"
+  },
+  "go-2-4": {
+    "title": "映射 map"
+  },
+  "go-3-1": {
+    "title": "指针与结构体"
+  },
+  "go-3-2": {
+    "title": "方法与嵌入"
+  },
+  "go-3-3": {
+    "title": "接口"
+  },
+  "go-3-4": {
+    "title": "错误处理"
+  },
+  "go-3-5": {
+    "title": "包、模块与项目结构"
+  },
+  "go-3-6": {
+    "title": "泛型（generics）"
+  },
+  "go-3-7": {
+    "title": "排序、迭代器与数据结构"
+  },
+  "go-4-1": {
+    "title": "Goroutine 与 WaitGroup"
+  },
+  "go-4-2": {
+    "title": "通道"
+  },
+  "go-4-3": {
+    "title": "select、context 与取消"
+  },
+  "go-4-4": {
+    "title": "数据竞争与 sync 包"
+  },
+  "go-4-5": {
+    "title": "并发模式"
+  },
+  "go-4-6": {
+    "title": "文件、JSON 与时间"
+  },
+  "go-5-1": {
+    "title": "测试"
+  },
+  "go-5-2": {
+    "title": "HTTP 服务器与 REST API"
+  },
+  "go-5-3": {
+    "title": "HTTP 客户端、超时与可靠性"
+  },
+  "go-5-4": {
+    "title": "数据库"
+  },
+  "go-5-5": {
+    "title": "Go 服务架构"
+  },
+  "go-5-6": {
+    "title": "gRPC、消息队列与微服务"
+  },
+  "go-6-1": {
+    "title": "内存与性能"
+  },
+  "go-6-2": {
+    "title": "构建、Docker 与 CI"
+  },
+  "go-6-3": {
+    "title": "反射、unsafe 与代码生成"
+  },
+  "go-7-1": {
+    "title": "Go 算法题"
+  },
+  "go-7-2": {
+    "title": "结业项目：短链接服务"
+  },
+  "go-7-3": {
+    "title": "Go 开发者职业"
   }
 });
