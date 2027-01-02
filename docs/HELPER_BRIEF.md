@@ -97,3 +97,11 @@ cd /tmp/build && node /home/user/offline-programmer/tools/validate_lessons.js /t
 node tools/check_code_examples.js /tmp/src/go/<id>.txt ...
 ```
   The first two share a cache, so checking an unchanged lesson again costs nothing.
+- A task without input has ONE case: `(пусто)`, `=>`, output. It is allowed only in the very first lesson of a course; elsewhere give input.
+- Shorthand that saves typing (`/tmp/pp.py <course> <<'END_OF_LESSON'` reads one or more lessons and writes /tmp/src/<course>/<id>.txt):
+  `@T @S @A @H @C @Q @N` = TASK, STARTER, SOLUTION, METHOD, CASES, QUIZ, NOCHECK (each alone on its line); `IN: text`, `OUT: text` =
+  the two parts of a statement; `IN0` = no input; `%M fmt os` = header + imports/includes + the opening line of main
+  (close the brace yourself), `%I fmt os` = the same without main. Go code is indented with real tabs.
+- Model lessons for these courses: `/tmp/src/go/go-1-2.txt`, `/tmp/src/go/go-1-3.txt`. Theory length 7 000–10 000 characters.
+- All checks in one command: `/tmp/ck.sh <course> <id> [<id> ...]` (build, validator, examples; must end with 0 problems and 0 замечаний).
+  Check the lessons together after writing two or three of them. To fix a mistake edit the lines in /tmp/src/<course>/<id>.txt.

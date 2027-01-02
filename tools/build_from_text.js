@@ -10,6 +10,7 @@
 //   @@CASES                python / javascript / cpp / csharp / go / sql: three inputs (for sql: setup scripts) separated by a line "---".
 //                          The expected output is computed by running @@SOLUTION. Write it by hand after a line "=>"
 //                          to have it compared with the real output. "(пусто)" means no input.
+//                          A task without input has a single case "(пусто)"; it is stored three times.
 //   @@NOCHECK              task without auto-check
 //   @@QUIZ                 blocks separated by a blank line: "? question", "+ right", "- wrong" x3, "! explanation"
 const fs = require("fs");
@@ -50,8 +51,11 @@ function cases(id, n, task) {
     seen.add(expected);
     return task.lang === "sql" ? { setup: input, expected } : { input, expected };
   });
+  // A task without input has one case: the app shows three examples everywhere, so it is repeated.
+  const fixed = task.tests.length === 1 && task.tests[0].input === "";
+  if (fixed) task.tests = [0, 1, 2].map(() => ({ ...task.tests[0] }));
   if (task.tests.length !== 3) { problems++; console.log(`✗ ${id} task ${n}: нужно 3 примера, есть ${task.tests.length}`); }
-  if (seen.size === 1) { problems++; console.log(`✗ ${id} task ${n}: все три ответа одинаковые`); }
+  if (seen.size === 1 && !fixed) { problems++; console.log(`✗ ${id} task ${n}: все три ответа одинаковые`); }
   delete task.cases;
 }
 const rnd = (n) => (seed = (seed * 1103515245 + 12345) % 2147483648) % 997 % n;
